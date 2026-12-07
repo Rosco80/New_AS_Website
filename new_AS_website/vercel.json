@@ -146,6 +146,10 @@
       "destination": "https://us.i.posthog.com/:path*"
     },
     {
+      "source": "/newsletter",
+      "destination": "https://n8n.soryletech.tech/webhook/newsletter-optin"
+    },
+    {
       "source": "/self-audit",
       "destination": "https://ai-self-audit.autoflow-solutions.com/self-audit"
     },

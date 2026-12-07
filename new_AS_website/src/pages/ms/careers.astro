@@ -152,6 +152,7 @@ const positions = [
                                     <span class="fallback-line">atau hantar ke: <code class="fallback-email">career@autoflow-solutions.com</code></span>
                                     <span class="fallback-subject">(Subjek: {p.subject})</span>
                                 </div>
+                                <p class="newsletter-note">Setiap pemohon juga akan dijemput menyertai buletin bulanan percuma kami untuk pembina AI.</p>
                             </div>
                         </div>
                     ))}
@@ -166,6 +167,9 @@ const positions = [
                     <span class="label-micro manifesto-badge">RANGKAIAN BAKAT</span>
                     <p class="manifesto-text">
                         Ini adalah rangkaian bakat, bukan senarai kekosongan jawatan semasa. Kami menyemak setiap profil dan akan menghubungi anda apabila ada projek yang sesuai.
+                    </p>
+                    <p class="manifesto-sub">
+                        Kami juga menerbitkan buletin bulanan percuma untuk pembina AI: binaan automasi PKS sebenar, sorotan ahli dan peranan AI jarak jauh. Jemputan akan disertakan dalam balasan kami kepada permohonan anda. Penyertaan adalah pilihan anda, tidak menjejaskan permohonan anda, dan anda boleh berhenti melanggan pada bila-bila masa. <a href="/ms/privacy">Notis privasi</a>
                     </p>
                 </div>
             </div>
@@ -421,6 +425,16 @@ const positions = [
         font-size: 0.7rem;
     }
 
+    .newsletter-note {
+        color: #9ca3af;
+        font-size: 0.75rem;
+        line-height: 1.45;
+        text-align: center;
+        margin: 0.25rem 0 0;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     /* Manifesto section replacing bottom apply-section */
     .manifesto-section {
         padding: var(--space-xl) 0;
@@ -451,6 +465,20 @@ const positions = [
         font-weight: 500;
         line-height: 1.6;
         margin: 0;
+    }
+
+    .manifesto-sub {
+        color: var(--gray-light);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 1.25rem auto 0;
+        max-width: 640px;
+    }
+
+    .manifesto-sub a {
+        color: var(--neon);
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 
     @media (max-width: 1100px) {

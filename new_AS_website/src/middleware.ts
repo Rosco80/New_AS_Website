@@ -18,6 +18,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     pathname.includes('/consultation') ||
     pathname.startsWith('/ingest') ||
     pathname.includes('/ingest') ||
+    pathname.startsWith('/newsletter') ||
     pathname.includes('.')
   ) {
     return next();
