@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { NEW_FEATURE_RESOURCE_CARDS } from '../data/features';
 
 import { sanityClient } from "sanity:client";
 
@@ -66,7 +67,8 @@ const fallbackResources = [
         linkText: "VIEW STACK →",
         url: "/features/lean-ops-automation-stack",
         isResults: true
-    }
+    },
+    ...NEW_FEATURE_RESOURCE_CARDS
 ];
 
 // Use data from Sanity if it exists, otherwise use the placeholders to showcase the design
@@ -98,6 +100,10 @@ const resources = sanityResources.length > 0 ? sanityResources.map((res: any) =>
             <div class="search-bar">
                 <input type="text" id="resource-search" placeholder="Search by topic (e.g. CRM Sync, Invoicing)...">
                 <button>SEARCH</button>
+            </div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+                <a href="/features" class="btn btn-solid">Browse All 8 Feature Modules →</a>
+                <a href="/ai-self-audit" class="btn btn-outline">Start Free AI Self Audit</a>
             </div>
         </div>
     </header>

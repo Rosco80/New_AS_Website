@@ -46,6 +46,7 @@ const isActive = (path) => {
         <div class="nav-menu" id="primary-nav-menu">
             <div class="nav-links">
                 <a href={localizePath('/services')} class={isActive('/services') ? "active" : ""} aria-current={isActive('/services') ? "page" : undefined}>Services</a>
+                <a href="/features" class={currentPath === '/features' || currentPath.startsWith('/features/') ? "active" : ""} aria-current={currentPath === '/features' || currentPath.startsWith('/features/') ? "page" : undefined}>Features</a>
                 <a href={localizePath('/case-studies')} class={isActive('/case-studies') ? "active" : ""} aria-current={isActive('/case-studies') ? "page" : undefined}>Case Studies</a>
                 <a href={localizePath('/tools/automation-roi-calculator')} class={isActive('/tools/automation-roi-calculator') ? "active" : ""} aria-current={isActive('/tools/automation-roi-calculator') ? "page" : undefined}>ROI Calculator</a>
                 <a href={localizePath('/resources')} class={isActive('/resources') ? "active" : ""} aria-current={isActive('/resources') ? "page" : undefined}>Resources</a>
@@ -89,11 +90,11 @@ const isActive = (path) => {
     .nav-links {
         display: flex;
         align-items: center;
-        gap: clamp(0.5rem, 1.5vw, 1.5rem);
+        gap: clamp(0.5rem, 1.2vw, 1.25rem);
     }
 
     .nav-links a {
-        font-size: 0.9rem;
+        font-size: clamp(0.8rem, 0.9vw, 0.9rem);
         font-weight: 700;
         text-transform: uppercase;
         white-space: nowrap;

@@ -395,3 +395,36 @@ export const FEATURES: FeaturePageData[] = [
 export function getFeatureBySlug(slug: string): FeaturePageData | undefined {
   return FEATURES.find((f) => f.slug === slug);
 }
+
+export const NEW_FEATURE_RESOURCE_CARDS = [
+  {
+    category: 'Lead & Customer',
+    type: 'Blueprint',
+    title: 'WhatsApp AI Lead Qualifier & CRM Sync',
+    description: 'Qualify inbound WhatsApp leads in under 3 seconds in EN, BM, and Mandarin on the Official Cloud API.',
+    meta: '7–14 Days',
+    linkText: 'VIEW FEATURE →',
+    url: '/features/whatsapp-lead-qualifier',
+    visual: 'WHATSAPP AI'
+  },
+  {
+    category: 'Finance & Compliance',
+    type: 'Blueprint',
+    title: 'LHDN MyInvois API Connector Add-On',
+    description: 'Connect your POS, Shopify store, or accounting stack to LHDN MyInvois with >RM10k individual and consolidated routing.',
+    meta: '2–4 Weeks',
+    linkText: 'VIEW FEATURE →',
+    url: '/features/lhdn-myinvois-connector',
+    isCode: true
+  },
+  {
+    category: 'Finance & Compliance',
+    type: 'Blueprint',
+    title: 'PDF Invoice-to-Accounting Extractor',
+    description: 'Extract line items and tax codes from vendor PDFs and DOs into Xero, AutoCount, or SQL Accounting with math checks.',
+    meta: '7–14 Days',
+    linkText: 'VIEW FEATURE →',
+    url: '/features/pdf-invoice-accounting-extractor',
+    isSvg: true
+  }
+];
