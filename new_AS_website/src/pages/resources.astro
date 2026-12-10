@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { NEW_FEATURE_RESOURCE_CARDS } from '../data/features';
+import { NEW_FEATURE_RESOURCE_CARDS, mergeResourcesWithAddOns } from '../data/features';
 
 import { sanityClient } from "sanity:client";
 
@@ -71,22 +71,7 @@ const fallbackResources = [
     ...NEW_FEATURE_RESOURCE_CARDS
 ];
 
-// Use data from Sanity if it exists, otherwise use the placeholders to showcase the design
-const resources = sanityResources.length > 0 ? sanityResources.map((res: any) => ({
-    category: res.category,
-    type: res.type,
-    title: res.title,
-    description: res.description,
-    meta: res.meta,
-    linkText: res.linkText,
-    isSvg: res.visualType === 'svg',
-    isCalculator: res.visualType === 'calculator',
-    isWebinar: res.visualType === 'webinar',
-    isCode: res.visualType === 'code',
-    isResults: res.visualType === 'results',
-    visual: res.visualType === 'text' ? res.visualText : null,
-    url: res.url || '#'
-})) : fallbackResources;
+const resources = mergeResourcesWithAddOns(sanityResources, fallbackResources);
 ---
 
 <BaseLayout title="Resources Hub">

@@ -1,10 +1,44 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { mergeResourcesWithAddOns } from '../../data/features';
 
 import { sanityClient } from "sanity:client";
 
 const query = `*[_type == "resource"] | order(_createdAt desc)`;
 const sanityResources = await sanityClient.fetch(query).catch(() => []);
+
+const msAddOnCards = [
+    {
+        category: "Prospek & Pelanggan",
+        type: "Rangka Tindakan",
+        title: "Penilai Prospek AI WhatsApp & CRM",
+        description: "Layak prospek WhatsApp dalam masa kurang 3 saat dalam EN, BM, dan Mandarin melalui Cloud API Rasmi.",
+        meta: "7–14 Hari",
+        linkText: "LIHAT CIRI →",
+        url: "/features/whatsapp-lead-qualifier",
+        visual: "WHATSAPP AI"
+    },
+    {
+        category: "Kewangan & Pematuhan",
+        type: "Rangka Tindakan",
+        title: "Penyambung API LHDN MyInvois",
+        description: "Sambungkan POS, Shopify, atau perakaunan ke LHDN MyInvois untuk e-Invois individu >RM10k dan gabungan bulanan.",
+        meta: "2–4 Minggu",
+        linkText: "LIHAT CIRI →",
+        url: "/features/lhdn-myinvois-connector",
+        isCode: true
+    },
+    {
+        category: "Kewangan & Pematuhan",
+        type: "Rangka Tindakan",
+        title: "Pengekstrak Invois PDF ke Perakaunan",
+        description: "Ekstrak item baris dan cukai daripada PDF pembekal ke Xero, AutoCount, atau SQL Accounting.",
+        meta: "7–14 Hari",
+        linkText: "LIHAT CIRI →",
+        url: "/features/pdf-invoice-accounting-extractor",
+        isSvg: true
+    }
+];
 
 const fallbackResources = [
     {
@@ -67,54 +101,10 @@ const fallbackResources = [
         url: "/features/lean-ops-automation-stack",
         isResults: true
     },
-    {
-        category: "Prospek & Pelanggan",
-        type: "Rangka Tindakan",
-        title: "Penilai Prospek AI WhatsApp & CRM",
-        description: "Layak prospek WhatsApp dalam masa kurang 3 saat dalam EN, BM, dan Mandarin melalui Cloud API Rasmi.",
-        meta: "7–14 Hari",
-        linkText: "LIHAT CIRI →",
-        url: "/features/whatsapp-lead-qualifier",
-        visual: "WHATSAPP AI"
-    },
-    {
-        category: "Kewangan & Pematuhan",
-        type: "Rangka Tindakan",
-        title: "Penyambung API LHDN MyInvois",
-        description: "Sambungkan POS, Shopify, atau perakaunan ke LHDN MyInvois untuk e-Invois individu >RM10k dan gabungan bulanan.",
-        meta: "2–4 Minggu",
-        linkText: "LIHAT CIRI →",
-        url: "/features/lhdn-myinvois-connector",
-        isCode: true
-    },
-    {
-        category: "Kewangan & Pematuhan",
-        type: "Rangka Tindakan",
-        title: "Pengekstrak Invois PDF ke Perakaunan",
-        description: "Ekstrak item baris dan cukai daripada PDF pembekal ke Xero, AutoCount, atau SQL Accounting.",
-        meta: "7–14 Hari",
-        linkText: "LIHAT CIRI →",
-        url: "/features/pdf-invoice-accounting-extractor",
-        isSvg: true
-    }
+    ...msAddOnCards
 ];
 
-// Use data from Sanity if it exists, otherwise use the placeholders to showcase the design
-const resources = sanityResources.length > 0 ? sanityResources.map((res: any) => ({
-    category: res.category,
-    type: res.type,
-    title: res.title,
-    description: res.description,
-    meta: res.meta,
-    linkText: res.linkText,
-    isSvg: res.visualType === 'svg',
-    isCalculator: res.visualType === 'calculator',
-    isWebinar: res.visualType === 'webinar',
-    isCode: res.visualType === 'code',
-    isResults: res.visualType === 'results',
-    visual: res.visualType === 'text' ? res.visualText : null,
-    url: res.url || '#'
-})) : fallbackResources;
+const resources = mergeResourcesWithAddOns(sanityResources, fallbackResources, msAddOnCards);
 ---
 
 <BaseLayout 

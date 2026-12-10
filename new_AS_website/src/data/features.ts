@@ -396,7 +396,23 @@ export function getFeatureBySlug(slug: string): FeaturePageData | undefined {
   return FEATURES.find((f) => f.slug === slug);
 }
 
-export const NEW_FEATURE_RESOURCE_CARDS = [
+export interface ResourceCardItem {
+  category: string;
+  type: string;
+  title: string;
+  description: string;
+  meta: string;
+  linkText: string;
+  url: string;
+  visual?: string | null;
+  isSvg?: boolean;
+  isCalculator?: boolean;
+  isWebinar?: boolean;
+  isCode?: boolean;
+  isResults?: boolean;
+}
+
+export const NEW_FEATURE_RESOURCE_CARDS: ResourceCardItem[] = [
   {
     category: 'Lead & Customer',
     type: 'Blueprint',
@@ -428,3 +444,33 @@ export const NEW_FEATURE_RESOURCE_CARDS = [
     isSvg: true
   }
 ];
+
+export function mergeResourcesWithAddOns(
+  sanityResources: any[],
+  fallbackResources: ResourceCardItem[],
+  addOnCards: ResourceCardItem[] = NEW_FEATURE_RESOURCE_CARDS
+): ResourceCardItem[] {
+  if (!sanityResources || sanityResources.length === 0) {
+    return fallbackResources;
+  }
+  const sanityMapped: ResourceCardItem[] = sanityResources.map((res: any) => ({
+    category: res.category,
+    type: res.type,
+    title: res.title,
+    description: res.description,
+    meta: res.meta,
+    linkText: res.linkText,
+    isSvg: res.visualType === 'svg',
+    isCalculator: res.visualType === 'calculator',
+    isWebinar: res.visualType === 'webinar',
+    isCode: res.visualType === 'code',
+    isResults: res.visualType === 'results',
+    visual: res.visualType === 'text' ? res.visualText : null,
+    url: res.url || '#'
+  }));
+  const seenUrls = new Set(sanityMapped.map((r) => r.url));
+  return [
+    ...sanityMapped,
+    ...addOnCards.filter((card) => !seenUrls.has(card.url || ''))
+  ];
+}
