@@ -13,6 +13,18 @@ interface ChatMessageListProps {
   isLoading: boolean;
 }
 
+function isSafeUrl(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:';
+  } catch {
+    return false;
+  }
+}
+
 // Lightweight Markdown parser for links, bold, and line breaks
 function renderFormattedText(text: string) {
   // Split text by newlines
@@ -30,12 +42,16 @@ function renderFormattedText(text: string) {
         parts.push(line.substring(lastIndex, match.index));
       }
       const label = match[1];
-      const url = match[2];
-      parts.push(
-        <a key={`${lineIdx}-${match.index}`} href={url} target="_blank" rel="noopener noreferrer">
-          {label}
-        </a>
-      );
+      const url = match[2].trim();
+      if (isSafeUrl(url)) {
+        parts.push(
+          <a key={`${lineIdx}-${match.index}`} href={url} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>
+        );
+      } else {
+        parts.push(label);
+      }
       lastIndex = linkRegex.lastIndex;
     }
 

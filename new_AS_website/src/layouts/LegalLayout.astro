@@ -11,7 +11,7 @@ const { title, effectiveDate, noindex = false } = Astro.props;
 ---
 
 <BaseLayout title={title} noindex={noindex}>
-    <main class="legal-page">
+    <div class="legal-page">
         <div class="container container-narrow">
             <header class="legal-header">
                 <span class="label-micro">LEGAL_DOC_v1.0</span>
@@ -27,7 +27,7 @@ const { title, effectiveDate, noindex = false } = Astro.props;
                 <p>If you have any questions regarding this document, please reach out to us at <a href="mailto:info@autoflow-solutions.com">info@autoflow-solutions.com</a></p>
             </div>
         </div>
-    </main>
+    </div>
 </BaseLayout>
 
 <style>

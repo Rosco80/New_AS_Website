@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    question: 'What does your LHDN MyInvois automation cover for Malaysian SMEs?',
+    answer: 'We automate supplier PDF/email invoice extraction, TIN/BRN/SST validation, structured JSON preparation for LHDN MyInvois submission, and reconciliation into SQL Accounting, AutoCount, Xero, or Zoho Books.'
+  },
+  {
+    question: 'How much does a MyInvois & invoice extraction pipeline cost?',
+    answer: 'Custom Workflow & MyInvois Automation builds start from RM 5,400 one-time setup with a RM 540/mo monitoring and maintenance retainer.'
+  },
+  {
+    question: 'Can you automate consolidated monthly B2C e-Invoices?',
+    answer: 'Yes. Daily POS, Shopify, Shopee, and Stripe transactions are aggregated, validated, and batched automatically for month-end consolidated submission.'
+  }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "LHDN MyInvois Automation Malaysia",
+  "description": "Automated LHDN MyInvois e-Invoicing, supplier PDF OCR, and accounting reconciliation from RM 5,400 setup.",
+  "areaServed": "MY",
+  "provider": { "@type": "Organization", "name": "Autoflow Solutions", "url": "https://autoflow-solutions.com" },
+  "offers": { "@type": "Offer", "price": "5400", "priceCurrency": "MYR" }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
+};
+---
+
+<BaseLayout
+  title="LHDN MyInvois Automation Malaysia | e-Invoice & OCR Sync"
+  description="Automate LHDN MyInvois e-Invoicing, PDF invoice extraction, TIN validation, and SQL Accounting / AutoCount / Xero sync for Malaysian SMEs from RM 5,400."
+  schemaData={[serviceSchema, faqSchema]}
+>
+  <header class="hero" style="min-height: 78vh;">
+    <div class="hero-left">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">MALAYSIA // LHDN MYINVOIS</span>
+      <h1 class="text-display">LHDN MYINVOIS AUTOMATION.</h1>
+      <p class="text-body-lg" style="margin-top: 1.25rem; margin-bottom: 2rem;">
+        Stop keying supplier PDFs and TIN details manually. Extract, validate for LHDN MyInvois, and sync straight to SQL Accounting, AutoCount, or Xero.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
+        <a href="/my/tools/automation-roi-calculator?tier=operations&hours=20&staff=4&currency=MYR" class="btn btn-outline">Calculate RM ROI</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div style="padding: 2.5rem; width: 100%; max-width: 500px;">
+        <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 16px 16px 0 var(--black);">
+          <div class="card-header">
+            <span class="label-micro">MYINVOIS_PIPELINE // MY</span>
+            <span class="status" aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%; border: 1px solid var(--black);"></span>
+          </div>
+          <p class="text-body" style="font-size: 0.9rem; margin-bottom: 0.75rem;"><strong>1. Supplier PDF Ingested:</strong> 42 line items extracted</p>
+          <p class="text-body" style="font-size: 0.9rem; margin-bottom: 0.75rem;"><strong>2. LHDN Validation:</strong> TIN + BRN + MSIC verified</p>
+          <p class="text-body" style="font-size: 0.9rem; background: var(--neon); padding: 0.65rem; border: 1px solid var(--black); margin-bottom: 0.75rem;"><strong>3. Synced:</strong> Pushed to SQL Accounting &amp; MyInvois UUID archived</p>
+          <span class="label-micro">RM 0.00 Discrepancy • Full Audit Trail</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="density-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Pipeline Steps</span>
+        <h2 class="text-h2" style="margin-top: 0.75rem;">End-to-End MyInvois &amp; AP/AR Automation</h2>
+      </div>
+    </div>
+    <div class="process-strip">
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">01</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Invoice OCR Capture</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Extracts supplier invoices from email or WhatsApp into structured line items automatically.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">02</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">TIN &amp; Field Validation</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Checks buyer TIN, BRN, classification codes, and tax math before submission.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">03</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Consolidated Batches</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Aggregates POS, Shopify, and Shopee receipts for compliant monthly consolidated e-Invoices.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">04</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Accounting Sync</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Stores QR/UUID proof and syncs entries cleanly into SQL Accounting, AutoCount, or Xero.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray">
+    <div class="container">
+      <h2 class="text-h2" style="margin-bottom: 2rem;">LHDN MyInvois FAQ</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        {faqs.map((faq) => (
+          <div style="background: var(--white); border: 2px solid var(--black); padding: 2rem;">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+            <p class="text-body">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--inverse">
+    <div class="container">
+      <h2 class="text-h2" style="margin-bottom: 1.5rem;">Automate MyInvois without hiring extra accounts staff</h2>
+      <div class="cta-stripe-actions">
+        <a href="/my/pricing" class="btn btn-neon">View RM Pricing</a>
+        <a href="/my/services#request" class="btn btn-outline-light">Request Build Brief</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

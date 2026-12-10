@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    question: 'Does the WhatsApp AI support English, Bahasa Melayu, and Mandarin?',
+    answer: 'Yes. It detects whether your customer messages in English, Bahasa Melayu, Manglish, or Mandarin and replies naturally in the same language.'
+  },
+  {
+    question: 'How much does WhatsApp AI automation cost in Malaysia?',
+    answer: 'Turnkey WhatsApp Business API lead capture and CRM sync starts at RM 3,000 one-time setup + RM 300/mo ongoing monitoring retainer.'
+  },
+  {
+    question: 'Can it connect to HighLevel, Zoho CRM, or Google Sheets?',
+    answer: 'Yes. Every qualified lead, booking, and conversation transcript syncs directly into HighLevel, Zoho, HubSpot, or your existing spreadsheet/ERP.'
+  }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "WhatsApp AI Chatbot & Automation Malaysia",
+  "description": "Multilingual WhatsApp Business API AI agents for Malaysian SMEs from RM 300/mo.",
+  "areaServed": "MY",
+  "provider": { "@type": "Organization", "name": "Autoflow Solutions", "url": "https://autoflow-solutions.com" },
+  "offers": { "@type": "Offer", "price": "3000", "priceCurrency": "MYR" }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
+};
+---
+
+<BaseLayout
+  title="WhatsApp AI Chatbot Malaysia | 24/7 Lead Capture & Booking"
+  description="Automate WhatsApp Business inquiries for Malaysian SMEs in EN, BM & Mandarin from RM 300/mo. Instant qualification, CRM sync, and appointment booking."
+  schemaData={[serviceSchema, faqSchema]}
+>
+  <header class="hero" style="min-height: 78vh;">
+    <div class="hero-left">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">WHATSAPP AI MALAYSIA</span>
+      <h1 class="text-display">WHATSAPP AI FOR MALAYSIAN SMES.</h1>
+      <p class="text-body-lg" style="margin-top: 1.25rem; margin-bottom: 2rem;">
+        Reply to every WhatsApp inquiry in under 3 seconds in English, Bahasa Melayu, or Mandarin — from RM 3,000 setup + RM 300/mo.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
+        <a href="/my/tools/automation-roi-calculator?tier=engagement&hours=14&staff=3&currency=MYR" class="btn btn-outline">Calculate RM ROI</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div style="padding: 2.5rem; width: 100%; max-width: 500px;">
+        <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 16px 16px 0 var(--black);">
+          <div class="card-header">
+            <span class="label-micro">WHATSAPP_MY // MULTILINGUAL</span>
+            <span class="status" aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%; border: 1px solid var(--black);"></span>
+          </div>
+          <p class="text-body" style="font-size: 0.9rem; margin-bottom: 1rem;"><strong>Prospek (9:45 PM):</strong> "Hi, klinik buka Sabtu ni tak? Berapa harga check-up?"</p>
+          <p class="text-body" style="font-size: 0.9rem; background: var(--neon); padding: 0.75rem; border: 1px solid var(--black); margin-bottom: 1rem;"><strong>Autoflow AI (2.0s):</strong> "Hai! Ya, kami buka Sabtu 9 pagi–5 petang. Sesi konsultasi bermula RM 80. Nak saya tempah slot 10:30 pagi atau 2:00 petang?"</p>
+          <span class="label-micro">✓ Synced to CRM • Booking Confirmed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="density-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Workflow Architecture</span>
+        <h2 class="text-h2" style="margin-top: 0.75rem;">Built for Malaysian WhatsApp Buying Behavior</h2>
+      </div>
+    </div>
+    <div class="process-strip">
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">01</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">EN / BM / ZH Triage</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Handles bilingual phrasing, price inquiries, and service FAQs 24/7.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">02</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Lead Qualification</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Captures name, branch preference, budget, and urgency before alerting staff.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">03</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">CRM & Sheet Sync</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Writes clean lead data straight into HighLevel, Zoho, or HubSpot.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">04</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">No-Show Recovery</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Automated WhatsApp reminders and re-engagement sequences recover dropped leads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray">
+    <div class="container">
+      <h2 class="text-h2" style="margin-bottom: 2rem;">WhatsApp AI Malaysia FAQ</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        {faqs.map((faq) => (
+          <div style="background: var(--white); border: 2px solid var(--black); padding: 2rem;">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+            <p class="text-body">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--inverse">
+    <div class="container">
+      <h2 class="text-h2" style="margin-bottom: 1.5rem;">Stop losing after-hours WhatsApp inquiries</h2>
+      <div class="cta-stripe-actions">
+        <a href="/my/pricing" class="btn btn-neon">View RM Pricing</a>
+        <a href="/my/services#request" class="btn btn-outline-light">Request Build Brief</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

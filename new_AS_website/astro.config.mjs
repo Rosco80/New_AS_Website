@@ -22,9 +22,20 @@ export default defineConfig({
     studioBasePath: '/admin',
     studioRouterHistory: 'hash'
   }), react(), sitemap({
-    filter: (page) => !page.includes('/admin')
+    filter: (page) => {
+      const excluded = [
+        '/admin',
+        '/my/case-studies',
+        '/my/seo-report',
+        '/my/cookies',
+        '/my/disclaimer',
+        '/my/privacy',
+        '/my/terms'
+      ];
+      return !excluded.some((path) => page.includes(path));
+    }
   })],
-    vite: {
+  vite: {
     server: {
       proxy: {
         '/ingest/static': {

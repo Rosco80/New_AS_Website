@@ -1,4 +1,4 @@
-﻿---
+---
 interface Props {
   locale?: 'en' | 'en-MY' | 'ms-MY' | 'en-GB';
   body?: string;
@@ -50,6 +50,7 @@ const copy = {
 };
 
 const text = copy[locale];
+const emailId = `newsletter-email-${locale}`;
 ---
 
 <section class="newsletter-section" data-newsletter-locale={locale}>
@@ -57,7 +58,21 @@ const text = copy[locale];
     <h2 class="text-h2">{text.heading}</h2>
     <p class="newsletter-copy">{text.body}</p>
     <form class="newsletter-form" data-newsletter-form novalidate>
-      <input type="email" name="email" placeholder={text.placeholder} required />
+      <label for={emailId} class="visually-hidden">{text.placeholder}</label>
+      <input
+        id={emailId}
+        type="email"
+        name="email"
+        placeholder={text.placeholder}
+        autocomplete="email"
+        inputmode="email"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="send"
+        aria-invalid="false"
+        required
+      />
       <button type="submit" class="btn btn-solid-accent" data-default-label={text.button} data-joining-label={text.joining}>
         {text.button}
       </button>
@@ -95,8 +110,21 @@ const text = copy[locale];
     border: 2px solid var(--black, #050505);
     border-radius: var(--radius-pill, 99px);
     font-family: var(--font-sans, inherit);
+    font-size: max(1rem, 1em);
     font-weight: 600;
+    min-height: 48px;
     outline: none;
+  }
+
+  .newsletter-form input:focus-visible {
+    outline: 3px solid var(--black, #050505);
+    outline-offset: 2px;
+  }
+
+  .newsletter-form input:user-invalid,
+  .newsletter-form input.is-field-invalid {
+    border-color: #b91c1c;
+    background-color: #fef2f2;
   }
 
   .newsletter-status {
@@ -148,12 +176,32 @@ const text = copy[locale];
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+      const emailInput = form.querySelector('input[name="email"]');
+      if (emailInput instanceof HTMLInputElement) {
+        const syncInput = (force = false) => {
+          const invalid = force ? !emailInput.validity.valid : emailInput.matches(':user-invalid');
+          emailInput.classList.toggle('is-field-invalid', invalid);
+          emailInput.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        };
+        emailInput.addEventListener('blur', () => syncInput(false));
+        emailInput.addEventListener('input', () => {
+          if (emailInput.classList.contains('is-field-invalid') || emailInput.getAttribute('aria-invalid') === 'true') {
+            syncInput(false);
+          }
+        });
+        form.addEventListener('reset', () => {
+          setTimeout(() => {
+            emailInput.classList.remove('is-field-invalid');
+            emailInput.setAttribute('aria-invalid', 'false');
+          });
+        });
+      }
+
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
 
         const newsletterForm = event.currentTarget;
         if (!(newsletterForm instanceof HTMLFormElement)) return;
-        if (!newsletterForm.reportValidity()) return;
 
         const section = newsletterForm.closest('[data-newsletter-locale]');
         const input = newsletterForm.querySelector('input[name="email"]');
@@ -161,6 +209,14 @@ const text = copy[locale];
         const status = section?.querySelector('[data-newsletter-status]');
 
         if (!(input instanceof HTMLInputElement) || !(button instanceof HTMLButtonElement) || !(status instanceof HTMLElement)) return;
+
+        if (!newsletterForm.checkValidity()) {
+          input.classList.add('is-field-invalid');
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          newsletterForm.reportValidity();
+          return;
+        }
 
         const defaultLabel = button.dataset.defaultLabel || button.textContent || 'Subscribe Now';
         const joiningLabel = button.dataset.joiningLabel || 'Joining...';

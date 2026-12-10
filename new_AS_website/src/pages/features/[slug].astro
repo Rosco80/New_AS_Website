@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FEATURES, type FeaturePageData } from '../../data/features';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return FEATURES.map((feature) => ({
+    params: { slug: feature.slug },
+    props: { feature }
+  }));
+}
+
+interface Props {
+  feature: FeaturePageData;
+}
+
+const { feature } = Astro.props;
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": feature.title,
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, Cloud",
+  "description": feature.metaDescription,
+  "provider": {
+    "@type": "Organization",
+    "name": "Autoflow Solutions",
+    "url": "https://autoflow-solutions.com"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": feature.priceUsd,
+    "priceCurrency": "USD"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": feature.faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+
+const roiUrl = `/tools/automation-roi-calculator?tier=${feature.roiTier}&hours=${feature.roiHours}&staff=${feature.roiStaff}`;
+---
+
+<BaseLayout
+  title={feature.metaTitle}
+  description={feature.metaDescription}
+  schemaData={[softwareSchema, faqSchema]}
+>
+  <header class="hero" style="min-height: 75vh;">
+    <div class="hero-left">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">{feature.badge}</span>
+      <h1 class="text-display" style="font-size: clamp(2.5rem, 4.5vw, 4.25rem);">{feature.title}</h1>
+      <p class="text-body-lg" style="margin-top: 1.25rem; margin-bottom: 2rem;">{feature.subtitle}</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
+        <a href={roiUrl} class="btn btn-outline">Calculate ROI for This Flow</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div style="padding: 2.5rem; width: 100%; max-width: 520px;">
+        <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 16px 16px 0 var(--black);">
+          <div class="card-header">
+            <span class="label-micro">{feature.category}</span>
+            <span class="status" aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%; border: 1px solid var(--black);"></span>
+          </div>
+          <div class="feature-metrics">
+            {feature.outcomes.map((m) => (
+              <div class="feature-metric-row">
+                <span class="label-micro">{m.label}</span>
+                <strong style="font-size: 1.5rem; font-weight: 900;">{m.value}</strong>
+              </div>
+            ))}
+          </div>
+          <p class="text-body" style="font-size: 0.85rem; margin-top: 1.25rem;">
+            Starting from <strong>${Number(feature.priceUsd).toLocaleString('en-US')}</strong> (or <strong>RM {Number(feature.priceMyr).toLocaleString('en-MY')}</strong> for Malaysia deployments).
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="density-section density-section--gray">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <span class="label-micro">The Bottleneck</span>
+        <h2 class="text-h2" style="margin-top: 0.75rem;">{feature.painPointHeadline}</h2>
+      </div>
+      <ul class="brand-list" style="margin: 0;">
+        {feature.painPoints.map((pt) => (
+          <li>{pt}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="density-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Architecture</span>
+        <h2 class="text-h2" style="margin-top: 0.75rem;">{feature.workflowTitle}</h2>
+      </div>
+    </div>
+    <div class="process-strip">
+      {feature.workflowSteps.map((s) => (
+        <div class="step-cell">
+          <span class="step-num" aria-hidden="true">{s.step}</span>
+          <h3 class="text-h3" style="margin-bottom: 0.5rem;">{s.title}</h3>
+          <p class="text-body" style="font-size: 0.95rem;">{s.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <span class="label-micro">FAQ</span>
+        <h2 class="text-h2" style="margin-top: 0.75rem;">Common Questions</h2>
+      </div>
+      <div class="feature-faq-grid">
+        {feature.faqs.map((faq) => (
+          <div class="feature-faq-card">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+            <p class="text-body">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--inverse">
+    <div class="container">
+      <h2 class="text-h2" style="margin-bottom: 1.5rem;">Ready to deploy this in your stack?</h2>
+      <div class="cta-stripe-actions">
+        <a href="/services#request" class="btn btn-neon">Request a Build Brief</a>
+        <a href={roiUrl} class="btn btn-outline-light">Open Pre-Loaded ROI Calculator</a>
+        <a href={feature.relatedVerticalUrl} class="btn btn-outline-light">{feature.relatedVerticalLabel}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .feature-metrics {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .feature-metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .feature-faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feature-faq-card {
+    background: var(--white);
+    border: 2px solid var(--black);
+    padding: 2rem;
+    box-shadow: 8px 8px 0 var(--black);
+  }
+</style>

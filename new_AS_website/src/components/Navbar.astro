@@ -28,29 +28,29 @@ const isActive = (path) => {
     return currentPath === localized || (localized === '/' && currentPath === '');
 };
 ---
-<nav>
+<nav aria-label="Primary">
     <div class="container flex-between" style="height: 100%;">
         <a href={localizePath('/')} class="logo" style="z-index: 101;">
             <img src="/AS%20logos/logo-square-light-initials-removebg-preview.webp" alt="Autoflow Solutions Logo" width="48" height="48" style="height: 48px; width: auto;" />
             Autoflow Solutions
         </a>
         
-        <button class="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="mobile-menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="primary-nav-menu">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="3" y1="12" x2="21" y2="12" class="line-mid"></line>
                 <line x1="3" y1="6" x2="21" y2="6" class="line-top"></line>
                 <line x1="3" y1="18" x2="21" y2="18" class="line-bottom"></line>
             </svg>
         </button>
 
-        <div class="nav-menu">
+        <div class="nav-menu" id="primary-nav-menu">
             <div class="nav-links">
-                <a href={localizePath('/services')} class={isActive('/services') ? "active" : ""}>Services</a>
-                <a href={localizePath('/case-studies')} class={isActive('/case-studies') ? "active" : ""}>Case Studies</a>
-                <a href={localizePath('/tools/automation-roi-calculator')} class={isActive('/tools/automation-roi-calculator') ? "active" : ""}>ROI Calculator</a>
-                <a href={localizePath('/resources')} class={isActive('/resources') ? "active" : ""}>Resources</a>
-                <a href={localizePath('/blog')} class={isActive('/blog') ? "active" : ""}>Blog</a>
-                <a href={localizePath('/about')} class={isActive('/about') ? "active" : ""}>About</a>
+                <a href={localizePath('/services')} class={isActive('/services') ? "active" : ""} aria-current={isActive('/services') ? "page" : undefined}>Services</a>
+                <a href={localizePath('/case-studies')} class={isActive('/case-studies') ? "active" : ""} aria-current={isActive('/case-studies') ? "page" : undefined}>Case Studies</a>
+                <a href={localizePath('/tools/automation-roi-calculator')} class={isActive('/tools/automation-roi-calculator') ? "active" : ""} aria-current={isActive('/tools/automation-roi-calculator') ? "page" : undefined}>ROI Calculator</a>
+                <a href={localizePath('/resources')} class={isActive('/resources') ? "active" : ""} aria-current={isActive('/resources') ? "page" : undefined}>Resources</a>
+                <a href={localizePath('/blog')} class={isActive('/blog') ? "active" : ""} aria-current={isActive('/blog') ? "page" : undefined}>Blog</a>
+                <a href={localizePath('/about')} class={isActive('/about') ? "active" : ""} aria-current={isActive('/about') ? "page" : undefined}>About</a>
             </div>
             <div class="nav-actions">
                 <a href="/self-audit" class="btn btn-solid nav-cta">Start Free AI Audit</a>
@@ -131,6 +131,7 @@ const isActive = (path) => {
             padding: var(--space-xl) var(--space-md);
             transform: translateY(-100%);
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overscroll-behavior: contain;
             z-index: 100;
         }
 
@@ -161,16 +162,51 @@ const isActive = (path) => {
     document.addEventListener('DOMContentLoaded', () => {
         const toggle = document.querySelector('.mobile-menu-toggle');
         const menu = document.querySelector('.nav-menu');
-        
-        if(toggle && menu) {
-            toggle.addEventListener('click', () => {
-                menu.classList.toggle('open');
-                const isOpen = menu.classList.contains('open');
-                toggle.setAttribute('aria-expanded', isOpen);
-                
-                // Prevent body scroll when menu is open
-                document.body.style.overflow = isOpen ? 'hidden' : 'auto';
-            });
-        }
+        if (!toggle || !menu) return;
+
+        const mq = window.matchMedia('(max-width: 1024px)');
+        const bgRegions = () => document.querySelectorAll('main, footer');
+
+        const syncState = (isOpen, restoreFocus = false) => {
+            menu.classList.toggle('open', isOpen);
+            toggle.setAttribute('aria-expanded', String(isOpen));
+
+            if (mq.matches) {
+                menu.inert = !isOpen;
+                bgRegions().forEach((el) => { el.inert = isOpen; });
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            } else {
+                menu.inert = false;
+                bgRegions().forEach((el) => { el.inert = false; });
+                document.body.style.overflow = '';
+            }
+
+            if (isOpen && mq.matches) {
+                menu.querySelector('a')?.focus();
+            } else if (!isOpen && restoreFocus) {
+                toggle.focus();
+            }
+        };
+
+        syncState(false);
+
+        toggle.addEventListener('click', () => {
+            const nextOpen = !menu.classList.contains('open');
+            syncState(nextOpen, !nextOpen);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menu.classList.contains('open')) {
+                syncState(false, true);
+            }
+        });
+
+        mq.addEventListener('change', () => {
+            if (!mq.matches && menu.classList.contains('open')) {
+                syncState(false);
+            } else {
+                syncState(menu.classList.contains('open'));
+            }
+        });
     });
 </script>

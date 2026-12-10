@@ -19,12 +19,23 @@ const localizePath = (path) => {
     return result.endsWith('/') && result.length > 1 ? result.slice(0, -1) : result;
 };
 
+const isMy = langPrefix === '/my';
+
 const labels = {
     company: isMalay ? "Syarikat" : "Company",
     about: isMalay ? "Tentang Kami" : "About Us",
     process: isMalay ? "Proses Kami" : "Our Process",
     careers: isMalay ? "Kerjaya" : "Careers",
     services: isMalay ? "Perkhidmatan" : "Services",
+    solutionsLabel: isMalay ? "Penyelesaian" : "Solutions",
+    pricing: isMalay ? "Harga & Kos" : "Pricing",
+    whatsapp: isMalay ? "Automasi WhatsApp" : "WhatsApp AI",
+    myinvois: "LHDN MyInvois",
+    healthcare: isMalay ? "Klinik & Kesihatan" : "Healthcare & Clinics",
+    legalVert: isMalay ? "Firma Guaman" : "Legal",
+    logistics: isMalay ? "Logistik" : "Logistics",
+    ecommerce: isMalay ? "E-Dagang" : "E-Commerce",
+    profServices: isMalay ? "Perkhidmatan Profesional" : "Professional Services",
     resourcesLabel: isMalay ? "Sumber" : "Resources",
     resources: isMalay ? "Sumber" : "Resources",
     seoReport: isMalay ? "Laporan SEO Percuma" : "Free SEO Report",
@@ -44,7 +55,7 @@ const labels = {
         <div class="footer-top">
             <div style="max-width: 400px;">
                 <a href={localizePath('/')} class="logo" style="color: var(--white); margin-bottom: var(--space-md); display: inline-flex; align-items: center; gap: 10px;">
-                    <img src="/AS%20logos/logo-square-dark-initials-removebg-preview.webp" alt="Autoflow Solutions Logo" width="48" height="48" style="height: 48px; width: auto;" />
+                    <img src="/AS%20logos/logo-square-dark-initials-removebg-preview.webp" alt="Autoflow Solutions Logo" width="48" height="48" loading="lazy" decoding="async" style="height: 48px; width: auto;" />
                     Autoflow Solutions
                 </a>
                 <p class="text-body" style="color: var(--gray-light); font-weight: 500;">Simplify. Automate. Thrive.</p>
@@ -61,6 +72,17 @@ const labels = {
                     <a href={localizePath('/process')}>{labels.process}</a>
                     <a href={localizePath('/careers')}>{labels.careers}</a>
                     <a href={localizePath('/services')}>{labels.services}</a>
+                </div>
+                <div class="footer-col">
+                    <span class="label-micro">{labels.solutionsLabel}</span>
+                    <a href={isMy ? '/my/pricing' : '/pricing'}>{labels.pricing}</a>
+                    <a href={isMy ? '/my/whatsapp-automation' : '/whatsapp-automation'}>{labels.whatsapp}</a>
+                    <a href={isMy ? '/my/lhdn-myinvois-automation' : '/lhdn-myinvois-automation'}>{labels.myinvois}</a>
+                    <a href={localizePath('/healthcare-automation')}>{labels.healthcare}</a>
+                    <a href={localizePath('/logistics-automation')}>{labels.logistics}</a>
+                    <a href={localizePath('/ecommerce-automation')}>{labels.ecommerce}</a>
+                    <a href={localizePath('/legal-automation')}>{labels.legalVert}</a>
+                    <a href={localizePath('/professional-services-automation')}>{labels.profServices}</a>
                 </div>
                 <div class="footer-col">
                     <span class="label-micro">{labels.resourcesLabel}</span>

@@ -79,6 +79,10 @@
 
 /* Chat Window Box */
 .af-chat-window {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  position: static;
   width: 380px;
   max-width: calc(100vw - 32px);
   height: 560px;
@@ -298,9 +302,17 @@
   animation: afTypingDots 1.4s infinite ease-in-out both;
 }
 
-.af-chat-typing-bubble .dot:nth-child(1) { animation-delay: -0.32s; }
-.af-chat-typing-bubble .dot:nth-child(2) { animation-delay: -0.16s; }
-.af-chat-typing-bubble .dot:nth-child(3) { animation-delay: 0s; }
+@supports (animation-delay: calc(sibling-index() * 0.1s)) {
+  .af-chat-typing-bubble .dot {
+    animation-delay: calc((sibling-index() - 3) * 0.16s);
+  }
+}
+
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+  .af-chat-typing-bubble .dot:nth-child(1) { animation-delay: -0.32s; }
+  .af-chat-typing-bubble .dot:nth-child(2) { animation-delay: -0.16s; }
+  .af-chat-typing-bubble .dot:nth-child(3) { animation-delay: 0s; }
+}
 
 /* Input Bar */
 .af-chat-input-bar {
@@ -408,6 +420,22 @@
 @keyframes afTypingDots {
   0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
   40% { transform: scale(1); opacity: 1; }
+}
+
+.af-chat-launcher:focus-visible,
+.af-chat-icon-btn:focus-visible,
+.af-chat-chip:focus-visible,
+.af-chat-send-btn:focus-visible,
+.af-chat-input-bar input:focus-visible {
+  outline: 2px solid var(--neon, #c4ef17);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-chat-typing-bubble .dot,
+  .af-chat-launcher-badge {
+    animation: none;
+  }
 }
 
 /* Mobile Responsiveness (< 640px) */

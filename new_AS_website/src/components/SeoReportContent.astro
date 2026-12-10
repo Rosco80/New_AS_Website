@@ -1,23 +1,23 @@
-﻿---
+---
 const countryCodes = [
-  { code: "+1", country: "US", flag: "ðŸ‡ºðŸ‡¸" },
-  { code: "+1", country: "CA", flag: "ðŸ‡¨ðŸ‡¦" },
-  { code: "+44", country: "UK", flag: "ðŸ‡¬ðŸ‡§" },
-  { code: "+60", country: "MY", flag: "ðŸ‡²ðŸ‡¾" },
-  { code: "+61", country: "AU", flag: "ðŸ‡¦ðŸ‡º" },
-  { code: "+65", country: "SG", flag: "ðŸ‡¸ðŸ‡¬" },
-  { code: "+39", country: "IT", flag: "ðŸ‡®ðŸ‡¹" },
-  { code: "+33", country: "FR", flag: "ðŸ‡«ðŸ‡·" },
-  { code: "+49", country: "DE", flag: "ðŸ‡©ðŸ‡ª" },
+  { code: "+1", country: "US", flag: "🇺🇸" },
+  { code: "+1", country: "CA", flag: "🇨🇦" },
+  { code: "+44", country: "UK", flag: "🇬🇧" },
+  { code: "+60", country: "MY", flag: "🇲🇾" },
+  { code: "+61", country: "AU", flag: "🇦🇺" },
+  { code: "+65", country: "SG", flag: "🇸🇬" },
+  { code: "+39", country: "IT", flag: "🇮🇹" },
+  { code: "+33", country: "FR", flag: "🇫🇷" },
+  { code: "+49", country: "DE", flag: "🇩🇪" },
 ];
 ---
 
-<main class="audit-page">
+<div class="audit-page">
     <header class="audit-hero">
         <div class="container text-center">
             <span class="label-micro" style="margin-bottom: 1.5rem; color: #c4ef17; border-color: #c4ef17;">The Intelligence Engine</span>
             <h1 class="text-display" style="margin-bottom: 2rem;">GET YOUR FREE<br>SEO REPORT.</h1>
-            <p class="text-body-lg" style="max-width: 700px; margin: 0 auto; color: #c4ef17; opacity: 0.9;">Comprehensive technical analysis â€¢ Content roadmap â€¢ Competitive insights. Stop guessing and start ranking.</p>
+            <p class="text-body-lg" style="max-width: 700px; margin: 0 auto; color: #c4ef17; opacity: 0.9;">Comprehensive technical analysis • Content roadmap • Competitive insights. Stop guessing and start ranking.</p>
         </div>
     </header>
 
@@ -27,7 +27,7 @@ const countryCodes = [
             <div class="benefits-panel">
                 <div class="blueprint-card">
                     <span class="label-micro" style="color: #c4ef17; border-color: #c4ef17;">ANALYSIS_PARAMETERS.EXE</span>
-                    <h3 class="text-h3" style="margin: 1.5rem 0;">What You'll Receive</h3>
+                    <h2 class="text-h3" style="margin: 1.5rem 0;">What You'll Receive</h2>
                     <ul class="benefit-list">
                         <li>Technical SEO Health Audit</li>
                         <li>AI Search Optimization Audit & Improvement Steps</li>
@@ -44,89 +44,96 @@ const countryCodes = [
             <div class="form-panel">
                 <div class="audit-form-card" id="formContainer">
                     <div class="neon-bar"></div>
-                    <h3 class="text-h3" style="margin-bottom: 2rem;">Start Your Audit</h3>
+                    <h2 class="text-h3" style="margin-bottom: 2rem;">Start Your Audit</h2>
                     
-                    <form id="seoAuditForm" class="bold-form">
+                    <form id="seoAuditForm" class="bold-form" novalidate>
                         <div class="form-row">
                             <div class="input-group">
-                                <label>Full Name</label>
-                                <input type="text" name="fullName" placeholder="John Doe" required />
+                                <label for="seo-full-name">Full Name</label>
+                                <input type="text" id="seo-full-name" name="fullName" placeholder="John Doe" autocomplete="name" enterkeyhint="next" data-error="seo-full-name-error" required />
+                                <p id="seo-full-name-error" class="field-error">Please enter your full name.</p>
                             </div>
                             <div class="input-group">
-                                <label>Email Address</label>
-                                <input type="email" name="email" placeholder="john@company.com" required />
+                                <label for="seo-email">Email Address</label>
+                                <input type="email" id="seo-email" name="email" placeholder="john@company.com" autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" data-error="seo-email-error" required />
+                                <p id="seo-email-error" class="field-error">Please enter a valid email address (you@company.com).</p>
                             </div>
                         </div>
 
                         <div class="input-group">
-                            <label>Company Name</label>
-                            <input type="text" name="companyName" placeholder="Acme Corp" required />
+                            <label for="seo-company-name">Company Name</label>
+                            <input type="text" id="seo-company-name" name="companyName" placeholder="Acme Corp" autocomplete="organization" enterkeyhint="next" data-error="seo-company-name-error" required />
+                            <p id="seo-company-name-error" class="field-error">Please enter your company name.</p>
                         </div>
 
                         <div class="form-row">
-                            <div class="input-group" style="flex: 0 0 100px;">
-                                <label>Code</label>
-                                <select name="countryCode" required>
+                            <div class="input-group" style="flex: 0 0 110px;">
+                                <label for="seo-country-code">Code</label>
+                                <select id="seo-country-code" name="countryCode" autocomplete="tel-country-code" required>
                                     {countryCodes.map(c => (
                                         <option value={`${c.code}-${c.country}`}>{c.flag} {c.code}</option>
                                     ))}
                                 </select>
                             </div>
                             <div class="input-group" style="flex: 1;">
-                                <label>Phone Number</label>
-                                <input type="tel" name="phoneNumber" placeholder="123 456 789" required />
+                                <label for="seo-phone">Phone Number</label>
+                                <input type="tel" id="seo-phone" name="phoneNumber" placeholder="123 456 789" autocomplete="tel-national" inputmode="tel" enterkeyhint="next" data-error="seo-phone-error" required />
+                                <p id="seo-phone-error" class="field-error">Please enter your phone number.</p>
                             </div>
                         </div>
 
                         <div class="input-group">
-                            <label>Company Website</label>
-                            <input type="url" name="companyWebsite" placeholder="https://example.com" required />
+                            <label for="seo-website">Company Website</label>
+                            <input type="url" id="seo-website" name="companyWebsite" placeholder="https://example.com" autocomplete="url" inputmode="url" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" data-error="seo-website-error" required />
+                            <p id="seo-website-error" class="field-error">Please enter a valid website URL starting with https:// or http://.</p>
                         </div>
 
                         <div class="form-row">
                             <div class="input-group">
-                                <label>Run Google Ads?</label>
+                                <label for="googleAdsSelect">Run Google Ads?</label>
                                 <select name="runsGoogleAds" id="googleAdsSelect">
                                     <option value="no">No</option>
                                     <option value="yes">Yes</option>
                                 </select>
                             </div>
                             <div class="input-group" id="googleAdsSpendGroup" style="display: none;">
-                                <label>Monthly Spend</label>
-                                <input type="text" name="googleAdsSpend" placeholder="e.g. $1,000" />
+                                <label for="seo-google-ads-spend">Monthly Spend</label>
+                                <input type="text" id="seo-google-ads-spend" name="googleAdsSpend" placeholder="e.g. $1,000" disabled />
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="input-group">
-                                <label>Run Meta Ads?</label>
+                                <label for="metaAdsSelect">Run Meta Ads?</label>
                                 <select name="runsMetaAds" id="metaAdsSelect">
                                     <option value="no">No</option>
                                     <option value="yes">Yes</option>
                                 </select>
                             </div>
                             <div class="input-group" id="metaAdsSpendGroup" style="display: none;">
-                                <label>Monthly Spend</label>
-                                <input type="text" name="metaAdsSpend" placeholder="e.g. $1,000" />
+                                <label for="seo-meta-ads-spend">Monthly Spend</label>
+                                <input type="text" id="seo-meta-ads-spend" name="metaAdsSpend" placeholder="e.g. $1,000" disabled />
                             </div>
                         </div>
+
+                        <div id="seoFormErrorBanner" class="form-error-banner" role="alert" style="display: none;"></div>
 
                         <button type="submit" class="btn-submit-pill" id="submitBtn">Generate My Report</button>
                     </form>
                 </div>
 
                 <!-- Success Message -->
-                <div id="successMessage" class="success-card" style="display: none;">
+                <div id="successMessage" class="success-card" style="display: none;" tabindex="-1">
                     <div class="neon-bar"></div>
-                    <div class="success-icon">âœ“</div>
+                    <div class="success-icon" aria-hidden="true">✓</div>
                     <h3 class="text-h3">Transmission Received.</h3>
                     <p class="text-body" style="margin: 1.5rem 0;">Your SEO analysis is being compiled. You will receive the PDF report at your email address within 30 minutes.</p>
-                    <button id="resetBtn" class="btn btn-outline" style="width: 100%;">Submit Another</button>
+                    <button type="button" id="resetBtn" class="btn btn-outline" style="width: 100%;">Submit Another</button>
                 </div>
             </div>
         </div>
     </section>
-</main>
+</div>
 
 <script is:inline>
     (function() {
@@ -135,37 +142,84 @@ const countryCodes = [
         const successMessage = document.getElementById('successMessage');
         const submitBtn = document.getElementById('submitBtn');
         const resetBtn = document.getElementById('resetBtn');
+        const errorBanner = document.getElementById('seoFormErrorBanner');
 
         const googleAdsSelect = document.getElementById('googleAdsSelect');
         const googleAdsSpendGroup = document.getElementById('googleAdsSpendGroup');
+        const googleAdsSpendInput = document.getElementById('seo-google-ads-spend');
         const metaAdsSelect = document.getElementById('metaAdsSelect');
         const metaAdsSpendGroup = document.getElementById('metaAdsSpendGroup');
+        const metaAdsSpendInput = document.getElementById('seo-meta-ads-spend');
+
+        const linkError = (el, shown) => {
+            const errorId = el.dataset.error;
+            if (!errorId) return;
+            const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+            if (shown) ids.push(errorId);
+            if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+            else el.removeAttribute('aria-describedby');
+        };
+
+        const syncAria = (el, forceShow = false) => {
+            if (!el || !el.matches || !el.matches('input, select, textarea')) return;
+            const invalid = forceShow ? !el.validity.valid : el.matches(':user-invalid');
+            el.classList.toggle('is-field-invalid', invalid);
+            el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+            linkError(el, invalid);
+        };
+
+        if (form) {
+            form.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+            form.addEventListener('blur', (e) => syncAria(e.target), true);
+            form.addEventListener('input', (e) => {
+                if (e.target.hasAttribute('aria-invalid')) syncAria(e.target);
+            });
+            form.addEventListener('change', (e) => syncAria(e.target), true);
+        }
 
         if (resetBtn) {
             resetBtn.addEventListener('click', () => location.reload());
         }
 
-        if (googleAdsSelect) {
+        if (googleAdsSelect && googleAdsSpendGroup && googleAdsSpendInput) {
             googleAdsSelect.addEventListener('change', (e) => {
-                googleAdsSpendGroup.style.display = e.target.value === 'yes' ? 'block' : 'none';
+                const show = e.target.value === 'yes';
+                googleAdsSpendGroup.style.display = show ? 'block' : 'none';
+                googleAdsSpendInput.disabled = !show;
             });
         }
-        if (metaAdsSelect) {
+        if (metaAdsSelect && metaAdsSpendGroup && metaAdsSpendInput) {
             metaAdsSelect.addEventListener('change', (e) => {
-                metaAdsSpendGroup.style.display = e.target.value === 'yes' ? 'block' : 'none';
+                const show = e.target.value === 'yes';
+                metaAdsSpendGroup.style.display = show ? 'block' : 'none';
+                metaAdsSpendInput.disabled = !show;
             });
         }
 
         if (form) {
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
+                if (errorBanner) {
+                    errorBanner.style.display = 'none';
+                    errorBanner.textContent = '';
+                }
+
+                const fields = Array.from(form.querySelectorAll('input, select, textarea')).filter((el) => !el.disabled);
+                fields.forEach((el) => syncAria(el, true));
+
+                const firstInvalid = fields.find((el) => !el.validity.valid);
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                    return;
+                }
+
                 submitBtn.disabled = true;
                 submitBtn.innerText = 'Initializing...';
 
                 const formData = new FormData(form);
                 const data = Object.fromEntries(formData.entries());
                 
-                const dialCode = data.countryCode.split('-')[0];
+                const dialCode = String(data.countryCode || '').split('-')[0];
                 data.phoneNumber = `${dialCode}${data.phoneNumber}`;
 
                 try {
@@ -178,13 +232,20 @@ const countryCodes = [
                     if (response.ok) {
                         formContainer.style.display = 'none';
                         successMessage.style.display = 'block';
+                        successMessage.focus();
                     } else {
-                        alert('Submission failed. Please try again or contact support.');
+                        if (errorBanner) {
+                            errorBanner.textContent = 'Submission failed. Please try again or contact support.';
+                            errorBanner.style.display = 'block';
+                        }
                         submitBtn.disabled = false;
                         submitBtn.innerText = 'Generate My Report';
                     }
                 } catch (err) {
-                    alert('Connection error. Please check your network and try again.');
+                    if (errorBanner) {
+                        errorBanner.textContent = 'Connection error. Please check your network and try again.';
+                        errorBanner.style.display = 'block';
+                    }
                     submitBtn.disabled = false;
                     submitBtn.innerText = 'Generate My Report';
                 }
@@ -242,7 +303,7 @@ const countryCodes = [
     }
 
     .benefit-list li::before {
-        content: "âœ“";
+        content: "✓";
         color: var(--neon);
         font-weight: 900;
     }
@@ -270,18 +331,50 @@ const countryCodes = [
     }
 
     .input-group { margin-bottom: 1.5rem; }
-    .input-group label { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+    .input-group label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
     .input-group input, .input-group select {
         width: 100%;
         padding: 12px 16px;
         border: 2px solid var(--black);
+        font-size: max(1rem, 1em);
         font-weight: 700;
+        min-height: 48px;
         outline: none;
     }
 
-    .input-group input:focus, .input-group select:focus {
+    .input-group input:focus-visible, .input-group select:focus-visible {
         background: var(--gray-bg);
-        border-color: var(--neon);
+        outline: 3px solid var(--black);
+        outline-offset: 2px;
+    }
+
+    .input-group :is(input, select):user-invalid,
+    .input-group :is(input, select).is-field-invalid {
+        border-color: #b91c1c;
+        background-color: #fef2f2;
+    }
+
+    .field-error {
+        display: none;
+        color: #b91c1c;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-top: 6px;
+    }
+
+    .input-group :is(input, select):user-invalid + .field-error,
+    .input-group :is(input, select).is-field-invalid + .field-error {
+        display: block;
+    }
+
+    .form-error-banner {
+        margin-bottom: 1rem;
+        padding: 0.85rem 1rem;
+        border: 2px solid #b91c1c;
+        background: #fef2f2;
+        color: #991b1b;
+        font-weight: 700;
+        font-size: 0.9rem;
     }
 
     .btn-submit-pill {
@@ -302,6 +395,11 @@ const countryCodes = [
         background: var(--neon);
         color: var(--black);
         transform: scale(1.02);
+    }
+
+    .btn-submit-pill:focus-visible {
+        outline: 3px solid var(--black);
+        outline-offset: 3px;
     }
 
     .btn-submit-pill:disabled {
@@ -327,4 +425,3 @@ const countryCodes = [
         .audit-form-card { padding: 2rem 1.5rem; }
     }
 </style>
-

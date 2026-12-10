@@ -1,0 +1,187 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  locale?: 'default' | 'my' | 'ms' | 'uk';
+}
+
+const { slug, title, locale = 'default' } = Astro.props;
+
+const text = `${slug} ${title}`.toLowerCase();
+const isMy = locale === 'my';
+const isMs = locale === 'ms';
+
+const roiBase =
+  locale === 'my'
+    ? '/my/tools/automation-roi-calculator'
+    : locale === 'ms'
+      ? '/ms/tools/automation-roi-calculator'
+      : locale === 'uk'
+        ? '/uk/tools/automation-roi-calculator'
+        : '/tools/automation-roi-calculator';
+
+const currencyParam = isMy || isMs ? '&currency=MYR' : locale === 'uk' ? '&currency=GBP' : '&currency=USD';
+
+let match = {
+  href: '/features/lean-ops-automation-stack',
+  label: isMs ? 'Susunan Automasi Operasi Ramping' : 'Lean Ops Automation Stack',
+  desc: isMs
+    ? 'Lihat bagaimana pasukan kecil mengautomasikan onboarding, CRM, dan makluman.'
+    : 'See how lean teams automate client onboarding, CRM sync, and internal ops.',
+  tier: 'operations',
+  hours: 20,
+  staff: 4
+};
+
+if (/whatsapp|lead|chat|follow|inquiry/.test(text)) {
+  match = {
+    href: isMy ? '/my/whatsapp-automation' : '/whatsapp-automation',
+    label: isMs ? 'Automasi AI WhatsApp' : 'WhatsApp AI Automation',
+    desc: isMs
+      ? 'Balas prospek WhatsApp dalam <3 saat dan selaras ke CRM anda 24/7.'
+      : 'Reply to WhatsApp leads in under 3 seconds, qualify buyers, and sync your CRM 24/7.',
+    tier: 'engagement',
+    hours: 14,
+    staff: 3
+  };
+} else if (/invois|invoice|tax|billing|accounting|ocr|pdf|data/.test(text)) {
+  match = {
+    href: isMy || isMs ? '/my/lhdn-myinvois-automation' : '/lhdn-myinvois-automation',
+    label: isMs ? 'Automasi LHDN MyInvois & Invois' : 'LHDN MyInvois & Invoice OCR',
+    desc: isMs
+      ? 'Ekstrak PDF pembekal, sahkan TIN, dan selaraskan ke perakaunan anda.'
+      : 'Extract supplier PDFs, validate tax IDs, and reconcile accounting automatically.',
+    tier: 'operations',
+    hours: 20,
+    staff: 4
+  };
+} else if (/warehouse|logistics|freight|supply/.test(text)) {
+  match = {
+    href: '/features/automated-warehousing-ocr',
+    label: isMs ? 'Saluran OCR Pergudangan Automatik' : 'Automated Warehousing OCR',
+    desc: isMs
+      ? 'Kurangkan kemasukan data manual penghantaran fret sebanyak 85%.'
+      : 'Cut manual freight and packing-list keying by 85% with Vision + LLM OCR.',
+    tier: 'operations',
+    hours: 18,
+    staff: 4
+  };
+} else if (/clinic|patient|health|medical|dental/.test(text)) {
+  match = {
+    href: '/features/clinic-patient-intake-ai',
+    label: isMs ? 'AI Pendaftaran & Janji Temu Klinik' : 'Clinic Patient Intake AI',
+    desc: isMs
+      ? 'Tempahan janji temu automatik 24/7 dan pengurangan ketidakhadiran.'
+      : 'Automate 24/7 clinic booking, digital consent intake, and no-show reminders.',
+    tier: 'engagement',
+    hours: 20,
+    staff: 3
+  };
+} else if (/inventory|shopify|shopee|ecommerce|retail/.test(text)) {
+  match = {
+    href: '/features/omnichannel-inventory-sync',
+    label: isMs ? 'Penyelarasan Inventori Omni-saluran' : 'Omni-Channel Inventory Sync',
+    desc: isMs
+      ? 'Selaraskan stok Shopify, Shopee, Lazada, dan ERP dalam masa nyata.'
+      : 'Sync stock counts and bundle SKUs across storefronts and your ERP in real time.',
+    tier: 'operations',
+    hours: 15,
+    staff: 3
+  };
+} else if (/contract|legal|law/.test(text)) {
+  match = {
+    href: '/features/automated-contract-review',
+    label: isMs ? 'Semakan Kontrak AI Peribadi' : 'Private AI Contract Review',
+    desc: isMs
+      ? 'Kesan klausa berisiko dalam NDA dan perjanjian pembekal dengan pantas.'
+      : 'Flag risky clauses and playbook deviations across NDAs and MSAs in minutes.',
+    tier: 'execution',
+    hours: 14,
+    staff: 3
+  };
+}
+
+const roiUrl = `${roiBase}?tier=${match.tier}&hours=${match.hours}&staff=${match.staff}${currencyParam}`;
+const heading = isMs ? 'Langkah Seterusnya untuk Pasukan Anda' : 'Put This Into Practice';
+const auditLabel = isMs ? 'Mula Audit Kendiri AI Percuma' : 'Start Free AI Self Audit';
+const auditDesc = isMs
+  ? 'Kenal pasti kesesakan operasi paling mahal dalam perniagaan anda dalam 5 minit.'
+  : 'Identify your highest-ROI automation bottlenecks in 5 minutes.';
+const roiLabel = isMs ? 'Kira ROI Kes Guna Ini' : 'Calculate ROI for This Use Case';
+const roiDesc = isMs
+  ? 'Dipramuat untuk aliran kerja ini — lihat penjimatan tahunan dan tempoh pulangan.'
+  : 'Pre-loaded for this workflow — see projected annual savings and payback period.';
+---
+
+<aside class="blog-next-steps" aria-label={heading}>
+  <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 20px;">
+    <span class="label-micro" style="margin-bottom: 0.75rem;">NEXT STEPS</span>
+    <h2 class="text-h3" style="margin-bottom: 1.5rem;">{heading}</h2>
+    <div class="next-steps-grid">
+      <a href={match.href} class="next-step-card next-step-card--primary">
+        <span class="label-micro">01 // MATCHING SOLUTION</span>
+        <strong class="next-step-title">{match.label} →</strong>
+        <span class="next-step-desc">{match.desc}</span>
+      </a>
+      <a href="/self-audit" class="next-step-card">
+        <span class="label-micro">02 // ASSESSMENT</span>
+        <strong class="next-step-title">{auditLabel} →</strong>
+        <span class="next-step-desc">{auditDesc}</span>
+      </a>
+      <a href={roiUrl} class="next-step-card">
+        <span class="label-micro">03 // ROI FORECASTER</span>
+        <strong class="next-step-title">{roiLabel} →</strong>
+        <span class="next-step-desc">{roiDesc}</span>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .blog-next-steps {
+    padding: 3rem 0;
+    background: #fafafa;
+    border-top: 2px solid var(--black, #050505);
+    border-bottom: 2px solid var(--black, #050505);
+  }
+
+  .next-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .next-step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    background: var(--white, #ffffff);
+    border: 2px solid var(--black, #050505);
+    color: var(--black, #050505);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .next-step-card:hover,
+  .next-step-card:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--black, #050505);
+  }
+
+  .next-step-card--primary {
+    background: var(--neon, #c4ef17);
+  }
+
+  .next-step-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .next-step-desc {
+    font-size: 0.875rem;
+    color: var(--gray-dark, #333333);
+    line-height: 1.45;
+  }
+</style>

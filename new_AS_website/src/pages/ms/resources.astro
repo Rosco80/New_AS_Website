@@ -13,7 +13,8 @@ const fallbackResources = [
         title: "Panduan 2024 untuk Pergudangan Automatik",
         description: "Ketahui cara mengurangkan kemasukan data manual dalam penghantaran fret sebanyak 85% menggunakan OCR dan LLM.",
         meta: "Bacaan 12 Minit",
-        linkText: "MUAT TURUN →",
+        linkText: "LIHAT RANGKA →",
+        url: "/features/automated-warehousing-ocr",
         visual: "AI RANTAIAN BEKALAN v1.0"
     },
     {
@@ -22,7 +23,8 @@ const fallbackResources = [
         title: "Kerangka Penyelarasan Inventori Omni-saluran",
         description: "Rangka tindakan teknikal untuk menyelaraskan sistem Shopify, Amazon, dan ERP dalam masa nyata.",
         meta: "Teknikal",
-        linkText: "DAPATKAN AKSES →",
+        linkText: "LIHAT CIRI →",
+        url: "/features/omnichannel-inventory-sync",
         isSvg: true
     },
     {
@@ -41,7 +43,8 @@ const fallbackResources = [
         title: "Pelaksanaan AI yang Patuh HIPAA",
         description: "Tonton ketua jurutera kami membincangkan protokol keselamatan untuk mengautomasikan pendaftaran pesakit.",
         meta: "45 Minit",
-        linkText: "TONTON SEKARANG →",
+        linkText: "TEROKA AI KLINIK →",
+        url: "/features/clinic-patient-intake-ai",
         isWebinar: true
     },
     {
@@ -50,7 +53,8 @@ const fallbackResources = [
         title: "Mengautomasikan Semakan Kontrak",
         description: "Bagaimana firma guaman bersaiz sederhana menggunakan LLM peribadi untuk mempercepatkan proses penemuan dan semakan.",
         meta: "Bacaan 8 Minit",
-        linkText: "MUAT TURUN →",
+        linkText: "LIHAT CIRI →",
+        url: "/features/automated-contract-review",
         isCode: true
     },
     {
@@ -59,7 +63,8 @@ const fallbackResources = [
         title: "Skala ke ARR $10J dengan 5 Pekerja",
         description: "Susunan automasi yang digunakan oleh syarikat FinTech terkemuka untuk mengurus 50 ribu pengguna dengan pasukan kecil.",
         meta: "Keluaran Baharu",
-        linkText: "BACA KISAH →",
+        linkText: "LIHAT SUSUNAN →",
+        url: "/features/lean-ops-automation-stack",
         isResults: true
     }
 ];
@@ -122,7 +127,7 @@ const resources = sanityResources.length > 0 ? sanityResources.map((res: any) =>
         </div>
     </section>
 
-    <main class="resource-grid">
+    <div class="resource-grid">
         {resources.map((res) => (
             <div class="resource-card" data-category={res.category?.toLowerCase() || ''} data-type={res.type?.toLowerCase() || ''}>
                 <div class="card-meta">
@@ -173,7 +178,7 @@ const resources = sanityResources.length > 0 ? sanityResources.map((res: any) =>
                 </div>
             </div>
         ))}
-    </main>
+    </div>
 
     <div class="vertical-label">SUMBER_SINTAKS_V4.02</div>
 

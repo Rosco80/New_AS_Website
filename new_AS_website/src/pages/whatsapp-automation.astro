@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    question: 'Does it use the official WhatsApp Business API?',
+    answer: 'Yes. We build on official Meta WhatsApp Business API providers (360dialog, Twilio, HighLevel, or Meta Cloud API) so your business number stays compliant and reliable.'
+  },
+  {
+    question: 'Can the WhatsApp bot qualify leads and book appointments automatically?',
+    answer: 'Yes. It asks your qualification questions, answers pricing/service FAQs from your approved knowledge base, books calendar slots, and syncs everything into your CRM.'
+  },
+  {
+    question: 'What happens when a customer needs a human?',
+    answer: 'Warm handoff rules detect complex requests or high-intent buyers, pause the bot automatically, and notify your sales rep with a conversation summary.'
+  }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "WhatsApp Business AI Automation",
+  "description": "24/7 WhatsApp Business API AI agents for instant lead capture, multilingual qualification, CRM sync, and follow-up recovery.",
+  "provider": { "@type": "Organization", "name": "Autoflow Solutions", "url": "https://autoflow-solutions.com" },
+  "serviceType": "WhatsApp AI Automation",
+  "offers": { "@type": "Offer", "price": "899", "priceCurrency": "USD" }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
+};
+---
+
+<BaseLayout
+  title="WhatsApp Business AI Automation — 24/7 Lead Capture & Booking"
+  description="Reply to every WhatsApp inquiry in under 3 seconds. Qualify leads, book appointments, sync HighLevel/Zoho/HubSpot, and recover missed inquiries automatically."
+  schemaData={[serviceSchema, faqSchema]}
+>
+  <header class="hero" style="min-height: 78vh;">
+    <div class="hero-left">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">WHATSAPP BUSINESS API</span>
+      <h1 class="text-display">WHATSAPP AI AUTOMATION.</h1>
+      <p class="text-body-lg" style="margin-top: 1.25rem; margin-bottom: 2rem;">
+        Answer every WhatsApp lead in under 3 seconds, qualify buyers 24/7, book appointments, and push clean contact records straight into your CRM.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
+        <a href="/tools/automation-roi-calculator?tier=engagement&hours=14&staff=3" class="btn btn-outline">Calculate WhatsApp ROI</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div style="padding: 2.5rem; width: 100%; max-width: 500px;">
+        <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 16px 16px 0 var(--black);">
+          <div class="card-header">
+            <span class="label-micro">WHATSAPP_AGENT // LIVE</span>
+            <span class="status" aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%; border: 1px solid var(--black);"></span>
+          </div>
+          <p class="text-body" style="font-size: 0.9rem; margin-bottom: 1rem;"><strong>Prospect (9:42 PM):</strong> "Hi, how much is your clinic consultation & can I book Saturday?"</p>
+          <p class="text-body" style="font-size: 0.9rem; background: var(--neon); padding: 0.75rem; border: 1px solid var(--black); margin-bottom: 1rem;"><strong>Autoflow AI (2.1s):</strong> "Hi! Consultations are $60 and we have 10:30 AM or 2:00 PM open this Saturday. Which slot works best for you?"</p>
+          <span class="label-micro">✓ Synced to CRM • Booking Link Sent</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="density-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Workflow Architecture</span>
+        <h2 class="text-h2" style="margin-top: 0.75rem;">How Your WhatsApp Pipeline Works</h2>
+      </div>
+    </div>
+    <div class="process-strip">
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">01</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Instant Triage</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Detects language, intent, and urgency across text and voice notes within seconds.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">02</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Smart Qualification</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Collects budget, service type, and timeline without sounding robotic.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">03</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Calendar & CRM Sync</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Logs contacts into HighLevel, Zoho, or HubSpot and sends calendar confirmations.</p>
+      </div>
+      <div class="step-cell">
+        <span class="step-num" aria-hidden="true">04</span>
+        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Drop-Off Recovery</h3>
+        <p class="text-body" style="font-size: 0.95rem;">Follows up politely at 2h, 24h, and 72h if a prospect stops replying mid-chat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray">
+    <div class="container">
+      <h2 class="text-h2" style="margin-bottom: 2rem;">WhatsApp Automation FAQ</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        {faqs.map((faq) => (
+          <div style="background: var(--white); border: 2px solid var(--black); padding: 2rem;">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+            <p class="text-body">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--inverse">
+    <div class="container">
+      <h2 class="text-h2" style="margin-bottom: 1.5rem;">Turn WhatsApp into your highest-converting channel</h2>
+      <div class="cta-stripe-actions">
+        <a href="/pricing" class="btn btn-neon">See Pricing</a>
+        <a href="/services#request" class="btn btn-outline-light">Request Build Brief</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

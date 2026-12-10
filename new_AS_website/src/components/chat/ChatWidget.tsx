@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { ChatHeader } from './ChatHeader';
 import { ChatQuickChips } from './ChatQuickChips';
 import { ChatMessageList, type ChatMessage } from './ChatMessageList';
@@ -32,6 +32,10 @@ export default function ChatWidget() {
   const [sessionId, setSessionId] = useState('');
   const [currentPath, setCurrentPath] = useState('');
   const [showTooltip, setShowTooltip] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const wasOpenRef = useRef(false);
 
   // Initialize session and history on mount
   useEffect(() => {
@@ -78,28 +82,68 @@ export default function ChatWidget() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Mobile: while the full-screen chat is open, lock the page behind it and
-  // keep the window sized to the visible area (above the on-screen keyboard)
+  // Mobile: while the full-screen chat is open, lock the page behind it,
+  // mark background landmarks inert, and keep the window sized to the visible area.
   useEffect(() => {
-    if (typeof window === 'undefined' || !isOpen) return;
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 640px)');
+    setIsMobile(mq.matches);
+
+    if (!isOpen) return;
+
     const root = document.documentElement;
     const vv = window.visualViewport;
+    const bgRegions = Array.from(document.querySelectorAll<HTMLElement>('nav, main, footer'));
+
     const sync = () => {
       if (!vv) return;
       root.style.setProperty('--af-vvh', `${vv.height}px`);
       root.style.setProperty('--af-vvt', `${vv.offsetTop}px`);
     };
+
+    const syncInert = () => {
+      const mobile = mq.matches;
+      setIsMobile(mobile);
+      bgRegions.forEach((el) => {
+        el.inert = mobile;
+      });
+    };
+
     root.classList.add('af-chat-open');
     sync();
+    syncInert();
     vv?.addEventListener('resize', sync);
     vv?.addEventListener('scroll', sync);
+    mq.addEventListener('change', syncInert);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+
     return () => {
       root.classList.remove('af-chat-open');
       root.style.removeProperty('--af-vvh');
       root.style.removeProperty('--af-vvt');
+      bgRegions.forEach((el) => {
+        el.inert = false;
+      });
       vv?.removeEventListener('resize', sync);
       vv?.removeEventListener('scroll', sync);
+      mq.removeEventListener('change', syncInert);
+      document.removeEventListener('keydown', onKeyDown);
     };
+  }, [isOpen]);
+
+  // Restore focus to launcher when chat closes after being opened
+  useEffect(() => {
+    if (wasOpenRef.current && !isOpen) {
+      launcherRef.current?.focus();
+    }
+    wasOpenRef.current = isOpen;
   }, [isOpen]);
 
   // Save history on change
@@ -224,14 +268,15 @@ export default function ChatWidget() {
             </div>
           )}
           <button
+            ref={launcherRef}
             type="button"
             className="af-chat-launcher"
             onClick={handleOpen}
             aria-label="Open Autoflow Solutions AI Chat"
             title="Chat with Autoflow Solutions AI Specialist"
           >
-            <span className="af-chat-launcher-badge" />
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <span className="af-chat-launcher-badge" aria-hidden="true" />
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
           </button>
@@ -240,7 +285,13 @@ export default function ChatWidget() {
 
       {/* Main Chat Window */}
       {isOpen && (
-        <div className="af-chat-window" role="dialog" aria-modal="true" aria-label="Autoflow Solutions AI Assistant">
+        <dialog
+          ref={dialogRef}
+          open
+          className="af-chat-window"
+          aria-modal={isMobile ? 'true' : undefined}
+          aria-label="Autoflow Solutions AI Assistant"
+        >
           <ChatHeader onClose={handleClose} onClearHistory={handleClearHistory} />
           
           {messages.length <= 2 && (
@@ -254,7 +305,7 @@ export default function ChatWidget() {
           <div className="af-chat-footer-stamp">
             Built by <a href="https://autoflow-solutions.com" target="_blank" rel="noopener noreferrer">Autoflow Solutions</a> · Powered by n8n
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   );

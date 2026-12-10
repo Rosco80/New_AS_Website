@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const tiers = [
+  {
+    name: 'Lead Handling & WhatsApp AI',
+    badge: 'FASTEST PAYBACK',
+    monthly: '$150',
+    setup: '$899 setup',
+    featured: false,
+    roiUrl: '/tools/automation-roi-calculator?tier=engagement&hours=12&staff=3&currency=USD',
+    features: [
+      'WhatsApp Business API + web chat capture',
+      '24/7 qualification in under 3 seconds',
+      'CRM sync + calendar booking links',
+      'Missed inquiry follow-up sequences',
+      'Full workflow handover + monitoring'
+    ]
+  },
+  {
+    name: 'Workflow & Invoice Automation',
+    badge: 'MOST POPULAR',
+    monthly: '$170',
+    setup: '$1,699 setup',
+    featured: true,
+    roiUrl: '/tools/automation-roi-calculator?tier=operations&hours=20&staff=5&currency=USD',
+    features: [
+      'PDF & invoice OCR extraction + validation',
+      'End-to-end CRM, ERP & accounting sync',
+      'Client onboarding + document generation',
+      'Automated SLA alerts & exception queues',
+      'Weekly health monitoring + minor adjustments'
+    ]
+  },
+  {
+    name: 'AI Task Execution & Custom OS',
+    badge: 'FULL LEVERAGE',
+    monthly: '$200',
+    setup: '$1,999+ setup',
+    featured: false,
+    roiUrl: '/tools/automation-roi-calculator?tier=execution&hours=25&staff=6&currency=USD',
+    features: [
+      'Autonomous AI workers across multiple apps',
+      'Voice AI receptionist or outbound follow-up',
+      'Multi-branch / multi-system orchestration',
+      'Zero-retention enterprise API privacy',
+      'Dedicated engineer support + audit trail'
+    ]
+  }
+];
+
+const faqs = [
+  {
+    question: 'Are API or WhatsApp messaging costs included in the monthly retainer?',
+    answer: 'All LLM, WhatsApp Business API, and cloud hosting accounts remain under your own company billing so you keep 100% ownership and pay wholesale usage rates directly.'
+  },
+  {
+    question: 'What does the one-time setup fee cover?',
+    answer: 'Process mapping, custom workflow engineering (n8n, Make, or custom APIs), CRM/ERP integration, dry-run testing on real data, team handover, and documentation.'
+  },
+  {
+    question: 'Do you offer Malaysia RM pricing?',
+    answer: 'Yes — Malaysian SMEs can view local RM packages starting from RM 3,000 setup and RM 300/mo on our Malaysia Pricing page.'
+  }
+];
+
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Done-for-You AI Automation Packages",
+  "description": "Fixed-scope AI lead handling, workflow automation, and digital worker systems for growing SMEs.",
+  "brand": { "@type": "Organization", "name": "Autoflow Solutions" },
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "899",
+    "highPrice": "1999",
+    "offerCount": "3"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
+};
+---
+
+<BaseLayout
+  title="AI Automation Pricing & Implementation Cost"
+  description="Transparent fixed-scope AI automation pricing for SMEs. Setup from $899 (or RM 3,000 in Malaysia) with ongoing monitoring from $150/mo."
+  schemaData={[productSchema, faqSchema]}
+>
+  <header class="density-section" style="padding-top: 10rem;">
+    <div class="container">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;">TRANSPARENT PRICING</span>
+      <h1 class="text-display" style="max-width: 14ch;">FIXED-SCOPE AI AUTOMATION PRICING.</h1>
+      <p class="text-body-lg" style="max-width: 680px; margin-top: 1.5rem;">
+        Clear setup fees, optional monthly retainers for monitoring and adjustments, and full ownership of every workflow we build.
+        Looking for Malaysia RM pricing? <a href="/my/pricing" style="font-weight: 800; color: var(--black);">View RM Pricing →</a>
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+        <a href="/tools/automation-roi-calculator" class="btn btn-solid">Calculate Your Payback</a>
+        <a href="/self-audit" class="btn btn-outline">Start Free AI Self Audit</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="density-section density-section--gray">
+    <div class="container">
+      <div class="pricing-grid">
+        {tiers.map((tier) => (
+          <article class={`pricing-card ${tier.featured ? 'featured' : ''}`}>
+            <span class="tier-badge">{tier.badge}</span>
+            <h2 class="text-h3">{tier.name}</h2>
+            <div class="price-block">
+              <span class="price-monthly">{tier.monthly}<span class="price-period">/mo</span></span>
+              <span class="price-setup">+ {tier.setup}</span>
+            </div>
+            <ul class="feature-list">
+              {tier.features.map((item) => (
+                <li class="feature-item">{item}</li>
+              ))}
+            </ul>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <a href="/services#request" class={`btn ${tier.featured ? 'btn-neon' : 'btn-solid'}`}>Request Build Brief</a>
+              <a href={tier.roiUrl} class={`btn ${tier.featured ? 'btn-outline-light' : 'btn-outline'}`}>Simulate ROI</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section">
+    <div class="container">
+      <h2 class="text-h2" style="margin-bottom: 2rem;">Pricing Questions</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        {faqs.map((faq) => (
+          <div style="border: 2px solid var(--black); padding: 2rem; background: var(--white);">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+            <p class="text-body">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

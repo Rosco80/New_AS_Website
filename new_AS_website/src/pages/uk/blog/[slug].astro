@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PortableText from '../../../components/PortableText.jsx';
+import BlogNextSteps from '../../../components/BlogNextSteps.astro';
 import NewsletterCTA from '../../../components/NewsletterCTA.astro';
 import { sanityClient } from "sanity:client";
 
@@ -92,6 +93,8 @@ const blogPostingSchema = {
             )}
         </div>
     </article>
+
+    <BlogNextSteps slug={slug} title={finalPost.title} locale="uk" />
 
     <NewsletterCTA locale="en-GB" />
 </BaseLayout>

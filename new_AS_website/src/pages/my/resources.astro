@@ -13,7 +13,8 @@ const fallbackResources = [
         title: "The 2024 Guide to Automated Warehousing",
         description: "Learn how to reduce manual data entry in freight forwarding by 85% using OCR and LLMs.",
         meta: "12 Min Read",
-        linkText: "DOWNLOAD →",
+        linkText: "VIEW BLUEPRINT →",
+        url: "/features/automated-warehousing-ocr",
         visual: "SUPPLY CHAIN AI v1.0"
     },
     {
@@ -22,7 +23,8 @@ const fallbackResources = [
         title: "Omni-channel Inventory Sync Framework",
         description: "A technical blueprint for syncing Shopify, Amazon, and ERP systems in real-time.",
         meta: "Technical",
-        linkText: "GET ACCESS →",
+        linkText: "VIEW FEATURE →",
+        url: "/features/omnichannel-inventory-sync",
         isSvg: true
     },
     {
@@ -41,7 +43,8 @@ const fallbackResources = [
         title: "HIPAA-Compliant AI Implementation",
         description: "Watch our lead engineer discuss the security protocols for automating patient intake.",
         meta: "45 Minutes",
-        linkText: "WATCH NOW →",
+        linkText: "EXPLORE CLINIC AI →",
+        url: "/features/clinic-patient-intake-ai",
         isWebinar: true
     },
     {
@@ -50,7 +53,8 @@ const fallbackResources = [
         title: "Automating Contract Review",
         description: "How mid-sized law firms are using private LLMs to speed up discovery and review.",
         meta: "8 Min Read",
-        linkText: "DOWNLOAD →",
+        linkText: "VIEW FEATURE →",
+        url: "/features/automated-contract-review",
         isCode: true
     },
     {
@@ -59,7 +63,8 @@ const fallbackResources = [
         title: "Scale to $10M ARR with 5 Employees",
         description: "The automation stack used by a leading FinTech to manage 50k users with a tiny team.",
         meta: "New Release",
-        linkText: "READ STORY →",
+        linkText: "VIEW STACK →",
+        url: "/features/lean-ops-automation-stack",
         isResults: true
     }
 ];
@@ -122,7 +127,7 @@ const resources = sanityResources.length > 0 ? sanityResources.map((res: any) =>
         </div>
     </section>
 
-    <main class="resource-grid">
+    <div class="resource-grid">
         {resources.map((res) => (
             <div class="resource-card" data-category={res.category?.toLowerCase() || ''} data-type={res.type?.toLowerCase() || ''}>
                 <div class="card-meta">
@@ -173,7 +178,7 @@ const resources = sanityResources.length > 0 ? sanityResources.map((res: any) =>
                 </div>
             </div>
         ))}
-    </main>
+    </div>
 
     <div class="vertical-label">SYNTAX_RESOURCES_V4.02</div>
 
