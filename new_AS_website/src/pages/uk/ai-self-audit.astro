@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AiSelfAuditContent from '../../components/AiSelfAuditContent.astro';
+import { SELF_AUDIT_FAQ_SCHEMA } from '../../data/seoSchemas';
 
 const auditSchema = {
   "@context": "https://schema.org",
@@ -21,6 +22,10 @@ const auditSchema = {
 };
 ---
 
-<BaseLayout title="AI Self-Audit | UK" schema={auditSchema}>
+<BaseLayout
+  title="AI Readiness Assessment for UK SMEs | Business Process Automation Audit"
+  description="Take our free 5-minute AI readiness assessment for UK SMEs. Score lead response, document admin, CRM hygiene, and exception ownership to build your 90-day roadmap."
+  schemaData={[auditSchema, SELF_AUDIT_FAQ_SCHEMA]}
+>
     <AiSelfAuditContent />
 </BaseLayout>

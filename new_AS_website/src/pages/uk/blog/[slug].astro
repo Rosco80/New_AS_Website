@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PortableText from '../../../components/PortableText.jsx';
 import BlogNextSteps from '../../../components/BlogNextSteps.astro';
+import BlogQuickAnswer from '../../../components/BlogQuickAnswer.astro';
 import NewsletterCTA from '../../../components/NewsletterCTA.astro';
 import { sanityClient } from "sanity:client";
 
@@ -86,6 +87,7 @@ const blogPostingSchema = {
 
     <article style="padding: 80px 0; background: var(--white, #fff);">
         <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 20px;">
+            <BlogQuickAnswer slug={slug} />
             {finalPost.body ? (
                 <PortableText value={finalPost.body} />
             ) : (

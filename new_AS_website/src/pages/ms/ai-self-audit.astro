@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AiSelfAuditContent from '../../components/AiSelfAuditContent.astro';
+import { SELF_AUDIT_FAQ_SCHEMA } from '../../data/seoSchemas';
 
 const auditSchema = {
   "@context": "https://schema.org",
@@ -21,6 +22,10 @@ const auditSchema = {
 };
 ---
 
-<BaseLayout title="AI Self-Audit | Malay" schema={auditSchema}>
+<BaseLayout
+  title="Penilaian Kesediaan AI PKS | Audit Automasi Proses Perniagaan"
+  description="Ambil penilaian kesediaan AI percuma 5 minit untuk PKS Malaysia. Nilaikan kelajuan respons prospek, pentadbiran dokumen, kebersihan CRM, dan pengendalian pengecualian."
+  schemaData={[auditSchema, SELF_AUDIT_FAQ_SCHEMA]}
+>
     <AiSelfAuditContent />
 </BaseLayout>

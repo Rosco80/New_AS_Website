@@ -1,16 +1,18 @@
 import type { APIRoute } from 'astro';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DEFAULT_N8N_WEBHOOK_URL = 'https://n8n.soryletech.tech/webhook/newsletter-optin';
 
 export const POST: APIRoute = async ({ request }) => {
-  const webhookUrl = import.meta.env.N8N_NEWSLETTER_WEBHOOK_URL || process.env.N8N_NEWSLETTER_WEBHOOK_URL;
-
-  if (!webhookUrl) {
-    return Response.json({ error: 'N8N_NEWSLETTER_WEBHOOK_URL is not configured.' }, { status: 503 });
-  }
+  const webhookUrl =
+    import.meta.env.N8N_NEWSLETTER_WEBHOOK_URL ||
+    process.env.N8N_NEWSLETTER_WEBHOOK_URL ||
+    DEFAULT_N8N_WEBHOOK_URL;
 
   let payload: {
     email?: string;
+    name?: string;
+    blueprint?: string;
     source_page?: string;
     locale?: string;
     submitted_at?: string;
@@ -30,6 +32,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   const newsletterPayload = {
     email,
+    ...(payload.name?.trim() ? { name: payload.name.trim() } : {}),
+    ...(payload.blueprint?.trim() ? { blueprint: payload.blueprint.trim() } : {}),
     source_page: payload.source_page || '/',
     locale: payload.locale || 'en',
     submitted_at: payload.submitted_at || new Date().toISOString()

@@ -1,0 +1,95 @@
+---
+import { BLOG_QUICK_ANSWERS } from '../data/blogQuickAnswers';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const entry = BLOG_QUICK_ANSWERS[slug];
+---
+
+{entry && (
+  <div class="qa-intro-block">
+    <p class="qa-lead-callout">
+      <strong>Quick answer:</strong> {entry.quickAnswer}
+    </p>
+    <div class="qa-table-wrap" role="region" aria-label={entry.tableCaption} tabindex="0">
+      <table>
+        <caption>{entry.tableCaption}</caption>
+        <thead>
+          <tr>
+            {entry.headers.map((header) => (
+              <th scope="col">{header}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {entry.rows.map((row) => (
+            <tr>
+              {row.map((cell, index) => (
+                <td>{index === 0 ? <strong>{cell}</strong> : cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
+<style>
+  .qa-intro-block {
+    margin-bottom: 2.25rem;
+  }
+
+  .qa-lead-callout {
+    background: #f9f9f9;
+    border: 2px solid var(--black, #050505);
+    border-left: 6px solid var(--neon, #c4ef17);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.075rem;
+    line-height: 1.7;
+    color: var(--black, #050505);
+  }
+
+  .qa-table-wrap {
+    overflow-x: auto;
+    border: 2px solid var(--black, #050505);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: var(--white, #ffffff);
+  }
+
+  caption {
+    text-align: left;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1rem;
+    background: var(--black, #050505);
+    color: var(--neon, #c4ef17);
+  }
+
+  th,
+  td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--gray-light, #e5e5e5);
+    text-align: left;
+    vertical-align: top;
+    color: var(--gray-dark, #333333);
+  }
+
+  th {
+    background: #f4f4f4;
+    font-weight: 800;
+    color: var(--black, #050505);
+    border-bottom: 2px solid var(--black, #050505);
+  }
+</style>

@@ -40,6 +40,15 @@ const { defaultCurrency = 'MYR' } = Astro.props;
             <button class="currency-btn" data-currency="EUR" type="button"><span class="currency-btn__flag">🇪🇺</span> EUR</button>
           </div>
 
+          <div class="preset-block" role="group" aria-label="One-click SME scenario presets">
+            <span class="preset-block__label">QUICK SCENARIO PRESETS</span>
+            <div class="preset-buttons">
+              <button class="preset-btn" data-preset="whatsapp" type="button" aria-pressed="false">WhatsApp Lead Follow-Up</button>
+              <button class="preset-btn" data-preset="myinvois" type="button" aria-pressed="false">Monthly Invoice / MyInvois Admin</button>
+              <button class="preset-btn" data-preset="clinic" type="button" aria-pressed="false">Clinic / Service No-Shows</button>
+            </div>
+          </div>
+
           <div class="progress-block">
             <progress class="progress-bar-track" id="progress-bar" value="0" max="100" aria-labelledby="progress-label"></progress>
             <p class="progress-label" id="progress-label" aria-live="polite">0 of 5 fields adjusted</p>
@@ -321,6 +330,43 @@ const { defaultCurrency = 'MYR' } = Astro.props;
       </div>
     </div>
   </div>
+
+  <!-- CRAWLABLE METHODOLOGY & FAQ -->
+  <section class="roi-methodology" aria-labelledby="methodology-heading">
+    <div class="site-container methodology-grid">
+      <div class="methodology-copy">
+        <span class="methodology-eyebrow">CALCULATION METHODOLOGY &amp; BENCHMARKS</span>
+        <h2 id="methodology-heading" class="methodology-title">How We Calculate SME Automation Payback</h2>
+        <p>
+          Most automation calculators inflate returns with arbitrary multiplier claims. Our model uses conservative operational accounting anchored on three verifiable inputs: how many employees handle repetitive tasks, their loaded monthly salary, and the hours per week spent on rule-based work such as WhatsApp lead triage, CRM entry, LHDN MyInvois preparation, or supplier PDF extraction.
+        </p>
+        <p>
+          First, we derive your baseline hourly labor cost by dividing gross monthly salary by <strong>160 working hours</strong>, then multiply by weekly manual hours across 52 weeks. Next, we apply three adjustable efficiency drivers: direct <strong>automation efficiency gain</strong> (typically 70%–80% on structured workflows), <strong>error-rework savings</strong> weighted conservatively at 25% of annual labor exposure for reduced manual mistakes, and a <strong>productivity reinvestment factor</strong> representing recovered hours redirected toward revenue-generating sales follow-up or patient retention.
+        </p>
+        <p>
+          Finally, annual ongoing maintenance retainers are deducted to compute <strong>net annual savings</strong>, and initial build setup investment is divided by monthly net savings to show your true <strong>payback period in months</strong>. Across Malaysian and UK SMEs, focused single-department deployments—such as an <a href="/features/whatsapp-lead-qualifier">Official WhatsApp Lead Qualifier</a> or <a href="/features/lhdn-myinvois-connector">LHDN MyInvois API Connector</a>—typically pay back within <strong>2 to 5 months</strong> and operate at low direct VPS + API usage costs with zero per-seat SaaS markups.
+        </p>
+      </div>
+
+      <div class="methodology-faqs">
+        <h3 class="methodology-faq-heading">Frequently Asked Questions</h3>
+        <div class="methodology-faq-list">
+          <div class="methodology-faq-item">
+            <h4>How long does SME automation take to pay back?</h4>
+            <p>Most fixed-scope SME automation workflows pay back within 2 to 5 months. Workflows recovering 14–25 hours/week across sales or accounts commonly generate 200%+ first-year ROI.</p>
+          </div>
+          <div class="methodology-faq-item">
+            <h4>Are OpenAI, WhatsApp Cloud API, and VPS hosting costs included?</h4>
+            <p>Setup and maintenance figures cover build engineering and support. Direct LLM tokens, Meta WhatsApp conversation fees, and hosting run directly on your own accounts (~RM50–RM150/mo) with no SaaS seat markup.</p>
+          </div>
+          <div class="methodology-faq-item">
+            <h4>Which workflow should our team automate first?</h4>
+            <p>Target the highest-frequency bottleneck that either leaks revenue (slow WhatsApp response times and clinic no-shows) or drives month-end overtime (supplier PDF entry and MyInvois reconciliation).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <style>
@@ -401,9 +447,16 @@ const { defaultCurrency = 'MYR' } = Astro.props;
   .page-intro__eyebrow { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--grey-400); }
   .page-intro__title { font-family: var(--font-display); font-weight: 900; font-size: 1.75rem; text-transform: uppercase; margin-top: 0.25rem; }
 
-  .currency-switcher { display: flex; gap: 4px; margin-bottom: 1.5rem; }
+  .currency-switcher { display: flex; gap: 4px; margin-bottom: 1.25rem; }
   .currency-btn { padding: 6px 12px; border: 1px solid var(--grey-200); border-radius: 4px; font-size: 0.75rem; font-weight: 600; background: #fff; color: var(--grey-600); transition: all 0.2s; cursor: pointer; }
   .currency-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  .preset-block { margin-bottom: 1.5rem; }
+  .preset-block__label { display: block; font-size: 0.625rem; font-weight: 800; letter-spacing: 0.08em; color: var(--grey-600); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .preset-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+  .preset-btn { padding: 7px 11px; border: 1px solid var(--black); border-radius: 4px; font-size: 0.75rem; font-weight: 700; background: var(--white); color: var(--black); cursor: pointer; transition: all 0.15s ease; }
+  .preset-btn:hover { background: var(--grey-100); }
+  .preset-btn[aria-pressed="true"] { background: var(--chartreuse); color: var(--black); box-shadow: 2px 2px 0 var(--black); }
 
   .progress-block { margin-bottom: 1.5rem; }
   .progress-bar-track {
@@ -549,6 +602,23 @@ const { defaultCurrency = 'MYR' } = Astro.props;
     white-space: nowrap;
   }
   .hidden { display: none !important; }
+
+  .roi-methodology { background: var(--white); padding: 4.5rem 1.25rem; border-top: 2px solid var(--black); }
+  .methodology-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: start; }
+  .methodology-eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; background: var(--chartreuse); color: var(--black); border: 1px solid var(--black); margin-bottom: 1rem; }
+  .methodology-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.75rem, 3vw, 2.5rem); text-transform: uppercase; line-height: 1.08; margin-bottom: 1.25rem; color: var(--black); }
+  .methodology-copy p { font-size: 1rem; line-height: 1.7; color: var(--grey-600); margin-bottom: 1rem; }
+  .methodology-copy a { color: var(--black); font-weight: 700; text-decoration: underline; text-decoration-color: var(--chartreuse); text-decoration-thickness: 2px; }
+  .methodology-faqs { background: var(--grey-100); border: 2px solid var(--black); padding: 2rem; box-shadow: 8px 8px 0 var(--black); }
+  .methodology-faq-heading { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; text-transform: uppercase; margin-bottom: 1.25rem; color: var(--black); }
+  .methodology-faq-list { display: grid; gap: 1.25rem; }
+  .methodology-faq-item { border-bottom: 1px solid var(--grey-200); padding-bottom: 1rem; }
+  .methodology-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .methodology-faq-item h4 { font-size: 0.95rem; font-weight: 800; color: var(--black); margin-bottom: 0.4rem; }
+  .methodology-faq-item p { font-size: 0.9rem; line-height: 1.6; color: var(--grey-600); margin: 0; }
+  @media (max-width: 900px) {
+    .methodology-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
 </style>
 
 <script is:inline>
@@ -571,6 +641,11 @@ const { defaultCurrency = 'MYR' } = Astro.props;
 
   let activeCurrency = document.querySelector('.roi-tool-content').dataset.defaultCurrency || 'MYR';
   const STATIC_DEFAULTS = { 'staff-count': 5, 'repetitive-hours': 10, 'automation-rate': 70, 'error-reduction': 40, 'revenue-impact': 5 };
+  const SCENARIO_PRESETS = {
+    whatsapp: { staff: 3, hours: 14, tier: 'engagement', autoRate: 75, errRate: 35, revRate: 8 },
+    myinvois: { staff: 4, hours: 20, tier: 'operations', autoRate: 80, errRate: 55, revRate: 4 },
+    clinic:   { staff: 3, hours: 18, tier: 'engagement', autoRate: 70, errRate: 45, revRate: 8 }
+  };
   const MONEY_SLIDERS = ['avg-salary', 'setup-fee', 'monthly-retainer'];
   const PROGRESS_FIELDS = ['staff-count', 'avg-salary', 'repetitive-hours', 'automation-rate', 'error-reduction'];
 
@@ -667,7 +742,33 @@ const { defaultCurrency = 'MYR' } = Astro.props;
 
   function recalc() { updateUI(calc()); updateProgress(); }
 
+  function clearActivePreset() {
+    document.querySelectorAll('.preset-btn').forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+  }
+
+  function applyPreset(presetKey) {
+    const preset = SCENARIO_PRESETS[presetKey];
+    if (!preset) return;
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.preset === presetKey));
+    });
+    const setVal = (id, val) => { const el = get(id); if (el) { el.value = String(val); updateSlider(id); } };
+    setVal('staff-count', preset.staff);
+    setVal('repetitive-hours', preset.hours);
+    setVal('automation-rate', preset.autoRate);
+    setVal('error-reduction', preset.errRate);
+    setVal('revenue-impact', preset.revRate);
+    const tierEl = get('engine-tier');
+    if (tierEl) {
+      tierEl.value = preset.tier;
+      applyTierSelection();
+    } else {
+      recalc();
+    }
+  }
+
   function resetCalculator() {
+    clearActivePreset();
     const defaultCurrency = document.querySelector('.roi-tool-content').dataset.defaultCurrency || 'MYR';
     Object.keys(STATIC_DEFAULTS).forEach(id => {
       const el = get(id);
@@ -714,7 +815,10 @@ const { defaultCurrency = 'MYR' } = Astro.props;
 
   function init() {
     ['staff-count', 'avg-salary', 'repetitive-hours', 'automation-rate', 'error-reduction', 'revenue-impact', 'setup-fee', 'monthly-retainer'].forEach(id => {
-      const el = get(id); if (el) { el.addEventListener('input', () => { updateSlider(id); recalc(); }); updateSlider(id); }
+      const el = get(id); if (el) { el.addEventListener('input', () => { clearActivePreset(); updateSlider(id); recalc(); }); updateSlider(id); }
+    });
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
     });
     get('engine-tier').addEventListener('change', applyTierSelection);
     document.querySelectorAll('.currency-btn').forEach(b => b.addEventListener('click', () => setCurrency(b.dataset.currency)));

@@ -71,6 +71,7 @@ export const FEATURES: FeaturePageData[] = [
     relatedVerticalLabel: 'Logistics Automation Solutions',
     priceUsd: '1699',
     priceMyr: '5400',
+    deliveryTime: '2–3 weeks',
     faqs: [
       { question: 'Does it work with handwritten or low-quality WhatsApp scans?', answer: 'Yes. We combine vision OCR models with schema validation and confidence thresholds so unclear fields route to a 10-second human review queue.' },
       { question: 'Can it connect to our existing accounting or WMS software?', answer: 'Yes. We integrate via REST APIs, webhooks, or scheduled CSV/SQL bridges for Zoho, Xero, AutoCount, SQL Accounting, and custom ERPs.' }
@@ -109,6 +110,7 @@ export const FEATURES: FeaturePageData[] = [
     relatedVerticalLabel: 'E-Commerce Automation Solutions',
     priceUsd: '1699',
     priceMyr: '5400',
+    deliveryTime: '2–3 weeks',
     faqs: [
       { question: 'Does it handle bundle SKUs and multi-warehouse stock?', answer: 'Yes. The SKU resolver deducts component inventory accurately and can route fulfillment based on branch stock or postcode rules.' },
       { question: 'What happens if a marketplace API rate-limits or goes down?', answer: 'Every event enters a retry queue with dead-letter alerts and idempotency keys so zero orders are dropped or double-counted.' }
@@ -147,6 +149,7 @@ export const FEATURES: FeaturePageData[] = [
     relatedVerticalLabel: 'Healthcare & Clinic Automation',
     priceUsd: '899',
     priceMyr: '3000',
+    deliveryTime: '7–14 days',
     faqs: [
       { question: 'Can it handle English, Bahasa Melayu, and Mandarin patients?', answer: 'Yes. The AI detects the patient language automatically and replies in the same language while keeping your clinic tone and SOPs.' },
       { question: 'Does it integrate with our existing clinic management system?', answer: 'Yes. We integrate with Google Calendar, HighLevel, and clinic PMS APIs or build lightweight scheduling bridges where needed.' }
@@ -185,6 +188,7 @@ export const FEATURES: FeaturePageData[] = [
     relatedVerticalLabel: 'Legal Automation Solutions',
     priceUsd: '1999',
     priceMyr: '6000',
+    deliveryTime: '2–4 weeks',
     faqs: [
       { question: 'Is client contract data used to train public AI models?', answer: 'Never. We deploy via zero-data-retention enterprise endpoints or private VPC infrastructure with strict access controls.' },
       { question: 'Does this replace lawyer sign-off?', answer: 'No. It eliminates the manual first-pass reading and issue spotting so qualified counsel can review flagged risks and approve faster.' }
@@ -223,6 +227,7 @@ export const FEATURES: FeaturePageData[] = [
     relatedVerticalLabel: 'Professional Services Automation',
     priceUsd: '1999',
     priceMyr: '6000',
+    deliveryTime: '2–4 weeks',
     faqs: [
       { question: 'Do we keep ownership of the workflows and accounts?', answer: 'Yes. Everything is deployed inside your n8n, Make, CRM, and cloud accounts with full documentation and handover.' },
       { question: 'How long does a full stack rollout take?', answer: 'Core workflows ship in phases over 2–4 weeks so you get measurable ROI in week one without disrupting live operations.' }
@@ -474,3 +479,47 @@ export function mergeResourcesWithAddOns(
     ...addOnCards.filter((card) => !seenUrls.has(card.url || ''))
   ];
 }
+
+export interface FreeBlueprintItem {
+  id: string;
+  category: string;
+  format: string;
+  title: string;
+  description: string;
+  includes: string;
+}
+
+export const FREE_BLUEPRINTS: FreeBlueprintItem[] = [
+  {
+    id: 'pdpa-whatsapp-triage-blueprint',
+    category: 'Lead & WhatsApp',
+    format: 'n8n JSON + Prompt Pack',
+    title: 'PDPA-Compliant WhatsApp AI Triage Blueprint',
+    description: 'Starter n8n webhook flow with message debounce, deterministic STOP/BERHENTI opt-out gate, and CRM webhook mapping.',
+    includes: 'Workflow JSON + EN/BM/ZH system prompt'
+  },
+  {
+    id: 'lhdn-myinvois-validation-checklist',
+    category: 'Finance & Compliance',
+    format: 'Checklist + JSON Field Map',
+    title: 'LHDN MyInvois 2026 Pre-Validation Checklist',
+    description: 'Field-by-field TIN, BRN, MSIC, SST, >RM10,000 individual routing, and consolidated batch readiness sheet.',
+    includes: 'Schema field matrix + exception triage SOP'
+  },
+  {
+    id: 'pdf-accounting-matching-spec',
+    category: 'Back-Office & Accounts',
+    format: 'Python Spec + CSV Map',
+    title: 'PDF Invoice-to-Accounting 3-Way Match Spec',
+    description: 'Clean extraction schema and line-item arithmetic verification rules formatted for AutoCount, SQL Accounting, and Xero.',
+    includes: 'Pydantic schema + CSV column mapping'
+  },
+  {
+    id: 'clinic-noshow-reminder-templates',
+    category: 'Healthcare & Clinics',
+    format: 'Approved Meta Templates',
+    title: 'Clinic No-Show Recovery & Reminder Templates',
+    description: 'Ready-to-submit 48h confirmation, 24h preparation, and post-visit follow-up WhatsApp message templates.',
+    includes: 'EN / BM / Mandarin template copy'
+  }
+];

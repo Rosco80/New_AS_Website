@@ -1,25 +1,66 @@
 ---
-const categories = [
-    { name: "All Posts", active: true },
-    { name: "AI Strategy", active: false },
-    { name: "Automation Pipelines", active: false },
-    { name: "Case Studies", active: false },
-    { name: "SME Growth", active: false },
-    { name: "Engineering", active: false }
-];
-
 import { sanityClient } from "sanity:client";
 import NewsletterCTA from './NewsletterCTA.astro';
 
-// If you forget to set a "Publish Date" in the CMS, this fallback guarantees the newest created post is ALWAYS at the top.
 const query = `*[_type == "post"] | order(coalesce(publishedAt, _createdAt) desc)`;
 const sanityPosts = await sanityClient.fetch(query).catch(() => []);
+
+type ProblemGroupId =
+    | 'Lead & WhatsApp'
+    | 'Finance & MyInvois'
+    | 'Operations & Clinics'
+    | 'Costs & ROI';
+
+const PROBLEM_GROUPS: { id: ProblemGroupId; summary: string }[] = [
+    {
+        id: 'Lead & WhatsApp',
+        summary: 'Reply to inbound enquiries in under 3 seconds, qualify leads in EN/BM/Mandarin, and sync CRMs automatically.'
+    },
+    {
+        id: 'Finance & MyInvois',
+        summary: 'Automate LHDN MyInvois submissions, supplier invoice OCR, contract triage, and month-end reconciliation.'
+    },
+    {
+        id: 'Operations & Clinics',
+        summary: 'Eliminate patient no-shows, manual freight keying, and repetitive operational bottlenecks across branches.'
+    },
+    {
+        id: 'Costs & ROI',
+        summary: 'Real RM pricing benchmarks, payback timelines, and build-vs-SaaS cost comparisons for SMEs.'
+    }
+];
+
+const SLUG_GROUP_OVERRIDES: Record<string, ProblemGroupId> = {
+    'whatsapp-ai-automation-malaysia-smes-2026': 'Lead & WhatsApp',
+    'automate-lead-generation': 'Lead & WhatsApp',
+    'crm-automation-for-malaysian-consultancies-2026-guide': 'Lead & WhatsApp',
+    'how-to-automate-shipping-updates-and-boost-loyalty': 'Lead & WhatsApp',
+    'lhdn-myinvois-e-invoice-automation-malaysia-2026': 'Finance & MyInvois',
+    'automating-contract-review-for-malaysian-law-firms': 'Finance & MyInvois',
+    'clinic-appointment-automation-malaysia': 'Operations & Clinics',
+    'freight-forwarding-automation-malaysia': 'Operations & Clinics',
+    'case-study-ai-powered-diagnostic-software': 'Operations & Clinics',
+    'openclaw-for-your-sme': 'Operations & Clinics',
+    'ai-agents-for-small-business': 'Operations & Clinics',
+    'business-automation-cost-in-malaysia-the-complete-guide': 'Costs & ROI',
+    'sme-automation-roi-in-2026': 'Costs & ROI',
+    'business-automation-for-smes': 'Costs & ROI'
+};
+
+function resolveProblemGroup(slug: string, title: string): ProblemGroupId {
+    if (SLUG_GROUP_OVERRIDES[slug]) return SLUG_GROUP_OVERRIDES[slug];
+    const haystack = `${slug} ${title}`.toLowerCase();
+    if (/whatsapp|crm|lead|shipping|loyalty|follow-up/.test(haystack)) return 'Lead & WhatsApp';
+    if (/myinvois|invois|invoice|tax|contract|law|accounting|finance/.test(haystack)) return 'Finance & MyInvois';
+    if (/cost|roi|pricing|small|budget|payback/.test(haystack)) return 'Costs & ROI';
+    return 'Operations & Clinics';
+}
 
 const fallbackPosts = [
     {
         title: "Building Resilient Data Ingestion Pipelines.",
         description: "A technical deep dive into handling messy PDF data with high accuracy rates.",
-        category: "Engineering",
+        category: "Operations & Clinics" as ProblemGroupId,
         date: "March 14, 2024",
         type: "ai-visual",
         visualText: "01011001"
@@ -27,7 +68,7 @@ const fallbackPosts = [
     {
         title: "Why your CRM is actually a data graveyard.",
         description: "Why manual entry kills data integrity and how to fix it with automated sync layers.",
-        category: "Strategy",
+        category: "Lead & WhatsApp" as ProblemGroupId,
         date: "March 10, 2024",
         type: "accent",
         visualText: "CRM"
@@ -35,21 +76,14 @@ const fallbackPosts = [
     {
         title: "Saving 40 Hours a Week for a Logistics Firm.",
         description: "How we automated invoice reconciliation for a regional shipping company.",
-        category: "Case Study",
+        category: "Operations & Clinics" as ProblemGroupId,
         date: "Feb 28, 2024",
         type: "lines"
     },
     {
-        title: "LLMs are not a strategy. Pipelines are.",
-        description: "Stop thinking about 'buying AI' and start thinking about building workflows.",
-        category: "AI Strategy",
-        date: "Feb 15, 2024",
-        type: "svg-circles"
-    },
-    {
         title: "When is your business too small for automation?",
         description: "The 'threshold of leverage' and why early automation saves millions in technical debt.",
-        category: "SME Growth",
+        category: "Costs & ROI" as ProblemGroupId,
         date: "Jan 22, 2024",
         type: "box"
     }
@@ -61,7 +95,7 @@ const staticFeaturedPosts = [
     {
         title: "WhatsApp AI Automation for Malaysian SMEs (2026): Official API vs. Custom n8n Workflows, PDPA & RM Costs",
         description: "Compare WhatsApp Business App, SaaS chatbot tools, and custom n8n + WhatsApp Cloud API builds in Malaysia with 2026 RM pricing and PDPA rules.",
-        category: "SME Growth",
+        category: "Lead & WhatsApp" as ProblemGroupId,
         date: "Dec 10, 2026",
         type: "accent",
         visualText: "WA + N8N",
@@ -70,7 +104,7 @@ const staticFeaturedPosts = [
     {
         title: "How to Automate LHDN MyInvois e-Invoicing in Malaysia (2026 RM3M Rules & Architecture)",
         description: "Malaysia's RM3M LHDN e-Invoice exemption, group exceptions, RM10,000 single-invoice rule, and how SMEs automate MyInvois via API.",
-        category: "Automation Pipelines",
+        category: "Finance & MyInvois" as ProblemGroupId,
         date: "Dec 10, 2026",
         type: "ai-visual",
         visualText: "MYINVOIS",
@@ -78,15 +112,18 @@ const staticFeaturedPosts = [
     }
 ];
 
-const sanityMapped = sanityPosts.length > 0 ? sanityPosts.map((post: any) => ({
-    title: post.title,
-    description: post.excerpt || "",
-    category: post.category || "Blog Post",
-    date: post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : "",
-    type: post.visualType || "box",
-    visualText: post.visualText || "",
-    slug: post.slug?.current || ""
-})) : fallbackPosts.map(p => ({ ...p, slug: slugify(p.title) }));
+const sanityMapped = sanityPosts.length > 0 ? sanityPosts.map((post: any) => {
+    const postSlug = post.slug?.current || '';
+    return {
+        title: post.title,
+        description: post.excerpt || "",
+        category: resolveProblemGroup(postSlug, post.title || ''),
+        date: post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : "",
+        type: post.visualType || "box",
+        visualText: post.visualText || "",
+        slug: postSlug
+    };
+}) : fallbackPosts.map(p => ({ ...p, slug: slugify(p.title) }));
 
 const seenBlogSlugs = new Set<string>();
 const posts = [...staticFeaturedPosts, ...sanityMapped].filter((post) => {
@@ -95,84 +132,102 @@ const posts = [...staticFeaturedPosts, ...sanityMapped].filter((post) => {
     return true;
 });
 
-const featuredPost = posts[0] || {};
-const gridPosts = posts.slice(1);
+const featuredPost = posts[0];
+
+const groupedSections = PROBLEM_GROUPS.map((group) => ({
+    ...group,
+    items: posts.filter((post) => post.category === group.id)
+})).filter((group) => group.items.length > 0);
 ---
 
 <header class="blog-header">
-    <div class="container" style="padding-top: 180px; padding-bottom: 80px;">
+    <div class="container" style="padding-top: 180px; padding-bottom: 64px;">
         <h1 class="text-display" style="padding-top: 40px;">Operational<br>Insights.</h1>
-        <div class="category-nav">
-            {categories.map((cat) => (
-                <a href="#" class={`cat-chip ${cat.active ? 'active' : ''}`} data-category={cat.name}>{cat.name}</a>
+        <p style="font-size: 1.125rem; color: var(--gray-dark); max-width: 640px; margin-top: 1rem;">
+            Guides organized by the operational bottleneck you want to eliminate—each starting with a direct answer and practical benchmark comparison.
+        </p>
+        <div class="category-nav" role="group" aria-label="Filter guides by operational problem">
+            <button type="button" class="cat-chip active" data-problem-filter="all" aria-pressed="true">All Problems</button>
+            {PROBLEM_GROUPS.map((group) => (
+                <button type="button" class="cat-chip" data-problem-filter={group.id} aria-pressed="false">
+                    {group.id}
+                </button>
             ))}
         </div>
     </div>
 </header>
 
-<section class="featured-article">
-    <div class="featured-image">
-        <div class="decoration-box" style="width: 80%; height: 70%;">
-            <div style="font-family: monospace; font-weight: 800; font-size: 1.2rem;">
-                [SYSTEM_VISUAL_01]
-                <div style="width: 200px; height: 4px; background: var(--black); margin-top: 10px;"></div>
-                <div style="width: 140px; height: 4px; background: var(--neon); margin-top: 6px; border: 1px solid black"></div>
+{featuredPost && (
+    <section class="featured-article" data-featured-group={featuredPost.category}>
+        <div class="featured-image">
+            <div class="decoration-box" style="width: 80%; height: 70%;">
+                <div style="font-family: monospace; font-weight: 800; font-size: 1.2rem;">
+                    [FLAGSHIP_GUIDE // 2026]
+                    <div style="width: 200px; height: 4px; background: var(--black); margin-top: 10px;"></div>
+                    <div style="width: 140px; height: 4px; background: var(--neon); margin-top: 6px; border: 1px solid black"></div>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="featured-content">
-        <span class="label-micro" style="margin-bottom: var(--space-sm); align-self: flex-start;">Featured Article</span>
-        <h2 class="text-h2" style="margin-bottom: var(--space-sm);">{featuredPost.title}</h2>
-        <p style="font-size: 1.2rem; color: var(--gray-dark); margin-bottom: var(--space-md);">{featuredPost.description}</p>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-            <a href={`/blog/${featuredPost.slug}`} class="btn btn-solid-accent">Read Article</a>
-            <span style="font-weight: 700; font-size: 0.9rem;">12 min read</span>
+        <div class="featured-content">
+            <span class="label-micro" style="margin-bottom: var(--space-sm); align-self: flex-start;">Featured Guide • {featuredPost.category}</span>
+            <h2 class="text-h2" style="margin-bottom: var(--space-sm);">{featuredPost.title}</h2>
+            <p style="font-size: 1.15rem; color: var(--gray-dark); margin-bottom: var(--space-md);">{featuredPost.description}</p>
+            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <a href={`/blog/${featuredPost.slug}`} class="btn btn-solid-accent">Read Article</a>
+                <span style="font-weight: 700; font-size: 0.9rem;">{featuredPost.date}</span>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+)}
 
-<section class="article-grid" id="blog-grid">
-    {gridPosts.map((post) => (
-        <a href={`/blog/${post.slug}`} class="article-card" data-post-category={post.category}>
-            <div class={`card-thumb ${post.type === 'ai-visual' ? 'ai-visual' : ''}`} style={post.type === 'accent' ? "background: var(--neon);" : post.type === 'box' ? "background: var(--black);" : ""}>
-                {post.type === 'ai-visual' && (
-                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--neon); font-family: monospace;">{post.visualText}</div>
-                )}
-                {post.type === 'accent' && (
-                    <div style="position: absolute; bottom: 10px; right: 10px; font-weight: 900; font-size: 4rem; opacity: 0.2;">{post.visualText}</div>
-                )}
-                {post.type === 'lines' && (
-                    <div style="padding: 20px;">
-                        <div style="width: 100%; height: 2px; background: black; margin-bottom: 10px;"></div>
-                        <div style="width: 80%; height: 2px; background: black; margin-bottom: 10px;"></div>
-                        <div style="width: 90%; height: 2px; background: black;"></div>
-                    </div>
-                )}
-                {post.type === 'svg-circles' && (
-                    <svg width="100%" height="100%" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="20" stroke="var(--neon)" fill="none" stroke-width="0.5"></circle>
-                        <circle cx="50" cy="50" r="30" stroke="var(--neon)" fill="none" stroke-width="0.5"></circle>
-                    </svg>
-                )}
-                {post.type === 'box' && (
-                    <div style="width: 40px; height: 40px; border: 2px solid var(--neon); margin: 20px;"></div>
-                )}
+<div id="blog-problem-groups">
+    {groupedSections.map((section, idx) => (
+        <section class="problem-section" data-problem-group={section.id} aria-labelledby={`group-heading-${idx}`}>
+            <div class="problem-section-header">
+                <div class="container">
+                    <span class="label-micro">{String(idx + 1).padStart(2, '0')} // PROBLEM TRACK</span>
+                    <h2 id={`group-heading-${idx}`} class="text-h2" style="margin-top: 0.6rem;">{section.id}</h2>
+                    <p class="problem-section-summary">{section.summary}</p>
+                </div>
             </div>
-            <span class="label-micro" style="margin-bottom: 12px; align-self: flex-start;">{post.category}</span>
-            <h3 class="text-h3" style="margin-bottom: 12px;">{post.title}</h3>
-            <p style="font-size: 0.95rem; color: var(--gray-dark); flex-grow: 1;">{post.description}</p>
-            <div style="margin-top: 20px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase;">{post.date}</div>
-        </a>
+
+            <div class="article-grid">
+                {section.items.map((post) => (
+                    <a href={`/blog/${post.slug}`} class="article-card">
+                        <div class={`card-thumb ${post.type === 'ai-visual' ? 'ai-visual' : ''}`} style={post.type === 'accent' ? "background: var(--neon);" : post.type === 'box' ? "background: var(--black);" : ""}>
+                            {post.type === 'ai-visual' && (
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--neon); font-family: monospace;">{post.visualText}</div>
+                            )}
+                            {post.type === 'accent' && (
+                                <div style="position: absolute; bottom: 10px; right: 10px; font-weight: 900; font-size: 4rem; opacity: 0.2;">{post.visualText}</div>
+                            )}
+                            {post.type === 'lines' && (
+                                <div style="padding: 20px;">
+                                    <div style="width: 100%; height: 2px; background: black; margin-bottom: 10px;"></div>
+                                    <div style="width: 80%; height: 2px; background: black; margin-bottom: 10px;"></div>
+                                    <div style="width: 90%; height: 2px; background: black;"></div>
+                                </div>
+                            )}
+                            {post.type === 'svg-circles' && (
+                                <svg width="100%" height="100%" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="20" stroke="var(--neon)" fill="none" stroke-width="0.5"></circle>
+                                    <circle cx="50" cy="50" r="30" stroke="var(--neon)" fill="none" stroke-width="0.5"></circle>
+                                </svg>
+                            )}
+                            {post.type === 'box' && (
+                                <div style="width: 40px; height: 40px; border: 2px solid var(--neon); margin: 20px;"></div>
+                            )}
+                        </div>
+                        <span class="label-micro" style="margin-bottom: 12px; align-self: flex-start;">{post.category}</span>
+                        <h3 class="text-h3" style="margin-bottom: 12px;">{post.title}</h3>
+                        <p style="font-size: 0.95rem; color: var(--gray-dark); flex-grow: 1;">{post.description}</p>
+                        <div style="margin-top: 20px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase;">{post.date || 'Guide'} • Read →</div>
+                    </a>
+                ))}
+            </div>
+        </section>
     ))}
-    
-    <div class="article-card next-page-card">
-        <div style="text-align: center;">
-            <div style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">07</div>
-            <p class="text-h3">Next Page</p>
-            <div style="width: 40px; height: 2px; background: black; margin: 10px auto;"></div>
-        </div>
-    </div>
-</section>
+</div>
 
 <NewsletterCTA />
 
@@ -185,19 +240,18 @@ const gridPosts = posts.slice(1);
 
     .category-nav {
         display: flex;
+        flex-wrap: wrap;
         gap: var(--space-sm);
         margin-top: var(--space-md);
-        overflow-x: auto;
-        padding-bottom: 10px;
     }
 
     .cat-chip {
         padding: 8px 20px;
         border: 2px solid var(--black, #050505);
         border-radius: var(--radius-pill);
+        background: var(--white, #ffffff);
         font-weight: 700;
         font-size: 0.9rem;
-        text-decoration: none;
         color: var(--black, #050505);
         white-space: nowrap;
         transition: 0.2s;
@@ -220,7 +274,7 @@ const gridPosts = posts.slice(1);
     .featured-image {
         background: var(--neon, #D4FF00);
         border-right: 2px solid var(--black, #050505);
-        height: 500px;
+        height: 460px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -258,6 +312,19 @@ const gridPosts = posts.slice(1);
         z-index: 1;
     }
 
+    .problem-section-header {
+        background: #fafafa;
+        padding: 2.5rem 0 2rem;
+        border-bottom: 2px solid var(--black, #050505);
+    }
+
+    .problem-section-summary {
+        font-size: 1rem;
+        color: var(--gray-dark, #333333);
+        max-width: 680px;
+        margin-top: 0.5rem;
+    }
+
     .article-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -286,7 +353,7 @@ const gridPosts = posts.slice(1);
     .article-card:nth-child(3n) { border-right: none; }
     .article-card:hover { background: #fafafa; }
     .article-card:hover .text-h3 { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--neon, #D4FF00); }
-    
+
     .card-thumb {
         aspect-ratio: 16/9;
         background: var(--gray-light, #E5E5E5);
@@ -297,45 +364,36 @@ const gridPosts = posts.slice(1);
     }
 
     .card-thumb.ai-visual { background: var(--black, #050505); }
-
-    .next-page-card {
-        background: var(--gray-light, #E5E5E5); 
-        justify-content: center; 
-        align-items: center; 
-        border-right: none;
-    }
-
 </style>
 
 <script>
     // @ts-nocheck
     document.addEventListener('DOMContentLoaded', () => {
-        const filters = document.querySelectorAll('.cat-chip');
-        const cards = document.querySelectorAll('.article-card[data-post-category]');
+        const filters = document.querySelectorAll('.cat-chip[data-problem-filter]');
+        const groups = document.querySelectorAll('.problem-section[data-problem-group]');
         const featuredSection = document.querySelector('.featured-article');
 
         filters.forEach(filter => {
-            filter.addEventListener('click', (e) => {
-                e.preventDefault();
-                
-                filters.forEach(f => f.classList.remove('active'));
-                e.currentTarget.classList.add('active');
-                
-                const selectedCategory = e.currentTarget.getAttribute('data-category');
-                
-                if (selectedCategory === "All Posts") {
-                    if(featuredSection) featuredSection.style.display = 'grid';
-                    cards.forEach(card => card.style.display = 'flex');
-                } else {
-                    if(featuredSection) featuredSection.style.display = 'none';
-                    cards.forEach(card => {
-                        if (card.getAttribute('data-post-category') === selectedCategory) {
-                            card.style.display = 'flex';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
+            filter.addEventListener('click', () => {
+                const selectedGroup = filter.getAttribute('data-problem-filter') || 'all';
+
+                filters.forEach(f => {
+                    const isActive = f === filter;
+                    f.classList.toggle('active', isActive);
+                    f.setAttribute('aria-pressed', String(isActive));
+                });
+
+                if (featuredSection instanceof HTMLElement) {
+                    const featGroup = featuredSection.getAttribute('data-featured-group');
+                    featuredSection.style.display = (selectedGroup === 'all' || featGroup === selectedGroup) ? 'grid' : 'none';
                 }
+
+                groups.forEach(group => {
+                    if (group instanceof HTMLElement) {
+                        const groupName = group.getAttribute('data-problem-group');
+                        group.style.display = (selectedGroup === 'all' || groupName === selectedGroup) ? 'block' : 'none';
+                    }
+                });
             });
         });
     });

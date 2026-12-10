@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { FEATURES } from '../../data/features';
+import { FEATURES, FREE_BLUEPRINTS } from '../../data/features';
 
 export const prerender = true;
 
 const listSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "AI Automation Features & Blueprints",
-  "description": "Production-tested AI workflow modules and automation blueprints for logistics, e-commerce, clinics, legal firms, and growing SMEs.",
+  "name": "AI Automation Features, Add-Ons & Free Blueprints",
+  "description": "Fixed-scope AI automation add-ons with transparent RM/USD pricing plus free n8n blueprints and compliance checklists for SMEs.",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": FEATURES.map((feature, index) => ({
@@ -22,47 +22,206 @@ const listSchema = {
 ---
 
 <BaseLayout
-  title="AI Automation Features & Blueprints"
-  description="Explore production-ready AI automation blueprints: freight OCR, omni-channel inventory sync, clinic patient intake AI, private contract review, and lean ops stacks."
+  title="AI Automation Add-Ons & Free Blueprints (Fixed RM / USD Scope)"
+  description="Browse fixed-scope AI workflow add-ons with transparent RM 2,500–RM 6,000 ($600–$1,999) starting prices, or download free n8n blueprints and LHDN MyInvois checklists."
   schemaData={listSchema}
 >
   <header class="density-section" style="padding-top: 10rem;">
     <div class="container">
-      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;">FEATURES &amp; BLUEPRINTS</span>
-      <h1 class="text-display" style="max-width: 15ch;">MODULAR AI WORKFLOW SYSTEMS.</h1>
-      <p class="text-body-lg" style="max-width: 680px; margin-top: 1.5rem;">
-        Every system is deployed inside your own stack with clear architecture, error handling, and full ownership.
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;">ADD-ONS &amp; FREE BLUEPRINTS</span>
+      <h1 class="text-display" style="max-width: 16ch;">PRODUCTIZED AI WORKFLOWS &amp; FREE TEMPLATES.</h1>
+      <p class="text-body-lg" style="max-width: 720px; margin-top: 1.5rem;">
+        Deploy fixed-scope modules with transparent RM &amp; USD starting prices inside your own stack—or grab a free implementation blueprint below to test internally first.
       </p>
       <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
-        <a href="/ai-self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
-        <a href="/tools/automation-roi-calculator" class="btn btn-outline">Calculate Your ROI</a>
+        <a href="#productized-addons" class="btn btn-solid">View 8 Paid Add-Ons</a>
+        <a href="#free-blueprints" class="btn btn-outline">Get Free Blueprints</a>
+        <a href="/ai-self-audit" class="btn btn-outline">Start Free AI Self Audit</a>
       </div>
     </div>
   </header>
 
-  <section class="density-section density-section--gray">
+  <section id="productized-addons" class="density-section density-section--gray" aria-labelledby="addons-heading">
     <div class="container">
+      <div class="hub-section-header">
+        <span class="label-micro">01 // PRODUCTIZED ADD-ONS</span>
+        <h2 id="addons-heading" class="text-h2" style="margin-top: 0.75rem;">Fixed-Scope Builds With Transparent Starting Pricing</h2>
+        <p class="text-body" style="max-width: 680px; margin-top: 0.75rem;">
+          Zero custom-quote guesswork or SaaS per-seat lock-in. Every add-on deploys in 7–28 days on your infrastructure with full workflow and data ownership.
+        </p>
+      </div>
+
       <div class="features-hub-grid">
         {FEATURES.map((feature) => (
           <article class="feature-hub-card">
-            <span class="label-micro">{feature.category}</span>
-            <h2 class="text-h3" style="margin: 0.75rem 0;">{feature.title}</h2>
-            <p class="text-body" style="margin-bottom: 1.5rem;">{feature.subtitle}</p>
+            <div class="feature-hub-top">
+              <span class="label-micro">{feature.category}</span>
+              {feature.deliveryTime && <span class="delivery-pill">{feature.deliveryTime}</span>}
+            </div>
+            <h3 class="text-h3" style="margin: 0.85rem 0 0.65rem;">{feature.title}</h3>
+            <p class="text-body" style="margin-bottom: 1.25rem;">{feature.subtitle}</p>
+            {feature.outcomes[0] && (
+              <div class="outcome-chip">
+                <span>{feature.outcomes[0].label}:</span>
+                <strong>{feature.outcomes[0].value}</strong>
+              </div>
+            )}
             <div class="feature-hub-footer">
-              <span class="label-micro">From ${Number(feature.priceUsd).toLocaleString('en-US')} / RM {Number(feature.priceMyr).toLocaleString('en-MY')}</span>
-              <a href={`/features/${feature.slug}`} class="btn btn-solid" style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">Explore Feature →</a>
+              <div>
+                <span class="price-eyebrow">STARTING FROM</span>
+                <strong class="price-strong">RM {Number(feature.priceMyr).toLocaleString('en-MY')} / ${Number(feature.priceUsd).toLocaleString('en-US')}</strong>
+              </div>
+              <a href={`/features/${feature.slug}`} class="btn btn-solid" style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">View Scope →</a>
             </div>
           </article>
         ))}
       </div>
     </div>
   </section>
+
+  <section id="free-blueprints" class="density-section" aria-labelledby="blueprints-heading">
+    <div class="container">
+      <div class="hub-section-header">
+        <span class="label-micro">02 // FREE BLUEPRINTS &amp; TEMPLATES</span>
+        <h2 id="blueprints-heading" class="text-h2" style="margin-top: 0.75rem;">Free Technical Checklists &amp; Starter Packs</h2>
+        <p class="text-body" style="max-width: 680px; margin-top: 0.75rem;">
+          Pick any architecture checklist or n8n template below and enter your business email to receive the files straight to your inbox.
+        </p>
+      </div>
+
+      <div class="blueprints-layout">
+        <div class="blueprints-grid">
+          {FREE_BLUEPRINTS.map((bp) => (
+            <article class="blueprint-item">
+              <div class="feature-hub-top">
+                <span class="label-micro">{bp.category}</span>
+                <span class="delivery-pill delivery-pill--neon">FREE • {bp.format}</span>
+              </div>
+              <h3 class="text-h3" style="margin: 0.85rem 0 0.5rem;">{bp.title}</h3>
+              <p class="text-body" style="margin-bottom: 1rem;">{bp.description}</p>
+              <div class="blueprint-item-footer">
+                <span class="blueprint-includes">{bp.includes}</span>
+                <button type="button" class="btn btn-outline select-blueprint-btn" data-blueprint-id={bp.id}>
+                  Select Template →
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <aside class="blueprint-capture-card" aria-labelledby="capture-heading">
+          <span class="label-micro" style="border-color: var(--neon); color: var(--neon);">INSTANT DELIVERY VIA N8N</span>
+          <h3 id="capture-heading" class="text-h3" style="color: var(--white); margin-top: 1rem;">Send Me the Blueprint</h3>
+          <p class="capture-copy">
+            No spam. Receive the selected checklist/JSON pack and occasional practical SME workflow updates.
+          </p>
+
+          <form id="blueprint-capture-form" class="capture-form" novalidate>
+            <div class="capture-field">
+              <label for="bp-select">Choose Blueprint</label>
+              <select id="bp-select" name="blueprint" required>
+                {FREE_BLUEPRINTS.map((bp) => (
+                  <option value={bp.id}>{bp.title}</option>
+                ))}
+              </select>
+            </div>
+            <div class="capture-field">
+              <label for="bp-name">Your Name</label>
+              <input id="bp-name" name="name" type="text" placeholder="e.g. Daniel Tan" autocomplete="name" required />
+            </div>
+            <div class="capture-field">
+              <label for="bp-email">Business Email</label>
+              <input id="bp-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+            </div>
+            <button type="submit" id="bp-submit-btn" class="btn btn-neon" style="width: 100%; border: none;">
+              Send Free Blueprint →
+            </button>
+            <p id="bp-form-status" class="capture-status" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
+<script>
+  // @ts-nocheck
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('blueprint-capture-form');
+    const selectEl = document.getElementById('bp-select');
+    const emailEl = document.getElementById('bp-email');
+    const nameEl = document.getElementById('bp-name');
+    const submitBtn = document.getElementById('bp-submit-btn');
+    const statusEl = document.getElementById('bp-form-status');
+
+    document.querySelectorAll('.select-blueprint-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bpId = btn.getAttribute('data-blueprint-id');
+        if (bpId && selectEl instanceof HTMLSelectElement) {
+          selectEl.value = bpId;
+        }
+        emailEl?.focus();
+        form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    if (!(form instanceof HTMLFormElement) || !(submitBtn instanceof HTMLButtonElement) || !(statusEl instanceof HTMLElement)) {
+      return;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const email = emailEl instanceof HTMLInputElement ? emailEl.value.trim() : '';
+      const name = nameEl instanceof HTMLInputElement ? nameEl.value.trim() : '';
+      const blueprint = selectEl instanceof HTMLSelectElement ? selectEl.value : '';
+
+      submitBtn.disabled = true;
+      const defaultLabel = submitBtn.textContent || 'Send Free Blueprint →';
+      submitBtn.textContent = 'Sending...';
+      statusEl.textContent = '';
+      statusEl.className = 'capture-status';
+
+      try {
+        const res = await fetch('/api/newsletter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            name,
+            blueprint,
+            source_page: `/features#blueprint:${blueprint}`,
+            locale: 'en',
+            submitted_at: new Date().toISOString()
+          })
+        });
+        if (!res.ok) throw new Error('Request failed');
+        form.reset();
+        statusEl.textContent = 'Sent! Check your inbox shortly for your blueprint pack.';
+        statusEl.classList.add('is-success');
+      } catch {
+        statusEl.textContent = 'Delivery failed — please check your email and try again.';
+        statusEl.classList.add('is-error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultLabel;
+      }
+    });
+  });
+</script>
+
 <style>
+  .hub-section-header {
+    margin-bottom: 2.25rem;
+  }
+
   .features-hub-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
     gap: 1.5rem;
   }
 
@@ -75,6 +234,39 @@ const listSchema = {
     box-shadow: 8px 8px 0 var(--black);
   }
 
+  .feature-hub-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .delivery-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    background: #f3f3f3;
+    border: 1px solid var(--black);
+  }
+
+  .delivery-pill--neon {
+    background: var(--neon);
+  }
+
+  .outcome-chip {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: baseline;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.65rem;
+    background: #fafafa;
+    border: 1px solid var(--gray-light);
+    margin-bottom: 1.25rem;
+    align-self: flex-start;
+  }
+
   .feature-hub-footer {
     margin-top: auto;
     padding-top: 1.25rem;
@@ -84,5 +276,122 @@ const listSchema = {
     align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
+  }
+
+  .price-eyebrow {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--gray-dark);
+  }
+
+  .price-strong {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--black);
+  }
+
+  .blueprints-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .blueprints-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .blueprint-item {
+    background: var(--white);
+    border: 2px solid var(--black);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blueprint-item-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .blueprint-includes {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray-dark);
+  }
+
+  .blueprint-capture-card {
+    background: var(--black);
+    color: var(--white);
+    border: 2px solid var(--black);
+    padding: 2rem;
+    box-shadow: 10px 10px 0 var(--neon);
+    position: sticky;
+    top: 6rem;
+  }
+
+  .capture-copy {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0.75rem 0 1.5rem;
+    line-height: 1.6;
+  }
+
+  .capture-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .capture-field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.35rem;
+    color: var(--neon);
+  }
+
+  .capture-field input,
+  .capture-field select {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: #141414;
+    color: var(--white);
+    font-size: 0.92rem;
+  }
+
+  .capture-field input:focus,
+  .capture-field select:focus {
+    outline: 2px solid var(--neon);
+    border-color: var(--neon);
+  }
+
+  .capture-status {
+    min-height: 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .capture-status.is-success { color: var(--neon); }
+  .capture-status.is-error { color: #ff8a80; }
+
+  @media (max-width: 960px) {
+    .blueprints-layout {
+      grid-template-columns: 1fr;
+    }
+    .blueprint-capture-card {
+      position: static;
+    }
   }
 </style>
