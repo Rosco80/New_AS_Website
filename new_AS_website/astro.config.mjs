@@ -49,6 +49,10 @@ export default defineConfig({
           target: 'https://us.i.posthog.com',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/ingest/, '')
+        },
+        '/self-audit': {
+          target: 'https://ai-self-audit.autoflow-solutions.com',
+          changeOrigin: true
         }
       }
     },

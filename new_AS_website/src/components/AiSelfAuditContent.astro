@@ -1,9 +1,9 @@
 <div class="audit-landing">
     <header class="hero-section">
-        <div class="container text-center">
+        <div class="container">
             <span class="label-micro animate-fade-in" style="margin-bottom: 1.5rem; color: #c4ef17; border-color: #c4ef17;">AI Readiness Assessment for SMEs</span>
             <h1 class="text-display animate-scale-in" style="margin-bottom: 1.5rem;">BUSINESS PROCESS<br>AUTOMATION AUDIT.</h1>
-            <p class="text-body-lg animate-fade-in" style="max-width: 780px; margin: 0 auto 2.5rem; color: #c4ef17; opacity: 0.92;">A 5-minute AI readiness assessment for SMEs. Score your operations across 4 critical bottlenecks and get a prioritized implementation roadmap—no generic fluff.</p>
+            <p class="text-body-lg animate-fade-in" style="max-width: 720px; margin: 0 0 2.5rem; color: #c4ef17; opacity: 0.92;">A 5-minute AI readiness assessment for SMEs. Score your operations across 4 critical bottlenecks and get a prioritized implementation roadmap—no generic fluff.</p>
             <div class="cta-container animate-fade-in">
                 <a href="/self-audit" class="btn-neon-large" style="background: #c4ef17 !important; color: #050505 !important; display: inline-block; font-weight: 900; text-decoration: none;" target="_blank" rel="noopener">START FREE AUDIT →</a>
             </div>
@@ -52,10 +52,10 @@
                     <h2 class="text-h2" style="margin: 1.5rem 0;">Sample Output &amp; 30-60-90 Day Roadmap.</h2>
                     <p class="text-body" style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.84);">Every audit generates a plain-English scorecard plus ranked build priorities matched to your stack—whether you need <a href="/features/whatsapp-lead-qualifier">WhatsApp Lead Qualification</a>, <a href="/features/lhdn-myinvois-connector">LHDN MyInvois sync</a>, or <a href="/features/pdf-invoice-accounting-extractor">PDF invoice extraction</a>.</p>
                     <ul class="check-list">
-                        <li><strong>Bottleneck Score (0–100):</strong> Sub-scores across Lead Response, Document Admin, CRM Hygiene &amp; Exception Ownership</li>
-                        <li><strong>Sample Quick Win (Days 1–30):</strong> Automate WhatsApp FAQ triage + CRM logging to reclaim 14 hrs/wk</li>
-                        <li><strong>Core Pipeline (Days 31–60):</strong> Connect accounting / MyInvois validation with human exception alerts</li>
-                        <li><strong>Scale Phase (Days 61–90):</strong> Full executive KPI dashboard + multi-branch reconciliation</li>
+                        <li><span><strong>Bottleneck Score (0–100):</strong> Sub-scores across Lead Response, Document Admin, CRM Hygiene &amp; Exception Ownership</span></li>
+                        <li><span><strong>Sample Quick Win (Days 1–30):</strong> Automate WhatsApp FAQ triage + CRM logging to reclaim 14 hrs/wk</span></li>
+                        <li><span><strong>Core Pipeline (Days 31–60):</strong> Connect accounting / MyInvois validation with human exception alerts</span></li>
+                        <li><span><strong>Scale Phase (Days 61–90):</strong> Full executive KPI dashboard + multi-branch reconciliation</span></li>
                     </ul>
                 </div>
                 <div class="visual-content">
@@ -143,15 +143,14 @@
     .blueprint-card {
         background: rgba(10,10,15,0.95);
         border: 2px solid var(--gray-dark);
-        padding: 3rem 2rem;
+        padding: 2rem;
         position: relative;
-        transition: all 0.4s ease;
+        transition: all 0.25s ease;
     }
 
     .blueprint-card.active {
         border-color: var(--neon);
-        box-shadow: 10px 10px 0 var(--neon);
-        transform: translateY(-10px);
+        box-shadow: 8px 8px 0 var(--neon);
     }
 
     .blueprint-card:hover { border-color: var(--neon); }
@@ -187,14 +186,14 @@
     }
 
     .pillar-num {
-        position: absolute;
-        top: 1rem;
-        right: 1.5rem;
+        display: block;
         font-family: var(--font-display);
-        font-size: 3rem;
+        font-size: 2rem;
+        line-height: 1;
         color: #c4ef17;
         font-weight: 900;
-        opacity: 0.3;
+        opacity: 0.7;
+        margin-bottom: 0.85rem;
     }
 
     .blueprint-card p {
@@ -221,12 +220,18 @@
     }
 
     .check-list li {
-        padding: 12px 0;
+        padding: 14px 0;
         display: flex;
-        align-items: center;
-        gap: 15px;
-        font-weight: 700;
+        align-items: flex-start;
+        gap: 12px;
+        font-weight: 500;
+        line-height: 1.55;
         border-bottom: 1px solid var(--gray-dark);
+    }
+
+    .check-list li strong {
+        color: #c4ef17;
+        font-weight: 800;
     }
 
     .check-list li::before {

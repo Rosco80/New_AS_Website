@@ -13,6 +13,7 @@ export const POST: APIRoute = async ({ request }) => {
     email?: string;
     name?: string;
     blueprint?: string;
+    download_url?: string;
     source_page?: string;
     locale?: string;
     submitted_at?: string;
@@ -34,6 +35,7 @@ export const POST: APIRoute = async ({ request }) => {
     email,
     ...(payload.name?.trim() ? { name: payload.name.trim() } : {}),
     ...(payload.blueprint?.trim() ? { blueprint: payload.blueprint.trim() } : {}),
+    ...(payload.download_url?.trim() ? { download_url: payload.download_url.trim() } : {}),
     source_page: payload.source_page || '/',
     locale: payload.locale || 'en',
     submitted_at: payload.submitted_at || new Date().toISOString()

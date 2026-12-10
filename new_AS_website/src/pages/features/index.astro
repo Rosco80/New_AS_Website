@@ -121,7 +121,7 @@ const listSchema = {
               <label for="bp-select">Choose Blueprint</label>
               <select id="bp-select" name="blueprint" required>
                 {FREE_BLUEPRINTS.map((bp) => (
-                  <option value={bp.id}>{bp.title}</option>
+                  <option value={bp.id} data-download-url={bp.downloadUrl} data-download-name={bp.downloadFilename}>{bp.title}</option>
                 ))}
               </select>
             </div>
@@ -137,6 +137,11 @@ const listSchema = {
               Send Free Blueprint →
             </button>
             <p id="bp-form-status" class="capture-status" role="status" aria-live="polite"></p>
+            <div id="bp-download-box" class="capture-download hidden">
+              <a id="bp-download-link" href="#" download class="btn btn-outline-light" style="width: 100%; text-align: center;">
+                Download Blueprint File →
+              </a>
+            </div>
           </form>
         </aside>
       </div>
@@ -153,6 +158,8 @@ const listSchema = {
     const nameEl = document.getElementById('bp-name');
     const submitBtn = document.getElementById('bp-submit-btn');
     const statusEl = document.getElementById('bp-form-status');
+    const downloadBox = document.getElementById('bp-download-box');
+    const downloadLink = document.getElementById('bp-download-link');
 
     document.querySelectorAll('.select-blueprint-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -179,12 +186,16 @@ const listSchema = {
       const email = emailEl instanceof HTMLInputElement ? emailEl.value.trim() : '';
       const name = nameEl instanceof HTMLInputElement ? nameEl.value.trim() : '';
       const blueprint = selectEl instanceof HTMLSelectElement ? selectEl.value : '';
+      const selectedOption = selectEl instanceof HTMLSelectElement ? selectEl.selectedOptions[0] : null;
+      const downloadUrl = selectedOption?.getAttribute('data-download-url') || '';
+      const downloadName = selectedOption?.getAttribute('data-download-name') || '';
 
       submitBtn.disabled = true;
       const defaultLabel = submitBtn.textContent || 'Send Free Blueprint →';
-      submitBtn.textContent = 'Sending...';
+      submitBtn.textContent = 'Unlocking...';
       statusEl.textContent = '';
       statusEl.className = 'capture-status';
+      downloadBox?.classList.add('hidden');
 
       try {
         const res = await fetch('/api/newsletter', {
@@ -194,6 +205,7 @@ const listSchema = {
             email,
             name,
             blueprint,
+            download_url: downloadUrl ? `${window.location.origin}${downloadUrl}` : undefined,
             source_page: `/features#blueprint:${blueprint}`,
             locale: 'en',
             submitted_at: new Date().toISOString()
@@ -201,8 +213,14 @@ const listSchema = {
         });
         if (!res.ok) throw new Error('Request failed');
         form.reset();
-        statusEl.textContent = 'Sent! Check your inbox shortly for your blueprint pack.';
+        statusEl.textContent = 'Unlocked! Download your file below or check your email if your n8n delivery is active.';
         statusEl.classList.add('is-success');
+        if (downloadLink instanceof HTMLAnchorElement && downloadUrl) {
+          downloadLink.href = downloadUrl;
+          if (downloadName) downloadLink.setAttribute('download', downloadName);
+          downloadLink.textContent = `Download ${downloadName || 'Blueprint'} →`;
+          downloadBox?.classList.remove('hidden');
+        }
       } catch {
         statusEl.textContent = 'Delivery failed — please check your email and try again.';
         statusEl.classList.add('is-error');
@@ -385,6 +403,7 @@ const listSchema = {
 
   .capture-status.is-success { color: var(--neon); }
   .capture-status.is-error { color: #ff8a80; }
+  .capture-download.hidden { display: none; }
 
   @media (max-width: 960px) {
     .blueprints-layout {

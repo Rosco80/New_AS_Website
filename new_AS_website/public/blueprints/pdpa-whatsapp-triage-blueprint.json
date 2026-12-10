@@ -1,0 +1,95 @@
+{
+  "name": "Autoflow PDPA-Compliant WhatsApp AI Triage (Starter Blueprint)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-cloud-webhook",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "wa-webhook-intake",
+      "name": "1. Official WhatsApp Cloud API Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "amount": 6,
+        "unit": "seconds"
+      },
+      "id": "wa-debounce",
+      "name": "2. 6s Message Debounce",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst msg = body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0];\nconst text = (msg?.text?.body || '').trim();\nconst phone = msg?.from || '';\nconst optOutRegex = /^(stop|unsubscribe|berhenti|opt[\\s-]?out)$/i;\nconst isOptOut = optOutRegex.test(text);\nconst hasHumanAssigned = false; // Replace with Supabase / CRM lookup\nreturn [{ json: { phone, text, isOptOut, hasHumanAssigned } }];"
+      },
+      "id": "pdpa-gate",
+      "name": "3. Deterministic PDPA Opt-Out & Human Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.isOptOut }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "optout-branch",
+      "name": "4. Check Opt-Out (STOP / BERHENTI)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flag do_not_contact = true in Supabase / CRM before sending confirmation\nreturn [{ json: { phone: $json.phone, reply: 'You have been unsubscribed from automated follow-ups. Reply anytime if you need help from our team.' } }];"
+      },
+      "id": "mark-dnc",
+      "name": "5a. Mark Do Not Contact & Confirm",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Check hasHumanAssigned; if true, skip AI reply. Otherwise call LLM grounded on approved FAQ/pricing JSON and sync lead to CRM.\nreturn [{ json: { phone: $json.phone, status: 'ready_for_grounded_llm_and_crm_sync', systemPrompt: 'You are a concise SME assistant replying in the customer language (English, Bahasa Malaysia, or Mandarin). Never invent prices or availability.' } }];"
+      },
+      "id": "ai-qualify",
+      "name": "5b. Grounded Multilingual AI + CRM Sync",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 420]
+    }
+  ],
+  "connections": {
+    "1. Official WhatsApp Cloud API Webhook": {
+      "main": [[{ "node": "2. 6s Message Debounce", "type": "main", "index": 0 }]]
+    },
+    "2. 6s Message Debounce": {
+      "main": [[{ "node": "3. Deterministic PDPA Opt-Out & Human Gate", "type": "main", "index": 0 }]]
+    },
+    "3. Deterministic PDPA Opt-Out & Human Gate": {
+      "main": [[{ "node": "4. Check Opt-Out (STOP / BERHENTI)", "type": "main", "index": 0 }]]
+    },
+    "4. Check Opt-Out (STOP / BERHENTI)": {
+      "main": [
+        [{ "node": "5a. Mark Do Not Contact & Confirm", "type": "main", "index": 0 }],
+        [{ "node": "5b. Grounded Multilingual AI + CRM Sync", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

@@ -144,10 +144,10 @@ const groupedSections = PROBLEM_GROUPS.map((group) => ({
     <div class="container" style="padding-top: 180px; padding-bottom: 64px;">
         <h1 class="text-display" style="padding-top: 40px;">Operational<br>Insights.</h1>
         <p style="font-size: 1.125rem; color: var(--gray-dark); max-width: 640px; margin-top: 1rem;">
-            Guides organized by the operational bottleneck you want to eliminate—each starting with a direct answer and practical benchmark comparison.
+            Guides organized by topic—each starting with a direct answer and practical benchmark comparison.
         </p>
-        <div class="category-nav" role="group" aria-label="Filter guides by operational problem">
-            <button type="button" class="cat-chip active" data-problem-filter="all" aria-pressed="true">All Problems</button>
+        <div class="category-nav" role="group" aria-label="Filter guides by topic">
+            <button type="button" class="cat-chip active" data-problem-filter="all" aria-pressed="true">All Topics</button>
             {PROBLEM_GROUPS.map((group) => (
                 <button type="button" class="cat-chip" data-problem-filter={group.id} aria-pressed="false">
                     {group.id}
@@ -185,7 +185,7 @@ const groupedSections = PROBLEM_GROUPS.map((group) => ({
         <section class="problem-section" data-problem-group={section.id} aria-labelledby={`group-heading-${idx}`}>
             <div class="problem-section-header">
                 <div class="container">
-                    <span class="label-micro">{String(idx + 1).padStart(2, '0')} // PROBLEM TRACK</span>
+                    <span class="label-micro">{String(idx + 1).padStart(2, '0')} // TOPIC</span>
                     <h2 id={`group-heading-${idx}`} class="text-h2" style="margin-top: 0.6rem;">{section.id}</h2>
                     <p class="problem-section-summary">{section.summary}</p>
                 </div>

@@ -487,6 +487,8 @@ export interface FreeBlueprintItem {
   title: string;
   description: string;
   includes: string;
+  downloadUrl: string;
+  downloadFilename: string;
 }
 
 export const FREE_BLUEPRINTS: FreeBlueprintItem[] = [
@@ -496,7 +498,9 @@ export const FREE_BLUEPRINTS: FreeBlueprintItem[] = [
     format: 'n8n JSON + Prompt Pack',
     title: 'PDPA-Compliant WhatsApp AI Triage Blueprint',
     description: 'Starter n8n webhook flow with message debounce, deterministic STOP/BERHENTI opt-out gate, and CRM webhook mapping.',
-    includes: 'Workflow JSON + EN/BM/ZH system prompt'
+    includes: 'Importable n8n JSON workflow',
+    downloadUrl: '/blueprints/pdpa-whatsapp-triage-blueprint.json',
+    downloadFilename: 'pdpa-whatsapp-triage-blueprint.json'
   },
   {
     id: 'lhdn-myinvois-validation-checklist',
@@ -504,7 +508,9 @@ export const FREE_BLUEPRINTS: FreeBlueprintItem[] = [
     format: 'Checklist + JSON Field Map',
     title: 'LHDN MyInvois 2026 Pre-Validation Checklist',
     description: 'Field-by-field TIN, BRN, MSIC, SST, >RM10,000 individual routing, and consolidated batch readiness sheet.',
-    includes: 'Schema field matrix + exception triage SOP'
+    includes: 'Schema field matrix + exception triage SOP',
+    downloadUrl: '/blueprints/lhdn-myinvois-validation-checklist.md',
+    downloadFilename: 'lhdn-myinvois-validation-checklist.md'
   },
   {
     id: 'pdf-accounting-matching-spec',
@@ -512,7 +518,9 @@ export const FREE_BLUEPRINTS: FreeBlueprintItem[] = [
     format: 'Python Spec + CSV Map',
     title: 'PDF Invoice-to-Accounting 3-Way Match Spec',
     description: 'Clean extraction schema and line-item arithmetic verification rules formatted for AutoCount, SQL Accounting, and Xero.',
-    includes: 'Pydantic schema + CSV column mapping'
+    includes: 'JSON schema + AutoCount/SQL CSV map',
+    downloadUrl: '/blueprints/pdf-accounting-matching-spec.md',
+    downloadFilename: 'pdf-accounting-matching-spec.md'
   },
   {
     id: 'clinic-noshow-reminder-templates',
@@ -520,6 +528,8 @@ export const FREE_BLUEPRINTS: FreeBlueprintItem[] = [
     format: 'Approved Meta Templates',
     title: 'Clinic No-Show Recovery & Reminder Templates',
     description: 'Ready-to-submit 48h confirmation, 24h preparation, and post-visit follow-up WhatsApp message templates.',
-    includes: 'EN / BM / Mandarin template copy'
+    includes: 'EN / BM / Mandarin template copy',
+    downloadUrl: '/blueprints/clinic-noshow-reminder-templates.md',
+    downloadFilename: 'clinic-noshow-reminder-templates.md'
   }
 ];
