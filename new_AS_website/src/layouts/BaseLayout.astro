@@ -30,7 +30,9 @@ const combinedSchema = schema || schemaData;
 const sanitizedPath = Astro.url.pathname.endsWith('/') && Astro.url.pathname.length > 1 
 	? Astro.url.pathname.slice(0, -1) 
 	: Astro.url.pathname;
-const canonicalURL = new URL(sanitizedPath, "https://autoflow-solutions.com");
+const canonicalURL = sanitizedPath === '/'
+	? 'https://autoflow-solutions.com'
+	: `https://autoflow-solutions.com${sanitizedPath}`;
 
 const getLocale = (path: string) => {
 	if (path.startsWith('/ms')) return 'ms';
@@ -53,7 +55,7 @@ const basePath = sanitizedPath.replace(/^\/(my|ms|uk)(?=\/|$)/, '') || '/';
 const routeMap = {
 	default: new Set([
 		'/', '/about', '/ai-self-audit', '/blog', '/careers', '/case-studies',
-		'/cookies', '/disclaimer', '/ecommerce-automation', '/healthcare-automation',
+		'/cookies', '/disclaimer', '/ecommerce-automation', '/features', '/healthcare-automation',
 		'/legal-automation', '/lhdn-myinvois-automation', '/logistics-automation',
 		'/pricing', '/privacy', '/process', '/professional-services-automation',
 		'/resources', '/seo-report', '/services', '/terms',
@@ -74,7 +76,7 @@ const routeMap = {
 	]),
 	ms: new Set([
 		'/', '/about', '/ai-self-audit', '/blog', '/careers', '/case-studies',
-		'/cookies', '/disclaimer', '/ecommerce-automation', '/healthcare-automation',
+		'/cookies', '/disclaimer', '/ecommerce-automation', '/features', '/healthcare-automation',
 		'/legal-automation', '/logistics-automation', '/privacy', '/process',
 		'/professional-services-automation', '/resources', '/seo-report', '/services',
 		'/terms', '/tools/automation-roi-calculator', '/tools/highlevel', '/tools/make',
@@ -82,7 +84,7 @@ const routeMap = {
 	]),
 	uk: new Set([
 		'/', '/about', '/ai-self-audit', '/blog', '/careers', '/case-studies',
-		'/cookies', '/disclaimer', '/ecommerce-automation', '/healthcare-automation',
+		'/cookies', '/disclaimer', '/ecommerce-automation', '/features', '/healthcare-automation',
 		'/legal-automation', '/logistics-automation', '/privacy', '/process',
 		'/professional-services-automation', '/resources', '/seo-report', '/services',
 		'/terms', '/tools/automation-roi-calculator', '/services/ai-task-execution',

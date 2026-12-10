@@ -37,6 +37,7 @@ const labels = {
     ecommerce: isMalay ? "E-Dagang" : "E-Commerce",
     profServices: isMalay ? "Perkhidmatan Profesional" : "Professional Services",
     resourcesLabel: isMalay ? "Sumber" : "Resources",
+    features: isMalay ? "Ciri & Pelan" : "Features",
     resources: isMalay ? "Sumber" : "Resources",
     seoReport: isMalay ? "Laporan SEO Percuma" : "Free SEO Report",
     aiAudit: isMalay ? "Audit Kendiri AI Percuma" : "Free AI Self Audit",
@@ -86,6 +87,7 @@ const labels = {
                 </div>
                 <div class="footer-col">
                     <span class="label-micro">{labels.resourcesLabel}</span>
+                    <a href="/features">{labels.features}</a>
                     <a href={localizePath('/resources')}>{labels.resources}</a>
                     <a href={localizePath('/seo-report')}>{labels.seoReport}</a>
                     <a href="/self-audit">{labels.aiAudit}</a>

@@ -27,10 +27,10 @@ export default defineConfig({
         '/admin',
         '/my/case-studies',
         '/my/seo-report',
-        '/my/cookies',
-        '/my/disclaimer',
-        '/my/privacy',
-        '/my/terms'
+        '/cookies',
+        '/disclaimer',
+        '/privacy',
+        '/terms'
       ];
       return !excluded.some((path) => page.includes(path));
     }

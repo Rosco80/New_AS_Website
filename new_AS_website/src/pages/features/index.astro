@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FEATURES } from '../../data/features';
+
+export const prerender = true;
+
+const listSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "AI Automation Features & Blueprints",
+  "description": "Production-tested AI workflow modules and automation blueprints for logistics, e-commerce, clinics, legal firms, and growing SMEs.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": FEATURES.map((feature, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "url": `https://autoflow-solutions.com/features/${feature.slug}`,
+      "name": feature.title
+    }))
+  }
+};
+---
+
+<BaseLayout
+  title="AI Automation Features & Blueprints"
+  description="Explore production-ready AI automation blueprints: freight OCR, omni-channel inventory sync, clinic patient intake AI, private contract review, and lean ops stacks."
+  schemaData={listSchema}
+>
+  <header class="density-section" style="padding-top: 10rem;">
+    <div class="container">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;">FEATURES &amp; BLUEPRINTS</span>
+      <h1 class="text-display" style="max-width: 15ch;">MODULAR AI WORKFLOW SYSTEMS.</h1>
+      <p class="text-body-lg" style="max-width: 680px; margin-top: 1.5rem;">
+        Every system is deployed inside your own stack with clear architecture, error handling, and full ownership.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+        <a href="/self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
+        <a href="/tools/automation-roi-calculator" class="btn btn-outline">Calculate Your ROI</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="density-section density-section--gray">
+    <div class="container">
+      <div class="features-hub-grid">
+        {FEATURES.map((feature) => (
+          <article class="feature-hub-card">
+            <span class="label-micro">{feature.category}</span>
+            <h2 class="text-h3" style="margin: 0.75rem 0;">{feature.title}</h2>
+            <p class="text-body" style="margin-bottom: 1.5rem;">{feature.subtitle}</p>
+            <div class="feature-hub-footer">
+              <span class="label-micro">From ${Number(feature.priceUsd).toLocaleString('en-US')} / RM {Number(feature.priceMyr).toLocaleString('en-MY')}</span>
+              <a href={`/features/${feature.slug}`} class="btn btn-solid" style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">Explore Feature →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .features-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feature-hub-card {
+    background: var(--white);
+    border: 2px solid var(--black);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 8px 8px 0 var(--black);
+  }
+
+  .feature-hub-footer {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gray-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+</style>
