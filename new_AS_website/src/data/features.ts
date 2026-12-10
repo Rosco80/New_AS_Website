@@ -29,6 +29,11 @@ export interface FeaturePageData {
   relatedVerticalLabel: string;
   priceUsd: string;
   priceMyr: string;
+  deliveryTime?: string;
+  stack?: string[];
+  whatsIncluded?: string[];
+  relatedBlogUrl?: string;
+  relatedBlogLabel?: string;
   faqs: FeatureFaq[];
 }
 
@@ -221,6 +226,168 @@ export const FEATURES: FeaturePageData[] = [
     faqs: [
       { question: 'Do we keep ownership of the workflows and accounts?', answer: 'Yes. Everything is deployed inside your n8n, Make, CRM, and cloud accounts with full documentation and handover.' },
       { question: 'How long does a full stack rollout take?', answer: 'Core workflows ship in phases over 2–4 weeks so you get measurable ROI in week one without disrupting live operations.' }
+    ]
+  },
+  {
+    slug: 'whatsapp-lead-qualifier',
+    category: 'Lead & Customer Automation',
+    badge: 'FEATURE // WHATSAPP_QUALIFIER',
+    title: 'Turn Inbound WhatsApp Enquiries Into Qualified, CRM-Ready Leads in Under 3 Seconds',
+    metaTitle: 'WhatsApp AI Lead Qualifier & CRM Sync',
+    metaDescription: 'Qualify inbound WhatsApp leads in under 3 seconds in English, BM, and Mandarin, sync clean records to your CRM, and route hot buyers to staff on the Official Cloud API.',
+    subtitle: 'Stop losing paid Facebook, Instagram, and Google ad leads to slow replies and messy staff phones. Answer questions in English, Bahasa Malaysia, and Mandarin, capture qualification details, and push structured records straight into your CRM.',
+    painPointHeadline: 'The Bottleneck It Fixes',
+    painPoints: [
+      'After-hours lead bleed: Enquiries arriving after 6 PM or on weekends sit unanswered until prospects have already messaged competitors.',
+      'Unstructured chat history: Lead details, budgets, and requirements stay trapped on individual sales reps\' phones instead of your CRM.',
+      'Compliance & ban risk: Unofficial WhatsApp Web bots risk number bans, while DIY setups ignore Meta\'s 24-hour window and PDPA opt-out rules.'
+    ],
+    workflowTitle: 'How the Workflow Runs',
+    workflowSteps: [
+      { step: '01', title: 'Official Cloud API Intake & Debounce', detail: 'Incoming messages hit your self-hosted n8n webhook with a 5–8 second debounce buffer so multi-bubble messages process as one turn.' },
+      { step: '02', title: 'Deterministic Compliance Gate', detail: 'Code checks STOP/BERHENTI opt-outs (PDPA Section 43) and active human-agent assignments before any LLM call runs.' },
+      { step: '03', title: 'Grounded Multilingual Qualification', detail: 'An LLM grounded strictly in your approved FAQ and pricing sheet answers questions, collects 3–5 qualifying fields, and proposes live calendar slots.' },
+      { step: '04', title: 'CRM Write-Back & Human Handoff', detail: 'Qualified leads sync to your CRM with a 3-line summary. Complaints, refund requests, or high-value custom quotes trigger an instant Slack/WhatsApp alert.' }
+    ],
+    outcomes: [
+      { label: 'Delivery Timeline', value: '7–14 days' },
+      { label: 'Lead Response Time', value: '< 3s' },
+      { label: 'Languages Supported', value: 'EN / BM / ZH' }
+    ],
+    roiTier: 'engagement',
+    roiHours: 14,
+    roiStaff: 3,
+    relatedVerticalUrl: '/whatsapp-automation',
+    relatedVerticalLabel: 'Explore WhatsApp Automation Services',
+    relatedBlogUrl: '/blog/whatsapp-ai-automation-malaysia-smes-2026',
+    relatedBlogLabel: 'Read the 2026 WhatsApp AI Automation Guide',
+    priceUsd: '600',
+    priceMyr: '2500',
+    deliveryTime: '7–14 days',
+    stack: [
+      'Official WhatsApp Business Cloud API',
+      'Self-Hosted n8n',
+      'Supabase / PostgreSQL',
+      'CRM Webhook Sync (HubSpot, Zoho, GoHighLevel, Airtable)'
+    ],
+    whatsIncluded: [
+      'Official WhatsApp Business Cloud API webhook setup + 3–5 approved Meta follow-up templates',
+      'Self-hosted n8n workflow deployed on your infrastructure (full code and data ownership)',
+      '2-way CRM or Supabase sync + human-takeover pause toggle',
+      'Dry-run testing on 20+ real historical enquiries + handover SOP'
+    ],
+    faqs: [
+      { question: 'Does this module use the Official WhatsApp Business API?', answer: 'Yes. It runs strictly on the Official WhatsApp Business Cloud API with approved Meta message templates for follow-ups outside the 24-hour customer service window, eliminating unofficial scraper ban risks.' },
+      { question: 'Can staff take over a WhatsApp conversation manually?', answer: 'Yes. Assigning a thread to a human agent—or triggering a complaint/escalation rule—immediately pauses automated replies so the bot never talks over your team.' },
+      { question: 'Do I pay recurring SaaS per-seat markup fees?', answer: 'No. You own the deployed n8n workflow and pay only direct VPS hosting (~RM50–RM150/month) plus pay-as-you-go Meta Cloud API and LLM token usage.' }
+    ]
+  },
+  {
+    slug: 'lhdn-myinvois-connector',
+    category: 'Finance & Compliance Automation',
+    badge: 'FEATURE // MYINVOIS_CONNECTOR',
+    title: 'Automate LHDN MyInvois Submissions Without Replacing Your POS or Accounting Software',
+    metaTitle: 'LHDN MyInvois API Connector Add-On',
+    metaDescription: 'Connect your POS, Shopify store, or accounting stack to LHDN MyInvois via API. Automates >RM10,000 individual e-Invoices, monthly consolidated batches, and QR write-back.',
+    subtitle: 'Stop losing two days every month-end to manual MyInvois Portal uploads and CSV rejections. Bridge your existing POS, e-commerce store, or billing system directly to LHDN\'s MyInvois API with deterministic validation and exception handling.',
+    painPointHeadline: 'The Bottleneck It Fixes',
+    painPoints: [
+      'The 7-day month-end crunch: Manually grouping B2C receipts into consolidated e-Invoices within LHDN\'s 7-calendar-day window creates recurring finance overtime.',
+      'RM10,000 rule & B2B exceptions: Single transactions above RM10,000 and B2B buyers requesting individual e-Invoices break manual spreadsheet batches.',
+      'Silent validation failures: Missing buyer TINs, wrong MSIC/classification codes, or SST mismatches cause portal rejections with no retry audit trail.'
+    ],
+    workflowTitle: 'How the Workflow Runs',
+    workflowSteps: [
+      { step: '01', title: 'Source Extraction', detail: 'Scheduled or webhook triggers pull paid orders and daily closes from Shopify, POS exports, clinic systems, or accounting databases.' },
+      { step: '02', title: 'Deterministic Validation & Routing', detail: 'Python/Pydantic scripts validate TIN, BRN, SST, and classification codes—routing >RM10,000 or B2B individually and batching B2C receipts.' },
+      { step: '03', title: 'Exception Queue (Human-in-the-Loop)', detail: 'Any record with missing TIN/BRN or mismatched totals is quarantined and pushed to a finance alert channel—never submitted blindly.' },
+      { step: '04', title: 'MyInvois Submission, UIN Write-Back & Dispatch', detail: 'Validated JSON submits via OAuth2; returned UINs and QR codes write back to your database and dispatch automatically via email or WhatsApp.' }
+    ],
+    outcomes: [
+      { label: 'Delivery Timeline', value: '2–4 weeks' },
+      { label: 'Submission Routing', value: '>RM10k + B2C' },
+      { label: 'Audit Trail', value: '100% Logged' }
+    ],
+    roiTier: 'operations',
+    roiHours: 20,
+    roiStaff: 4,
+    relatedVerticalUrl: '/lhdn-myinvois-automation',
+    relatedVerticalLabel: 'Explore LHDN MyInvois Services',
+    relatedBlogUrl: '/blog/lhdn-myinvois-e-invoice-automation-malaysia-2026',
+    relatedBlogLabel: 'Read our 2026 LHDN MyInvois Automation Guide',
+    priceUsd: '1100',
+    priceMyr: '4500',
+    deliveryTime: '2–4 weeks',
+    stack: [
+      'LHDN MyInvois OAuth2 API',
+      'Python 3.11 (Pydantic Validation)',
+      'Self-Hosted n8n',
+      'Supabase / PostgreSQL Audit Log'
+    ],
+    whatsIncluded: [
+      'End-to-end MyInvois Sandbox + Production OAuth2 API integration',
+      'Automated routing for individual (>RM10,000 / B2B) and monthly consolidated e-Invoices',
+      'Full raw JSON request/response audit log in PostgreSQL/Supabase',
+      'Optional WhatsApp buyer self-service TIN collection flow'
+    ],
+    faqs: [
+      { question: 'Do we have to switch accounting or POS software to use this connector?', answer: 'No. The connector acts as a lightweight API middleware layer between your existing POS, Shopify store, or accounting exports and LHDN MyInvois.' },
+      { question: 'Does AI calculate taxes or submit invoices directly to LHDN?', answer: 'Never. Tax math, schema validation, and MyInvois API submissions run on deterministic Python code. Any missing TIN or mismatched total routes to a human exception queue before submission.' },
+      { question: 'Does it support both individual >RM10,000 e-Invoices and monthly consolidated submissions?', answer: 'Yes. The routing layer automatically separates single transactions over RM10,000 and B2B buyer requests for individual submission while batching eligible B2C receipts for consolidated submission within the 7-day month-end window.' }
+    ]
+  },
+  {
+    slug: 'pdf-invoice-accounting-extractor',
+    category: 'Finance & Back-Office Automation',
+    badge: 'FEATURE // PDF_ACCOUNTING_OCR',
+    title: 'Eliminate Manual Supplier Invoice, DO, and Bank Statement Data Entry',
+    metaTitle: 'PDF Invoice & Document-to-Accounting Extractor',
+    metaDescription: 'Extract line items, totals, and tax codes from supplier PDFs, delivery orders, and bank statements directly into Xero, AutoCount, SQL Accounting, or Excel with discrepancy alerts.',
+    subtitle: 'Finance and ops teams waste 10–20 hours every week re-keying vendor PDFs, delivery orders, and scanned receipts. Extract structured line items automatically, verify every total with deterministic math, and flag discrepancies before anything hits your ledger.',
+    painPointHeadline: 'The Bottleneck It Fixes',
+    painPoints: [
+      'Copy-paste fatigue across layouts: Every supplier uses a different PDF template, forcing manual entry into AutoCount, SQL Accounting, Xero, or Excel.',
+      'Hidden billing errors: Duplicate invoice numbers, PO price mismatches, and arithmetic errors slip through during month-end rushes.',
+      'Zero approval trail: Invoices arrive across email attachments, WhatsApp photos, and shared folders with no centralized status tracking.'
+    ],
+    workflowTitle: 'How the Workflow Runs',
+    workflowSteps: [
+      { step: '01', title: 'Multi-Channel Document Intake', detail: 'Watches a dedicated accounts inbox (accounts@), watched folder, or WhatsApp upload channel for PDFs and scanned images.' },
+      { step: '02', title: 'Structured Extraction + Deterministic Math Check', detail: 'Extracts vendor, invoice number, date, line items, tax, and total—then runs Python arithmetic verification and duplicate-invoice checks.' },
+      { step: '03', title: 'PO / 3-Way Match & Exception Routing', detail: 'Clean invoices auto-draft into your accounting tool; mismatched totals, missing PO numbers, or unclear scans route to human review.' },
+      { step: '04', title: 'Ledger Export & Archival', detail: 'Approved records write to Xero/API or formatted AutoCount/SQL CSVs while archiving the renamed PDF (YYYY-MM-DD_Vendor_InvNo.pdf).' }
+    ],
+    outcomes: [
+      { label: 'Delivery Timeline', value: '7–14 days' },
+      { label: 'Math Verification', value: 'Deterministic' },
+      { label: 'Time Reclaimed', value: '10–20h/wk' }
+    ],
+    roiTier: 'operations',
+    roiHours: 16,
+    roiStaff: 3,
+    relatedVerticalUrl: '/services/workflow-automation',
+    relatedVerticalLabel: 'Explore Workflow Automation Services',
+    relatedBlogUrl: '/blog/business-automation-cost-in-malaysia-the-complete-guide',
+    relatedBlogLabel: 'Read Our Malaysia Automation Cost Guide',
+    priceUsd: '700',
+    priceMyr: '2800',
+    deliveryTime: '7–14 days',
+    stack: [
+      'Python (pdfplumber + Structured LLM Extraction)',
+      'Self-Hosted n8n',
+      'Pydantic Math Verification',
+      'Accounting API / CSV Export (Xero, AutoCount, SQL, Excel)'
+    ],
+    whatsIncluded: [
+      'Multi-format PDF + scanned image extraction pipeline tuned on 20–30 of your real vendor documents',
+      'Deterministic duplicate detection and line-item math verification',
+      'Direct Xero/API draft creation or formatted AutoCount/SQL/Excel export',
+      'Exception alert workflow (Slack, email, or WhatsApp) with human-approval gate'
+    ],
+    faqs: [
+      { question: 'Can it handle different supplier invoice layouts without template setup?', answer: 'Yes. Unlike brittle legacy OCR templates, structured AI extraction handles varied vendor PDF and scanned layouts automatically, while deterministic Python validation enforces schema and math accuracy.' },
+      { question: 'Will the system post unreviewed entries directly into my accounting ledger?', answer: 'No. By default, clean invoices are created as drafts for one-click approval, and any document with a math discrepancy, duplicate invoice number, or missing PO is held in an exception queue.' },
+      { question: 'Which accounting tools are supported?', answer: 'It integrates directly via API with cloud tools like Xero and QuickBooks, and generates clean import-ready CSV/Excel batches for local Malaysian packages such as AutoCount and SQL Accounting.' }
     ]
   }
 ];

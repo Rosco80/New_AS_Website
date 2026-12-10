@@ -1,0 +1,229 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import BlogNextSteps from '../components/BlogNextSteps.astro';
+import NewsletterCTA from '../components/NewsletterCTA.astro';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  pubDate?: string;
+  updatedDate?: string;
+  displayDate?: string;
+  readTime?: string;
+  author?: string;
+  tags?: string[];
+  faqSchema?: Record<string, unknown>;
+  locale?: 'default' | 'my' | 'ms' | 'uk';
+  newsletterLocale?: 'en' | 'ms-MY' | 'en-MY' | 'en-GB';
+}
+
+const {
+  slug,
+  title,
+  description,
+  category,
+  pubDate = '2026-12-10',
+  updatedDate = '2026-12-10',
+  displayDate = 'Dec 10, 2026',
+  readTime = '8 min read',
+  author = 'Andrea Rossi',
+  tags = [],
+  faqSchema,
+  locale = 'my',
+  newsletterLocale = 'en-MY'
+} = Astro.props;
+
+const blogPostingSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "datePublished": pubDate,
+  "dateModified": updatedDate,
+  "author": {
+    "@type": "Person",
+    "name": author
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Autoflow Solutions",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://autoflow-solutions.com/AS%20logos/logo-square-dark-initials-removebg-preview.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://autoflow-solutions.com/blog/${slug}`
+  },
+  "keywords": tags,
+  "areaServed": "MY"
+};
+
+const schemas = faqSchema ? [blogPostingSchema, faqSchema] : [blogPostingSchema];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schemaData={schemas}
+>
+  <article class="post-container">
+    <header class="post-header">
+      <div class="container">
+        <a href="/blog" class="back-link">← Back to Insights</a>
+        <div class="category-wrap">
+          <span class="label-micro category-pill">{category}</span>
+        </div>
+        <h1 class="text-display post-title">{title}</h1>
+        <div class="post-meta">
+          <span>By {author}</span>
+          <span class="dot" aria-hidden="true"></span>
+          <time datetime={pubDate}>{displayDate}</time>
+          <span class="dot" aria-hidden="true"></span>
+          <span>{readTime}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="post-content">
+      <div class="container narrow">
+        <slot />
+      </div>
+    </div>
+  </article>
+
+  <BlogNextSteps slug={slug} title={title} locale={locale} />
+
+  <NewsletterCTA locale={newsletterLocale} />
+</BaseLayout>
+
+<style>
+  .post-container { padding-bottom: var(--space-lg); }
+  .post-header {
+    padding: 120px 0 60px;
+    background: var(--neon);
+    border-bottom: 2px solid var(--black);
+  }
+  .back-link {
+    font-weight: 800;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--black);
+    font-size: 0.9rem;
+  }
+  .category-wrap { margin-top: 1.5rem; }
+  .category-pill {
+    border: 1px solid var(--black);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+  .post-title {
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    margin-top: 1.25rem;
+    line-height: 1.05;
+  }
+  .post-meta {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+  .dot { width: 6px; height: 6px; background: var(--black); border-radius: 50%; }
+  .post-content { padding: 64px 0; }
+  .container.narrow { max-width: 820px; margin: 0 auto; padding: 0 var(--space-md); }
+  .post-content :global(h2) {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    margin: 2.75rem 0 1rem;
+    line-height: 1.15;
+  }
+  .post-content :global(h3) {
+    font-size: 1.25rem;
+    margin: 1.75rem 0 0.75rem;
+  }
+  .post-content :global(p),
+  .post-content :global(li) {
+    font-size: 1.075rem;
+    line-height: 1.7;
+    color: var(--gray-dark);
+  }
+  .post-content :global(p) { margin-bottom: 1.25rem; }
+  .post-content :global(ul),
+  .post-content :global(ol) {
+    margin: 0 0 1.5rem 1.5rem;
+  }
+  .post-content :global(li) { margin-bottom: 0.5rem; }
+  .post-content :global(li > ul) { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+  .post-content :global(a) {
+    color: var(--black);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--neon);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .post-content :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f2f2f2;
+    border: 1px solid var(--gray-light);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    color: var(--black);
+  }
+  .post-content :global(.lead-callout) {
+    background: #f9f9f9;
+    border: 2px solid var(--black);
+    border-left: 6px solid var(--neon);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--black);
+  }
+  .post-content :global(.compliance-note) {
+    border-left: 4px solid var(--black);
+    padding: 0.75rem 1.25rem;
+    background: #fafafa;
+    margin-bottom: 2rem;
+  }
+  .post-content :global(.compliance-note p) { margin-bottom: 0; font-size: 0.95rem; }
+  .post-content :global(.table-wrap) {
+    overflow-x: auto;
+    margin: 1.5rem 0 2rem;
+    border: 2px solid var(--black);
+  }
+  .post-content :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: var(--white);
+  }
+  .post-content :global(caption) {
+    text-align: left;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1rem;
+    background: var(--black);
+    color: var(--neon);
+  }
+  .post-content :global(th),
+  .post-content :global(td) {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--gray-light);
+    text-align: left;
+    vertical-align: top;
+  }
+  .post-content :global(th) {
+    background: #f4f4f4;
+    font-weight: 800;
+    color: var(--black);
+    border-bottom: 2px solid var(--black);
+  }
+</style>

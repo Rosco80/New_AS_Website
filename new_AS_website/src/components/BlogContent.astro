@@ -57,7 +57,28 @@ const fallbackPosts = [
 
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const posts = sanityPosts.length > 0 ? sanityPosts.map((post: any) => ({
+const staticFeaturedPosts = [
+    {
+        title: "WhatsApp AI Automation for Malaysian SMEs (2026): Official API vs. Custom n8n Workflows, PDPA & RM Costs",
+        description: "Compare WhatsApp Business App, SaaS chatbot tools, and custom n8n + WhatsApp Cloud API builds in Malaysia with 2026 RM pricing and PDPA rules.",
+        category: "SME Growth",
+        date: "Dec 10, 2026",
+        type: "accent",
+        visualText: "WA + N8N",
+        slug: "whatsapp-ai-automation-malaysia-smes-2026"
+    },
+    {
+        title: "How to Automate LHDN MyInvois e-Invoicing in Malaysia (2026 RM3M Rules & Architecture)",
+        description: "Malaysia's RM3M LHDN e-Invoice exemption, group exceptions, RM10,000 single-invoice rule, and how SMEs automate MyInvois via API.",
+        category: "Automation Pipelines",
+        date: "Dec 10, 2026",
+        type: "ai-visual",
+        visualText: "MYINVOIS",
+        slug: "lhdn-myinvois-e-invoice-automation-malaysia-2026"
+    }
+];
+
+const sanityMapped = sanityPosts.length > 0 ? sanityPosts.map((post: any) => ({
     title: post.title,
     description: post.excerpt || "",
     category: post.category || "Blog Post",
@@ -66,6 +87,13 @@ const posts = sanityPosts.length > 0 ? sanityPosts.map((post: any) => ({
     visualText: post.visualText || "",
     slug: post.slug?.current || ""
 })) : fallbackPosts.map(p => ({ ...p, slug: slugify(p.title) }));
+
+const seenBlogSlugs = new Set<string>();
+const posts = [...staticFeaturedPosts, ...sanityMapped].filter((post) => {
+    if (!post.slug || seenBlogSlugs.has(post.slug)) return false;
+    seenBlogSlugs.add(post.slug);
+    return true;
+});
 
 const featuredPost = posts[0] || {};
 const gridPosts = posts.slice(1);

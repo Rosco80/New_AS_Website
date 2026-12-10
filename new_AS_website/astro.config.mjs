@@ -30,7 +30,9 @@ export default defineConfig({
         '/cookies',
         '/disclaimer',
         '/privacy',
-        '/terms'
+        '/terms',
+        '/blog/lhdn-myinvois-e-invoice-automation-malaysia-2026',
+        '/blog/whatsapp-ai-automation-malaysia-smes-2026'
       ];
       return !excluded.some((path) => page.includes(path));
     }

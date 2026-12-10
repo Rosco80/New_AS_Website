@@ -63,7 +63,7 @@ const roiUrl = `/tools/automation-roi-calculator?tier=${feature.roiTier}&hours=$
       <h1 class="text-display" style="font-size: clamp(2.5rem, 4.5vw, 4.25rem);">{feature.title}</h1>
       <p class="text-body-lg" style="margin-top: 1.25rem; margin-bottom: 2rem;">{feature.subtitle}</p>
       <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-        <a href="/self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
+        <a href="/ai-self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
         <a href={roiUrl} class="btn btn-outline">Calculate ROI for This Flow</a>
       </div>
     </div>
@@ -84,8 +84,15 @@ const roiUrl = `/tools/automation-roi-calculator?tier=${feature.roiTier}&hours=$
             ))}
           </div>
           <p class="text-body" style="font-size: 0.85rem; margin-top: 1.25rem;">
-            Starting from <strong>${Number(feature.priceUsd).toLocaleString('en-US')}</strong> (or <strong>RM {Number(feature.priceMyr).toLocaleString('en-MY')}</strong> for Malaysia deployments).
+            Starting from <strong>${Number(feature.priceUsd).toLocaleString('en-US')}</strong> (or <strong>RM {Number(feature.priceMyr).toLocaleString('en-MY')}</strong> for Malaysia deployments){feature.deliveryTime ? ` • Typical delivery: ${feature.deliveryTime}` : ''}.
           </p>
+          {feature.stack && feature.stack.length > 0 && (
+            <div class="feature-stack-tags">
+              {feature.stack.map((tech) => (
+                <span class="feature-stack-tag">{tech}</span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -123,6 +130,22 @@ const roiUrl = `/tools/automation-roi-calculator?tier=${feature.roiTier}&hours=$
     </div>
   </section>
 
+  {feature.whatsIncluded && feature.whatsIncluded.length > 0 && (
+    <section class="density-section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <span class="label-micro">Deliverables</span>
+          <h2 class="text-h2" style="margin-top: 0.75rem;">What's Included</h2>
+        </div>
+        <ul class="brand-list" style="margin: 0;">
+          {feature.whatsIncluded.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
   <section class="density-section density-section--gray">
     <div class="container">
       <div class="section-header" style="margin-bottom: 2rem;">
@@ -147,6 +170,9 @@ const roiUrl = `/tools/automation-roi-calculator?tier=${feature.roiTier}&hours=$
         <a href="/services#request" class="btn btn-neon">Request a Build Brief</a>
         <a href={roiUrl} class="btn btn-outline-light">Open Pre-Loaded ROI Calculator</a>
         <a href={feature.relatedVerticalUrl} class="btn btn-outline-light">{feature.relatedVerticalLabel}</a>
+        {feature.relatedBlogUrl && (
+          <a href={feature.relatedBlogUrl} class="btn btn-outline-light">{feature.relatedBlogLabel || 'Read Related Guide'}</a>
+        )}
       </div>
     </div>
   </section>
@@ -178,5 +204,20 @@ const roiUrl = `/tools/automation-roi-calculator?tier=${feature.roiTier}&hours=$
     border: 2px solid var(--black);
     padding: 2rem;
     box-shadow: 8px 8px 0 var(--black);
+  }
+
+  .feature-stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1rem;
+  }
+
+  .feature-stack-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--black);
+    background: #fafafa;
   }
 </style>

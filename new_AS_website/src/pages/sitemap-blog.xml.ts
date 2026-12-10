@@ -1,12 +1,35 @@
 import type { APIRoute } from 'astro';
 import { sanityClient } from "sanity:client";
 
+const staticBlogPosts = [
+  {
+    slug: 'whatsapp-ai-automation-malaysia-smes-2026',
+    publishedAt: '2026-12-10',
+    priority: '0.8'
+  },
+  {
+    slug: 'lhdn-myinvois-e-invoice-automation-malaysia-2026',
+    publishedAt: '2026-12-10',
+    priority: '0.8'
+  }
+];
+
 export const GET: APIRoute = async () => {
   const posts = await sanityClient.fetch(
     `*[_type == "post" && defined(slug.current)]{ "slug": slug.current, publishedAt }`
   ).catch(() => []);
 
-  const urls = posts.map((post: { slug: string; publishedAt?: string }) => {
+  const seenSlugs = new Set<string>();
+  const allPosts = [
+    ...staticBlogPosts,
+    ...posts.map((p: { slug: string; publishedAt?: string }) => ({ ...p, priority: '0.7' }))
+  ].filter((post) => {
+    if (!post.slug || seenSlugs.has(post.slug)) return false;
+    seenSlugs.add(post.slug);
+    return true;
+  });
+
+  const urls = allPosts.map((post: { slug: string; publishedAt?: string; priority?: string }) => {
     const lastmod = post.publishedAt
       ? new Date(post.publishedAt).toISOString().split('T')[0]
       : new Date().toISOString().split('T')[0];
@@ -14,7 +37,7 @@ export const GET: APIRoute = async () => {
     <loc>https://autoflow-solutions.com/blog/${post.slug}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>${post.priority || '0.7'}</priority>
   </url>`;
   }).join('\n');
 
