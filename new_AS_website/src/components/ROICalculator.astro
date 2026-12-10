@@ -4,6 +4,14 @@ interface Props {
 }
 
 const { defaultCurrency = 'MYR' } = Astro.props;
+const currentPath = Astro.url.pathname;
+const auditHref = currentPath.startsWith('/my')
+  ? '/my/ai-self-audit'
+  : currentPath.startsWith('/ms')
+    ? '/ms/ai-self-audit'
+    : currentPath.startsWith('/uk')
+      ? '/uk/ai-self-audit'
+      : '/ai-self-audit';
 ---
 
 <div class="roi-tool-content" data-default-currency={defaultCurrency}>
@@ -326,7 +334,7 @@ const { defaultCurrency = 'MYR' } = Astro.props;
     <div class="site-container">
       <div class="trust-strip__inner">
         <h2 class="trust-strip__headline">YOUR OPS ARE EITHER WORKING FOR YOU OR COSTING YOU.</h2>
-        <a href="/self-audit" class="trust-strip__cta">START YOUR FREE AI AUDIT</a>
+        <a href={auditHref} class="trust-strip__cta">START YOUR FREE AI AUDIT</a>
       </div>
     </div>
   </div>

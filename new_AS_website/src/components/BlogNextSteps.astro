@@ -102,6 +102,7 @@ if (/whatsapp|lead|chat|follow|inquiry/.test(text)) {
 }
 
 const roiUrl = `${roiBase}?tier=${match.tier}&hours=${match.hours}&staff=${match.staff}${currencyParam}`;
+const auditHref = isMy ? '/my/ai-self-audit' : isMs ? '/ms/ai-self-audit' : locale === 'uk' ? '/uk/ai-self-audit' : '/ai-self-audit';
 const heading = isMs ? 'Langkah Seterusnya untuk Pasukan Anda' : 'Put This Into Practice';
 const auditLabel = isMs ? 'Mula Audit Kendiri AI Percuma' : 'Start Free AI Self Audit';
 const auditDesc = isMs
@@ -123,7 +124,7 @@ const roiDesc = isMs
         <strong class="next-step-title">{match.label} →</strong>
         <span class="next-step-desc">{match.desc}</span>
       </a>
-      <a href="/self-audit" class="next-step-card">
+      <a href={auditHref} class="next-step-card">
         <span class="label-micro">02 // ASSESSMENT</span>
         <strong class="next-step-title">{auditLabel} →</strong>
         <span class="next-step-desc">{auditDesc}</span>
