@@ -1,0 +1,258 @@
+---
+// Shared template for the platform pages (/my/tools/* and /uk/tools/*).
+// Content lives in src/data/toolPages.ts; this file only renders it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseStudyProof from './CaseStudyProof.astro';
+import { getToolPage, getToolMarket, toolProcess, type Market, type ToolSlug } from '../data/toolPages';
+
+interface Props {
+  slug: ToolSlug;
+  market: Market;
+}
+
+const { slug, market } = Astro.props;
+const page = getToolPage(slug, market);
+const mk = getToolMarket(market);
+const pageUrl = `https://autoflow-solutions.com/${market}/tools/${slug}`;
+
+const schemaData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: page.serviceName,
+    serviceType: 'Business process automation',
+    description: page.description,
+    url: pageUrl,
+    provider: { '@id': 'https://autoflow-solutions.com/#organization' },
+    areaServed: { '@type': 'Country', name: mk.country },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: mk.currency,
+      price: String(mk.setupFrom),
+      description: page.pricing.tiers[0].price,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={page.title} description={page.description} schemaData={schemaData}>
+  <header class="hero" style="min-height: 80vh;">
+    <div class="hero-left">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 8px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">{page.badge}</span>
+      <h1 class="text-display">{page.h1[0]}<br />{page.h1[1]}</h1>
+      <p class="text-h2" style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--black); line-height: 1.2;">{page.subhead}</p>
+      <p class="text-body-lg" style="margin-bottom: 2.5rem;">{page.intro}</p>
+      <div class="hero-btns" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href={page.primaryCta.href} class="btn btn-solid">{page.primaryCta.label}</a>
+        <a href={page.secondaryCta.href} class="btn btn-outline">{page.secondaryCta.label}</a>
+      </div>
+    </div>
+    <div class="hero-right" style="background-color: #fafafa;">
+      <div style="padding: 3rem; width: 100%;">
+        <div class="ui-card tool-flow-card">
+          <div class="card-header">
+            <span class="label-micro">{page.flow.label}</span>
+          </div>
+          <ol class="tool-flow">
+            {page.flow.steps.map((step) => <li>{step}</li>)}
+          </ol>
+          <p class="label-micro" style="color: var(--gray-dark);">{page.flow.note}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="density-section" aria-labelledby="tool-build-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">What we build</span>
+        <h2 id="tool-build-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">{page.buildHeading}</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">{page.buildIntro}</p>
+      </div>
+      <div class="blueprint-grid tool-grid-3">
+        {page.builds.map((b, i) => (
+          <div class="blueprint-cell">
+            <span class="cell-id">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-h3">{b.title}</h3>
+            <p class="text-body" style="margin-top: 1rem;">{b.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="tool-fit-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Honest fit check</span>
+        <h2 id="tool-fit-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">{page.fit.heading}</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">{page.fit.intro}</p>
+      </div>
+      <div class="tool-fit-grid">
+        <div class="tool-card">
+          <h3 class="text-h3">{page.fit.yesTitle}</h3>
+          <ul class="tool-list">{page.fit.yes.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div class="tool-card">
+          <h3 class="text-h3">{page.fit.noTitle}</h3>
+          <ul class="tool-list">{page.fit.no.map((item) => <li>{item}</li>)}</ul>
+          {page.fit.link && (
+            <p style="margin-top: 1.25rem;"><a href={page.fit.link.href} class="tool-link">{page.fit.link.label} <span aria-hidden="true">→</span></a></p>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CaseStudyProof slugs={page.proof.slugs} label={page.proof.label} heading={page.proof.heading} intro={page.proof.intro} />
+
+  <section class="density-section density-section--gray" aria-labelledby="tool-process-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">How a build works</span>
+        <h2 id="tool-process-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">From audit to running system</h2>
+      </div>
+      <div class="blueprint-grid">
+        {toolProcess.map((step, i) => (
+          <div class="blueprint-cell">
+            <span class="cell-id">Step {i + 1}</span>
+            <h3 class="text-h3">{step.title}</h3>
+            <p class="text-body" style="margin-top: 1rem;">{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="tool-pricing-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Pricing</span>
+        <h2 id="tool-pricing-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">{page.pricing.heading}</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">{page.pricing.intro}</p>
+      </div>
+      <div class="tool-card-grid">
+        {page.pricing.tiers.map((tier) => (
+          <div class="tool-card">
+            <span class="label-micro">{tier.name}</span>
+            <p class="text-h3" style="margin-top: 0.75rem;">{tier.price}</p>
+            <p class="text-body" style="margin-top: 0.75rem;">{tier.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body" style="margin-top: 1.5rem;">{page.pricing.note}</p>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="tool-faq-heading">
+    <div class="container">
+      <h2 id="tool-faq-heading" class="text-h2" style="margin-bottom: 2rem;">Questions we get asked</h2>
+      <div class="tool-card-grid">
+        {page.faqs.map((f) => (
+          <div class="tool-card">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{f.q}</h3>
+            <p class="text-body">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="tool-next-heading">
+    <div class="container">
+      <h2 id="tool-next-heading" class="text-h2" style="max-width: 22ch;">Start with the free AI Self-Audit</h2>
+      <p class="text-body-lg" style="margin-top: 1.5rem;">It takes a few minutes and shows which process to automate first, before you spend anything.</p>
+      <div class="hero-btns" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+        <a href={page.primaryCta.href} class="btn btn-solid">{page.primaryCta.label}</a>
+        <a href={page.secondaryCta.href} class="btn btn-neon">{page.secondaryCta.label}</a>
+      </div>
+      <div class="tool-related-wrap">
+        <span class="label-micro">Related</span>
+        <ul class="tool-related" aria-label="Related pages">
+          {page.related.map((link) => <li><a href={link.href} class="tool-link">{link.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tool-flow-card {
+    position: relative;
+    width: 100%;
+    transform: none;
+    box-shadow: 20px 20px 0 var(--black);
+    background: #fff;
+  }
+  .tool-flow {
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: flow;
+  }
+  .tool-flow li {
+    counter-increment: flow;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.6rem 0.75rem;
+    background: #f4f4f4;
+    border-left: 2px solid var(--neon);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .tool-flow li + li { margin-top: 0.5rem; }
+  .tool-flow li::before {
+    content: counter(flow, decimal-leading-zero);
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--gray-dark);
+  }
+  .tool-fit-grid,
+  .tool-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .tool-card {
+    border: 2px solid var(--black);
+    padding: 2rem;
+    background: var(--white);
+  }
+  .tool-list {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+  }
+  .tool-list li + li { margin-top: 0.75rem; }
+  .tool-link {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 900px) {
+    .tool-grid-3,
+    .tool-card-grid { grid-template-columns: repeat(3, 1fr); }
+    .tool-grid-3 > .blueprint-cell:nth-child(-n + 3) { border-bottom: 1px solid var(--gray-light); }
+    .tool-grid-3 > .blueprint-cell:nth-child(3n) { border-right: none; }
+  }
+  .tool-related-wrap { margin-top: 3rem; }
+  .tool-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+</style>
