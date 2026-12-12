@@ -350,7 +350,7 @@ function highlevel(m: MarketConfig): ToolPageContent {
     badge: 'Platform: HighLevel',
     h1: ['HIGHLEVEL AGENCY', `${isMY ? 'MALAYSIA' : 'UNITED KINGDOM'}.`],
     subhead: 'HighLevel set up properly: pipelines, follow-up and booking that run without chasing',
-    intro: `We set up and automate HighLevel (GoHighLevel) for ${m.adj} businesses that lose leads between the ad, the conversation and the booking. For a UK lead-generation client we built AI booking automation on top of HighLevel: it reads each lead's text reply, offers real free slots from the HighLevel calendar, books or reschedules, and flags warm leads to the team. Every build runs on accounts the client owns.`,
+    intro: `We set up and automate HighLevel (GoHighLevel) for ${m.adj} businesses that lose leads between the ad, the conversation and the booking. For a UK lead-generation agency that books appointments for estate agents and roofing companies, we built AI booking automation on top of HighLevel: it reads each lead's text reply, offers real free slots from the HighLevel calendar, books or reschedules, and flags warm leads to the team. Every build runs on accounts the client owns.`,
     ...ctas(m),
     flow: {
       label: 'EXAMPLE_PIPELINE',
@@ -397,7 +397,7 @@ function highlevel(m: MarketConfig): ToolPageContent {
       slugs: isMY ? ['yap-chan-kor', 'genera'] : ['genera', 'yap-chan-kor'],
       label: 'Related builds',
       heading: 'Lead capture and CRM systems we have shipped',
-      intro: 'Our HighLevel booking automation for a UK lead-generation client is not published as a case study. These two builds run on other stacks, a custom clinic CRM and Brevo, and solve the same problem: every lead captured, followed up and tracked to a booking.',
+      intro: 'Our HighLevel booking automation for a UK lead-generation agency serving estate agents and roofers is not published as a case study. These two builds run on other stacks, a custom clinic CRM and Brevo, and solve the same problem: every lead captured, followed up and tracked to a booking.',
     },
     pricing: pricing(m, 'HighLevel', 'Your HighLevel subscription and messaging fees are separate and billed to your own account.'),
     faqs: [
