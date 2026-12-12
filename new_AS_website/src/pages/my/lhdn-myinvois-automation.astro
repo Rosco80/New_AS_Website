@@ -2,29 +2,91 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyProof from '../../components/CaseStudyProof.astro';
 
+// MyInvois integration hub (commercial intent). The how-to guide lives at
+// /blog/lhdn-myinvois-e-invoice-automation-malaysia-2026 and the fixed-scope add-on at
+// /features/lhdn-myinvois-connector. Regulatory statements stay high level: the rules
+// change often, so detail lives in the dated guide. No em dashes.
+const UPDATED = 'December 2026';
+
+const paths = [
+  {
+    name: 'MyInvois Portal (manual)',
+    fit: 'Very low volume, a handful of invoices a month.',
+    effort: 'No setup. Someone keys or uploads every invoice by hand.',
+    limit: 'Does not scale, and errors only show up after rejection.',
+  },
+  {
+    name: "Your accounting vendor's module",
+    fit: 'All invoices are already created in one accounting system.',
+    effort: 'Low. Turn it on, add your credentials, map tax codes.',
+    limit: 'Only covers invoices raised inside that system, not POS, e-commerce or clinic sales.',
+  },
+  {
+    name: 'API middleware (what we build)',
+    fit: 'Invoices come from several places, or volume makes manual work expensive.',
+    effort: '2 to 4 weeks to build and test against the LHDN sandbox.',
+    limit: 'Costs more upfront. Overkill if one accounting system already does it.',
+  },
+];
+
+const steps = [
+  { title: 'Pull from every source', body: 'Paid orders, daily POS closes, clinic invoices and accounting entries are collected on a schedule or the moment they happen.' },
+  { title: 'Validate with fixed rules', body: 'Buyer TIN, BRN, SST and classification codes are checked by deterministic code before anything is sent. AI never calculates tax or decides what to submit.' },
+  { title: 'Route individual and consolidated', body: 'Any single transaction over RM10,000, and any buyer who asks for one, gets an individual e-invoice. Everything else that qualifies is batched for consolidated submission within 7 days after month-end.' },
+  { title: 'Hold exceptions for a person', body: 'A missing TIN or a total that does not match is parked in an exception queue and sent to your finance team, never submitted blindly.' },
+  { title: 'Submit and write back', body: 'Validated invoices go to MyInvois through the official API. The returned UIN and QR code are written back to your records and can be sent to the buyer by email or WhatsApp.' },
+  { title: 'Log everything', body: 'Every request and response is stored, so you can show exactly what was submitted, when, and what LHDN replied.' },
+];
+
+const sources = [
+  { title: 'Accounting software', body: 'AutoCount, SQL Accounting, Xero and Zoho Books, through their APIs, database exports or import files, depending on your version.' },
+  { title: 'POS and e-commerce', body: 'Daily closes from POS systems, plus Shopify and marketplace orders, ready for consolidated or individual e-invoices.' },
+  { title: 'Clinic and custom systems', body: 'Practice management systems and in-house databases. We built the e-invoicing service inside a four-branch clinic CRM.' },
+  { title: 'Supplier paperwork', body: 'PDF and emailed supplier invoices read by AI, checked against fixed rules, and filed into your accounting system.' },
+];
+
 const faqs = [
   {
-    question: 'What does your LHDN MyInvois automation cover for Malaysian SMEs?',
-    answer: 'We automate supplier PDF/email invoice extraction, TIN/BRN/SST validation, structured JSON preparation for LHDN MyInvois submission, and reconciliation into SQL Accounting, AutoCount, Xero, or Zoho Books.'
+    question: 'How much does MyInvois API integration cost in Malaysia?',
+    answer: 'Our fixed-scope MyInvois API connector starts from RM 4,500 with typical delivery in 2 to 4 weeks. A full MyInvois and back-office workflow package starts from RM 5,400 setup plus RM 540 a month for monitoring and changes. Larger multi-system builds are quoted per project. LHDN does not charge for using MyInvois.'
   },
   {
-    question: 'How much does a MyInvois & invoice extraction pipeline cost?',
-    answer: 'Custom Workflow & MyInvois Automation builds start from RM 5,400 one-time setup with a RM 540/mo monitoring and maintenance retainer.'
+    question: 'Do we have to replace our accounting or POS software?',
+    answer: 'No. The integration sits between the systems you already use and MyInvois. If all your invoices already come from one accounting system with a working MyInvois module, use that instead; we will tell you so.'
   },
   {
-    question: 'Can you automate consolidated monthly B2C e-Invoices?',
-    answer: 'Yes. Daily POS, Shopify, Shopee, and Stripe transactions are aggregated, validated, and batched automatically for month-end consolidated submission.'
-  }
+    question: 'Our turnover is under RM3 million. Do we still need e-invoicing?',
+    answer: "Under LHDN's guideline from 1 September 2026, businesses with annual turnover below RM3 million are generally exempt, but not if a corporate shareholder, holding company, related company or joint venture is at or above RM3 million. Check LHDN's current guideline or our dated guide for your situation."
+  },
+  {
+    question: 'Can transactions above RM10,000 go into a consolidated e-invoice?',
+    answer: "No. Any single transaction exceeding RM10,000 must be issued as its own individual e-invoice, including during LHDN's relaxation period. The threshold is per transaction, not a monthly total per buyer. Transactions of RM10,000 or less can still be consolidated within 7 days after month-end, unless the buyer asks for an individual e-invoice. Our routing applies this automatically."
+  },
+  {
+    question: 'Does AI submit invoices or calculate tax?',
+    answer: 'Never. AI is only used to read supplier documents. Tax maths, schema validation and every submission to MyInvois run on deterministic code, and anything uncertain goes to a person first.'
+  },
+  {
+    question: 'What happens when LHDN rejects an invoice?',
+    answer: 'The rejection reason is logged against the invoice, your team is alerted, and the corrected invoice is resubmitted from the exception queue. Nothing is silently dropped.'
+  },
+  {
+    question: 'How long does it take to go live?',
+    answer: 'A single-source integration typically takes 2 to 4 weeks, including testing in the LHDN sandbox and dry runs on your past invoices before switching to production.'
+  },
 ];
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "LHDN MyInvois Automation Malaysia",
-  "description": "Automated LHDN MyInvois e-Invoicing, supplier PDF OCR, and accounting reconciliation from RM 5,400 setup.",
-  "areaServed": "MY",
-  "provider": { "@type": "Organization", "name": "Autoflow Solutions", "url": "https://autoflow-solutions.com" },
-  "offers": { "@type": "Offer", "price": "5400", "priceCurrency": "MYR" }
+  "@id": "https://autoflow-solutions.com/my/lhdn-myinvois-automation#service",
+  "name": "LHDN MyInvois API integration Malaysia",
+  "serviceType": "E-invoicing integration",
+  "description": "MyInvois API integration for Malaysian businesses: connects AutoCount, SQL Accounting, Xero, POS, e-commerce and clinic systems to LHDN MyInvois with rule-based validation, exception handling and audit logs.",
+  "url": "https://autoflow-solutions.com/my/lhdn-myinvois-automation",
+  "provider": { "@id": "https://autoflow-solutions.com/#organization" },
+  "areaServed": { "@type": "Country", "name": "MY" },
+  "offers": { "@type": "Offer", "price": "4500", "priceCurrency": "MYR", "description": "MyInvois API connector from RM 4,500; full package from RM 5,400 setup + RM 540/month" }
 };
 
 const faqSchema = {
@@ -39,20 +101,21 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="LHDN MyInvois Automation Malaysia | e-Invoice & OCR Sync"
-  description="Automate LHDN MyInvois e-Invoicing, PDF invoice extraction, TIN validation, and SQL Accounting / AutoCount / Xero sync for Malaysian SMEs from RM 5,400."
+  title="LHDN MyInvois API Integration Malaysia: AutoCount, SQL, Xero"
+  description="MyInvois API integration that connects AutoCount, SQL Accounting, Xero, POS and clinic systems to LHDN, with rule-based validation and audit logs. From RM 4,500."
   schemaData={[serviceSchema, faqSchema]}
 >
   <header class="hero" style="min-height: 78vh;">
     <div class="hero-left">
-      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">MALAYSIA // LHDN MYINVOIS</span>
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">MALAYSIA // LHDN MYINVOIS · UPDATED {UPDATED.toUpperCase()}</span>
       <h1 class="text-display">LHDN MYINVOIS AUTOMATION.</h1>
+      <p class="text-h2" style="font-size: 1.5rem; margin-top: 1rem; line-height: 1.2;">MyInvois API integration for AutoCount, SQL Accounting, Xero, POS and clinic systems</p>
       <p class="text-body-lg" style="margin-top: 1.25rem; margin-bottom: 2rem;">
-        Stop keying supplier PDFs and TIN details manually. Extract, validate for LHDN MyInvois, and sync straight to SQL Accounting, AutoCount, or Xero.
+        We connect the systems you already use to LHDN MyInvois. Invoices are validated by fixed rules before submission, problems go to a person instead of being rejected, and every UIN and QR code is written back to your records. No new accounting software.
       </p>
       <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
         <a href="/my/ai-self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
-        <a href="/my/tools/automation-roi-calculator?tier=operations&hours=20&staff=4&currency=MYR" class="btn btn-outline">Calculate RM ROI</a>
+        <a href="/my/consultation" class="btn btn-outline">Book a discovery call</a>
       </div>
     </div>
 
@@ -60,55 +123,139 @@ const faqSchema = {
       <div style="padding: 2.5rem; width: 100%; max-width: 500px;">
         <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 16px 16px 0 var(--black);">
           <div class="card-header">
-            <span class="label-micro">MYINVOIS_PIPELINE // MY</span>
-            <span class="status" aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%; border: 1px solid var(--black);"></span>
+            <span class="label-micro">EXAMPLE_PIPELINE // MYINVOIS</span>
           </div>
-          <p class="text-body" style="font-size: 0.9rem; margin-bottom: 0.75rem;"><strong>1. Supplier PDF Ingested:</strong> 42 line items extracted</p>
-          <p class="text-body" style="font-size: 0.9rem; margin-bottom: 0.75rem;"><strong>2. LHDN Validation:</strong> TIN + BRN + MSIC verified</p>
-          <p class="text-body" style="font-size: 0.9rem; background: var(--neon); padding: 0.65rem; border: 1px solid var(--black); margin-bottom: 0.75rem;"><strong>3. Synced:</strong> Pushed to SQL Accounting &amp; MyInvois UUID archived</p>
-          <span class="label-micro">RM 0.00 Discrepancy • Full Audit Trail</span>
+          <ol class="inv-flow">
+            <li>Invoice raised in POS, clinic or accounting system</li>
+            <li>Rules check: TIN, BRN, SST, classification codes</li>
+            <li>Route: individual or consolidated</li>
+            <li>Exceptions held for your finance team</li>
+            <li>Submit via MyInvois API, write back UIN + QR</li>
+          </ol>
+          <span class="label-micro">Every request and response logged</span>
         </div>
       </div>
     </div>
   </header>
 
-  <section class="density-section">
+  <section class="density-section" aria-labelledby="inv-answer-heading">
     <div class="container">
-      <div class="section-header">
-        <span class="label-micro">Pipeline Steps</span>
-        <h2 class="text-h2" style="margin-top: 0.75rem;">End-to-End MyInvois &amp; AP/AR Automation</h2>
-      </div>
-    </div>
-    <div class="process-strip">
-      <div class="step-cell">
-        <span class="step-num" aria-hidden="true">01</span>
-        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Invoice OCR Capture</h3>
-        <p class="text-body" style="font-size: 0.95rem;">Extracts supplier invoices from email or WhatsApp into structured line items automatically.</p>
-      </div>
-      <div class="step-cell">
-        <span class="step-num" aria-hidden="true">02</span>
-        <h3 class="text-h3" style="margin-bottom: 0.5rem;">TIN &amp; Field Validation</h3>
-        <p class="text-body" style="font-size: 0.95rem;">Checks buyer TIN, BRN, classification codes, and tax math before submission.</p>
-      </div>
-      <div class="step-cell">
-        <span class="step-num" aria-hidden="true">03</span>
-        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Consolidated Batches</h3>
-        <p class="text-body" style="font-size: 0.95rem;">Aggregates POS, Shopify, and Shopee receipts for compliant monthly consolidated e-Invoices.</p>
-      </div>
-      <div class="step-cell">
-        <span class="step-num" aria-hidden="true">04</span>
-        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Accounting Sync</h3>
-        <p class="text-body" style="font-size: 0.95rem;">Stores QR/UUID proof and syncs entries cleanly into SQL Accounting, AutoCount, or Xero.</p>
+      <div class="inv-answer">
+        <span class="label-micro">Quick answer</span>
+        <h2 id="inv-answer-heading" class="text-h3" style="margin-top: 0.75rem;">What it takes to automate MyInvois</h2>
+        <p class="text-body-lg" style="margin-top: 1rem;">If all your invoices come from one accounting system with a working MyInvois module, switch that on. If they come from several places, such as POS, an online store, a clinic system and your accounting software, an API integration is usually cheaper than manual uploads within a few months. Ours starts from RM 4,500 as a fixed-scope connector, or RM 5,400 setup plus RM 540 a month as a managed package, and takes 2 to 4 weeks including LHDN sandbox testing.</p>
       </div>
     </div>
   </section>
 
-  <section class="density-section density-section--gray">
+  <section class="density-section density-section--gray" aria-labelledby="inv-who-heading">
     <div class="container">
-      <h2 class="text-h2" style="margin-bottom: 2rem;">LHDN MyInvois FAQ</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+      <div class="section-header">
+        <span class="label-micro">Who needs it</span>
+        <h2 id="inv-who-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Who still has to issue e-invoices</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">From 1 September 2026, LHDN's guideline generally exempts businesses with annual turnover below RM3 million. The exemption does not apply if a corporate shareholder, holding company, related company or joint venture is at or above RM3 million, and buyers may still ask you for an e-invoice. If you are in scope, every sale needs one, either individually or in a consolidated monthly submission.</p>
+        <p class="text-body" style="margin-top: 1rem;">The rules have changed several times. Our <a href="/blog/lhdn-myinvois-e-invoice-automation-malaysia-2026" class="inv-link">dated guide to the current MyInvois rules</a> covers the thresholds and consolidation in detail. One rule catches many businesses: any single transaction over RM10,000 needs its own e-invoice, even during the relaxation period. Always confirm against LHDN's latest guideline.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="inv-paths-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Your options</span>
+        <h2 id="inv-paths-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Three ways to connect to MyInvois</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">The right one depends on where your invoices are created, not on which is most advanced.</p>
+      </div>
+      <div class="inv-table-wrap">
+        <table class="inv-table">
+          <caption class="inv-sr">Ways to submit e-invoices to LHDN MyInvois compared</caption>
+          <thead><tr><th scope="col">Route</th><th scope="col">Best for</th><th scope="col">Effort</th><th scope="col">Limit</th></tr></thead>
+          <tbody>
+            {paths.map((p) => (
+              <tr><th scope="row">{p.name}</th><td>{p.fit}</td><td>{p.effort}</td><td>{p.limit}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="inv-how-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">How our integration works</span>
+        <h2 id="inv-how-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">From invoice to validated UIN</h2>
+      </div>
+      <div class="blueprint-grid inv-grid-3">
+        {steps.map((s, i) => (
+          <div class="blueprint-cell">
+            <span class="cell-id">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-h3">{s.title}</h3>
+            <p class="text-body" style="margin-top: 1rem;">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="inv-sources-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">What we connect</span>
+        <h2 id="inv-sources-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Works with the systems you already run</h2>
+      </div>
+      <div class="inv-card-grid">
+        {sources.map((s) => (
+          <div class="inv-card">
+            <h3 class="text-h3">{s.title}</h3>
+            <p class="text-body" style="margin-top: 0.75rem;">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CaseStudyProof
+    slugs={['yap-chan-kor', 'accounting-back-office']}
+    label="Proof, not promises"
+    heading="E-invoicing and paperwork automation in production"
+    intro="We built the LHDN e-invoicing service inside Yap Chan Kor's clinic system, which runs four branches, and an accounting back office that reads supplier paperwork and files it automatically."
+    gray
+  />
+
+  <section class="density-section" aria-labelledby="inv-price-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Pricing</span>
+        <h2 id="inv-price-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">What MyInvois integration costs</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">One-time setup is fixed in writing before work starts. LHDN does not charge for MyInvois; any hosting or software costs are billed to your own accounts.</p>
+      </div>
+      <div class="inv-card-grid inv-card-grid--3">
+        <a href="/features/lhdn-myinvois-connector" class="inv-card inv-card--link">
+          <span class="label-micro">Fixed-scope add-on</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">From RM 4,500</p>
+          <p class="text-body" style="margin-top: 0.75rem;">MyInvois API connector for one source system. Typical delivery 2 to 4 weeks.</p>
+        </a>
+        <a href="/my/pricing" class="inv-card inv-card--link">
+          <span class="label-micro">Managed package</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">RM 5,400 setup + RM 540/month</p>
+          <p class="text-body" style="margin-top: 0.75rem;">MyInvois plus invoice extraction, accounting sync and exception alerts, with monitoring and changes included.</p>
+        </a>
+        <div class="inv-card">
+          <span class="label-micro">Larger systems</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">Quoted per project</p>
+          <p class="text-body" style="margin-top: 0.75rem;">Several sources, several entities or a custom system. Scoped after the free audit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="inv-faq-heading">
+    <div class="container">
+      <h2 id="inv-faq-heading" class="text-h2" style="margin-bottom: 2rem;">LHDN MyInvois FAQ</h2>
+      <div class="inv-card-grid inv-card-grid--3">
         {faqs.map((faq) => (
-          <div style="background: var(--white); border: 2px solid var(--black); padding: 2rem;">
+          <div class="inv-card">
             <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
             <p class="text-body">{faq.answer}</p>
           </div>
@@ -121,11 +268,46 @@ const faqSchema = {
     <div class="container">
       <h2 class="text-h2" style="margin-bottom: 1.5rem;">Automate MyInvois without hiring extra accounts staff</h2>
       <div class="cta-stripe-actions">
-        <a href="/features/lhdn-myinvois-connector" class="btn btn-neon">LHDN MyInvois API Connector →</a>
+        <a href="/my/ai-self-audit" class="btn btn-neon">Start Free AI Self Audit</a>
+        <a href="/features/lhdn-myinvois-connector" class="btn btn-outline-light">MyInvois API Connector</a>
         <a href="/my/pricing" class="btn btn-outline-light">View RM Pricing</a>
-        <a href="/my/services#request" class="btn btn-outline-light">Request Build Brief</a>
       </div>
     </div>
   </section>
-    <CaseStudyProof slugs={['yap-chan-kor', 'accounting-back-office']} label="Proof, not promises" heading="Invoicing and paperwork automation in production" intro="We built the LHDN e-invoicing service inside Yap Chan Kor's clinic system, and an accounting back office that reads supplier paperwork and files it automatically." />
 </BaseLayout>
+
+<style>
+  .inv-flow { margin: 1.25rem 0; padding: 0; list-style: none; counter-reset: inv; }
+  .inv-flow li {
+    counter-increment: inv;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.55rem 0.75rem;
+    background: #f4f4f4;
+    border-left: 2px solid var(--neon);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .inv-flow li + li { margin-top: 0.5rem; }
+  .inv-flow li::before { content: counter(inv, decimal-leading-zero); font-family: monospace; font-size: 0.75rem; color: var(--gray-dark); }
+  .inv-answer { border: 2px solid var(--black); border-left: 8px solid var(--neon); padding: 2rem; max-width: 880px; }
+  .inv-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .inv-table-wrap { overflow-x: auto; }
+  .inv-table { width: 100%; min-width: 680px; border-collapse: collapse; border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
+  .inv-table th, .inv-table td { text-align: left; padding: 1rem 1.25rem 1rem 0; border-bottom: 1px solid var(--gray-light); vertical-align: top; }
+  .inv-table thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .inv-table tbody th { font-weight: 800; }
+  .inv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .inv-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  @media (min-width: 900px) {
+    .inv-card-grid { grid-template-columns: repeat(2, 1fr); }
+    .inv-card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .inv-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .inv-grid-3 > .blueprint-cell:nth-child(-n + 3) { border-bottom: 1px solid var(--gray-light); }
+    .inv-grid-3 > .blueprint-cell:nth-child(3n) { border-right: none; }
+  }
+  .inv-card { display: block; border: 2px solid var(--black); padding: 2rem; background: var(--white); color: inherit; }
+  .inv-card--link { text-decoration: none; }
+  .inv-card--link:hover { background: #fafafa; }
+</style>

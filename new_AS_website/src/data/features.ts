@@ -316,7 +316,7 @@ export const FEATURES: FeaturePageData[] = [
     roiTier: 'operations',
     roiHours: 20,
     roiStaff: 4,
-    relatedVerticalUrl: '/lhdn-myinvois-automation',
+    relatedVerticalUrl: '/my/lhdn-myinvois-automation',
     relatedVerticalLabel: 'Explore LHDN MyInvois Services',
     relatedBlogUrl: '/blog/lhdn-myinvois-e-invoice-automation-malaysia-2026',
     relatedBlogLabel: 'Read our 2026 LHDN MyInvois Automation Guide',

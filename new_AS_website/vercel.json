@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/lhdn-myinvois-automation",
+      "destination": "/my/lhdn-myinvois-automation",
+      "permanent": true
+    },
+    {
       "source": "/blog/business-automation-cost-in-malaysia-the-complete-guide",
       "destination": "/my/pricing",
       "permanent": true

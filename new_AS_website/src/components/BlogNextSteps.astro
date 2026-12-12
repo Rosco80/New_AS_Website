@@ -46,7 +46,7 @@ if (/whatsapp|lead|chat|follow|inquiry/.test(text)) {
   };
 } else if (/invois|invoice|tax|billing|accounting|ocr|pdf|data/.test(text)) {
   match = {
-    href: isMy || isMs ? '/my/lhdn-myinvois-automation' : '/lhdn-myinvois-automation',
+    href: '/my/lhdn-myinvois-automation',
     label: isMs ? 'Automasi LHDN MyInvois & Invois' : 'LHDN MyInvois & Invoice OCR',
     desc: isMs
       ? 'Ekstrak PDF pembekal, sahkan TIN, dan selaraskan ke perakaunan anda.'
