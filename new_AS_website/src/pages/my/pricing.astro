@@ -1,5 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FEATURES } from '../../data/features';
+
+// Merged with the former blog post "Business Automation Cost in Malaysia: The Complete Guide"
+// (301s in vercel.json). Rules: published Autoflow prices only; anything bigger is quoted per project.
+const UPDATED = 'December 2026';
 
 const tiers = [
   {
@@ -49,27 +54,69 @@ const tiers = [
   }
 ];
 
+const costTable = [
+  { scope: 'WhatsApp & lead handling', examples: 'WhatsApp or web enquiries answered, qualified, booked and synced to your CRM', setup: 'From RM 3,000', monthly: 'RM 300' },
+  { scope: 'Back-office & LHDN MyInvois', examples: 'Invoice and document extraction, e-invoice submission, accounting sync, approvals', setup: 'From RM 5,400', monthly: 'RM 540' },
+  { scope: 'AI agents & clinic systems', examples: 'AI workers acting across several systems, clinic booking, reminders and voice AI', setup: 'From RM 6,000', monthly: 'RM 600' },
+  { scope: 'Larger custom systems', examples: 'Multi-branch or multi-department builds, custom CRMs and apps', setup: 'Quoted per project', monthly: 'Quoted per project' },
+];
+
+const addOnSlugs = ['whatsapp-lead-qualifier', 'pdf-invoice-accounting-extractor', 'clinic-patient-intake-ai', 'lhdn-myinvois-connector'];
+const addOns = addOnSlugs
+  .map((slug) => FEATURES.find((f) => f.slug === slug))
+  .filter(Boolean)
+  .map((f) => ({
+    slug: f!.slug,
+    title: f!.title,
+    price: `From RM ${Number(f!.priceMyr).toLocaleString('en-MY')}`,
+    delivery: f!.deliveryTime ? `Typical delivery ${f!.deliveryTime.replace('–', ' to ')}` : '',
+  }));
+
+const lineItems = [
+  { title: 'One-time setup', body: 'Process mapping, the build itself, error handling, testing and handover. Fixed in writing before work starts, so the number you approve is the number you pay.' },
+  { title: 'Monthly retainer', body: 'Monitoring, fixes, small changes, and updates when a connected app changes its API. Systems drift over time; the retainer is what keeps them running at 2 a.m. without you noticing.' },
+  { title: 'Platform and usage costs', body: 'Your Make plan or n8n server, WhatsApp Business API messaging fees from Meta, and AI model usage from OpenAI, Anthropic or Google. Billed to your own accounts at cost, with no markup from us. For most SMEs this runs about RM 100 to RM 450 a month, depending on volume.' },
+];
+
+const options = [
+  { title: 'Do it yourself', body: 'Cheapest on paper. It works for one or two simple flows if someone in-house has time to learn the tools. The risk is fragile workflows with no error handling that break during your busiest week.' },
+  { title: 'Off-the-shelf SaaS', body: 'Fast to start, and fine when your process matches the product. Costs grow per seat or per message, and you bend your process to fit the tool rather than the other way round.' },
+  { title: 'Done-for-you build', body: 'Higher upfront cost, built around your actual process, on accounts you own, with someone accountable for keeping it running. This is what we sell, so judge it against the other two honestly.' },
+];
+
 const faqs = [
   {
     question: 'How much does AI automation cost in Malaysia?',
-    answer: 'Most Malaysian SME workflows start at RM 3,000 one-time setup with a RM 300/mo maintenance retainer for WhatsApp lead handling, and RM 5,400 setup / RM 540/mo for back-office and LHDN MyInvois automation.'
+    answer: 'At Autoflow, managed WhatsApp lead handling starts at RM 3,000 setup plus RM 300 a month, back-office and LHDN MyInvois automation at RM 5,400 setup plus RM 540 a month, and AI agents or clinic systems at RM 6,000 setup plus RM 600 a month. Fixed-scope add-ons start from RM 2,500. Larger custom systems are quoted per project after a free audit.'
   },
   {
     question: 'Are Meta WhatsApp API or OpenAI fees included?',
-    answer: 'Usage accounts stay in your company name so you pay direct Meta/OpenAI rates with zero markup and retain 100% ownership of your workflows and data.'
+    answer: 'No. Usage accounts stay in your company name, so you pay Meta, OpenAI and other providers directly at their rates, with zero markup, and you keep full ownership of your workflows and data. For most SMEs these costs run about RM 100 to RM 450 a month.'
   },
   {
     question: 'How fast do Malaysian SMEs typically see payback?',
-    answer: 'Teams replacing 15–25 hours/week of manual WhatsApp replies or invoice keying typically recover setup costs within 2–4 months.'
-  }
+    answer: 'Teams replacing 15 to 25 hours a week of manual WhatsApp replies or invoice keying typically recover setup costs within 2 to 4 months. Use the ROI calculator with your own hours and wages to check your case.'
+  },
+  {
+    question: 'Why is there a monthly retainer?',
+    answer: 'Automations depend on other companies’ software. APIs change, tokens expire and volumes grow. The retainer covers monitoring, fixes and small changes so the system keeps working without you having to notice it broke.'
+  },
+  {
+    question: 'How are larger or custom projects priced?',
+    answer: 'Multi-branch, multi-department and custom-software builds are quoted per project. We start with the free AI Self-Audit and a discovery call, then send a written scope with a fixed setup price and monthly retainer before any work begins.'
+  },
+  {
+    question: 'Can we start small and expand later?',
+    answer: 'Yes, and we recommend it. Most clients start with the one process that costs the most hours, prove the payback, then add the next. Everything is built on your own accounts, so later work extends what you already have.'
+  },
 ];
 
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "AI Automation Packages for Malaysian SMEs",
-  "description": "Transparent RM pricing for WhatsApp AI automation, LHDN MyInvois extraction, and workflow pipelines in Malaysia.",
-  "brand": { "@type": "Organization", "name": "Autoflow Solutions" },
+  "description": "Published RM pricing for WhatsApp AI automation, LHDN MyInvois and back-office automation, and AI agents for Malaysian SMEs.",
+  "brand": { "@id": "https://autoflow-solutions.com/#organization" },
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "MYR",
@@ -91,16 +138,16 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="AI Automation Cost & Pricing Malaysia (RM)"
-  description="Transparent AI automation pricing for Malaysian SMEs. WhatsApp AI from RM 3,000 setup + RM 300/mo, LHDN MyInvois & workflow automation from RM 5,400."
+  title="AI Automation Cost in Malaysia (RM Pricing, 2026)"
+  description="What AI automation costs in Malaysia: WhatsApp AI from RM 3,000 setup + RM 300/mo, LHDN MyInvois from RM 5,400, add-ons from RM 2,500. Line items, payback maths and FAQ."
   schemaData={[productSchema, faqSchema]}
 >
   <header class="density-section" style="padding-top: 10rem;">
     <div class="container">
-      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;">MALAYSIA RM PRICING</span>
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;">MALAYSIA RM PRICING · UPDATED {UPDATED.toUpperCase()}</span>
       <h1 class="text-display" style="max-width: 15ch;">AI AUTOMATION COST IN MALAYSIA.</h1>
-      <p class="text-body-lg" style="max-width: 680px; margin-top: 1.5rem;">
-        Fixed-scope builds priced in Malaysian Ringgit (RM). No bloated enterprise retainers, and full ownership of your n8n, Make, and CRM accounts.
+      <p class="text-body-lg" style="max-width: 720px; margin-top: 1.5rem;">
+        Fixed-scope add-ons start from RM 2,500. Managed WhatsApp lead handling starts at RM 3,000 setup plus RM 300 a month, back-office and LHDN MyInvois automation at RM 5,400 plus RM 540 a month, and AI agents or clinic systems at RM 6,000 plus RM 600 a month. Larger custom systems are quoted per project. Platform and AI usage is billed to your own accounts, typically RM 100 to RM 450 a month.
       </p>
       <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
         <a href="/my/tools/automation-roi-calculator?currency=MYR" class="btn btn-solid">Calculate RM Payback</a>
@@ -109,7 +156,7 @@ const faqSchema = {
     </div>
   </header>
 
-  <section class="density-section density-section--gray">
+  <section class="density-section density-section--gray" aria-label="Packages">
     <div class="container">
       <div class="pricing-grid">
         {tiers.map((tier) => (
@@ -135,17 +182,215 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="density-section">
+  <section class="density-section" aria-labelledby="cost-table-heading">
     <div class="container">
-      <h2 class="text-h2" style="margin-bottom: 2rem;">Malaysia Pricing FAQ</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
-        {faqs.map((faq) => (
-          <div style="border: 2px solid var(--black); padding: 2rem; background: var(--white);">
-            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
-            <p class="text-body">{faq.answer}</p>
+      <div class="section-header">
+        <span class="label-micro">At a glance</span>
+        <h2 id="cost-table-heading" class="text-h2" style="margin-top: 1rem; max-width: 24ch;">Automation cost in Malaysia by scope ({UPDATED})</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Autoflow's published prices. Setup is one-time and fixed in writing; the monthly retainer covers monitoring and changes. Platform and AI usage is extra and paid directly.</p>
+      </div>
+      <div class="cost-table-wrap">
+        <table class="cost-table">
+          <caption class="sr-only">Autoflow Solutions automation pricing in Malaysia, {UPDATED}</caption>
+          <thead>
+            <tr><th scope="col">Scope</th><th scope="col">What it covers</th><th scope="col">Setup (one-time)</th><th scope="col">Monthly retainer</th></tr>
+          </thead>
+          <tbody>
+            {costTable.map((row) => (
+              <tr><th scope="row">{row.scope}</th><td>{row.examples}</td><td>{row.setup}</td><td>{row.monthly}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="addons-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Fixed-scope add-ons</span>
+        <h2 id="addons-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Start with one workflow</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Pre-scoped builds with a published starting price, for teams that want to fix one bottleneck first.</p>
+      </div>
+      <div class="price-card-grid price-card-grid--2">
+        {addOns.map((a) => (
+          <a href={`/features/${a.slug}`} class="price-card price-card--link">
+            <span class="label-micro">{a.price}</span>
+            <h3 class="text-h3" style="margin-top: 0.75rem;">{a.title}</h3>
+            {a.delivery && <p class="text-body" style="margin-top: 0.75rem;">{a.delivery}</p>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="lines-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Total cost of ownership</span>
+        <h2 id="lines-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">What you actually pay for, line by line</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Agency quotes often show only the build. A realistic budget has three lines.</p>
+      </div>
+      <div class="blueprint-grid">
+        {lineItems.map((item, i) => (
+          <div class="blueprint-cell">
+            <span class="cell-id">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-h3">{item.title}</h3>
+            <p class="text-body" style="margin-top: 1rem;">{item.body}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="not-automating-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">The other side of the ledger</span>
+        <h2 id="not-automating-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">The cost of not automating</h2>
+      </div>
+      <div class="price-card-grid price-card-grid--2">
+        <div class="price-card">
+          <h3 class="text-h3">The salary you pay for copy-paste</h3>
+          <p class="text-body" style="margin-top: 0.75rem;">If someone earning RM 4,500 a month spends 30% of their time moving data from WhatsApp, PDFs or email into spreadsheets and accounting software, that is RM 1,350 a month of wages on work a workflow can do. Across a team of five, it passes RM 80,000 a year.</p>
+        </div>
+        <div class="price-card">
+          <h3 class="text-h3">The leads that go cold</h3>
+          <p class="text-body" style="margin-top: 0.75rem;">An enquiry that arrives at 8 p.m. and gets a reply the next morning has often already booked with whoever answered first. That lost revenue never shows up as a line on your P&amp;L, which is why it is easy to ignore.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="payback-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Payback</span>
+        <h2 id="payback-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">How to work out your payback</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Monthly saving = hours saved per month × blended hourly cost − (monthly retainer + platform costs). Payback in months = setup cost ÷ monthly saving.</p>
+      </div>
+      <div class="price-card">
+        <h3 class="text-h3">Worked example: MyInvois & Workflow package</h3>
+        <ul class="tool-list-plain">
+          <li>Hours saved: 20 a week of invoice keying, about 86 hours a month</li>
+          <li>Blended staff cost: RM 40 an hour, so RM 3,440 a month of time freed</li>
+          <li>Running costs: RM 540 retainer + about RM 200 platform and AI usage = RM 740</li>
+          <li>Monthly saving: RM 3,440 − RM 740 = RM 2,700</li>
+          <li><strong>Payback: RM 5,400 setup ÷ RM 2,700 = 2 months</strong></li>
+        </ul>
+        <p class="text-body" style="margin-top: 1rem;">Your numbers will differ. Put in your own hours and wages:</p>
+        <a href="/my/tools/automation-roi-calculator?currency=MYR" class="btn btn-solid" style="margin-top: 1rem;">Open the ROI calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="options-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Your options</span>
+        <h2 id="options-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">DIY, off-the-shelf tool, or done-for-you</h2>
+      </div>
+      <div class="price-card-grid">
+        {options.map((o) => (
+          <div class="price-card">
+            <h3 class="text-h3">{o.title}</h3>
+            <p class="text-body" style="margin-top: 0.75rem;">{o.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="faq-heading">
+    <div class="container">
+      <h2 id="faq-heading" class="text-h2" style="margin-bottom: 2rem;">Malaysia Pricing FAQ</h2>
+      <div class="price-card-grid">
+        {faqs.map((faq) => (
+          <div class="price-card">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+            <p class="text-body">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+      <div style="margin-top: 3rem;">
+        <span class="label-micro">Related</span>
+        <ul class="price-related">
+          <li><a href="/my/whatsapp-automation">WhatsApp AI automation</a></li>
+          <li><a href="/my/lhdn-myinvois-automation">LHDN MyInvois automation</a></li>
+          <li><a href="/my/healthcare-automation">Clinic automation</a></li>
+          <li><a href="/my/tools/make">Make.com automation</a></li>
+          <li><a href="/my/tools/n8n">n8n automation</a></li>
+          <li><a href="/case-studies">Case studies</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .cost-table-wrap { overflow-x: auto; }
+  .cost-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+  }
+  .cost-table th,
+  .cost-table td {
+    text-align: left;
+    padding: 1rem 1.25rem 1rem 0;
+    border-bottom: 1px solid var(--gray-light);
+    vertical-align: top;
+  }
+  .cost-table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .cost-table tbody th { font-weight: 800; }
+  .cost-table td:nth-child(3),
+  .cost-table td:nth-child(4) { font-weight: 700; white-space: nowrap; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .price-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .price-card-grid { grid-template-columns: repeat(3, 1fr); }
+    .price-card-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .price-card {
+    display: block;
+    border: 2px solid var(--black);
+    padding: 2rem;
+    background: var(--white);
+    color: inherit;
+  }
+  .price-card--link { text-decoration: none; }
+  .price-card--link:hover { background: #fafafa; }
+  .tool-list-plain { margin: 1rem 0 0; padding-left: 1.25rem; }
+  .tool-list-plain li + li { margin-top: 0.5rem; }
+  .price-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+  .price-related a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

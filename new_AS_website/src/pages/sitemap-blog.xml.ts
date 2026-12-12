@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { sanityClient } from "sanity:client";
+import { RETIRED_BLOG_SLUGS } from '../data/retiredBlogPosts';
 
 const staticBlogPosts = [
   {
@@ -24,7 +25,7 @@ export const GET: APIRoute = async () => {
     ...staticBlogPosts,
     ...posts.map((p: { slug: string; publishedAt?: string }) => ({ ...p, priority: '0.7' }))
   ].filter((post) => {
-    if (!post.slug || seenSlugs.has(post.slug)) return false;
+    if (!post.slug || seenSlugs.has(post.slug) || RETIRED_BLOG_SLUGS.has(post.slug)) return false;
     seenSlugs.add(post.slug);
     return true;
   });

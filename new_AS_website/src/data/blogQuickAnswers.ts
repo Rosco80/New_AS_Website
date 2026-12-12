@@ -6,17 +6,6 @@ export interface QuickAnswerEntry {
 }
 
 export const BLOG_QUICK_ANSWERS: Record<string, QuickAnswerEntry> = {
-  'business-automation-cost-in-malaysia-the-complete-guide': {
-    quickAnswer:
-      'In Malaysia, fixed-scope SME automation builds typically cost RM 2,500–RM 6,000 one-off for single workflows (WhatsApp qualification, PDF invoice extraction, or LHDN MyInvois API bridging) and RM 6,500–RM 15,000+ for multi-department stacks. Ongoing self-hosted VPS hosting and API tokens generally run RM 100–RM 450/month without per-seat SaaS markups.',
-    tableCaption: 'Malaysia SME Automation Cost Tiers (2026)',
-    headers: ['Scope Tier', 'Typical One-Off Build (RM)', 'Monthly Infra & API', 'Typical Payback'],
-    rows: [
-      ['Single Workflow (WhatsApp / Invoice OCR)', 'RM 2,500 – RM 4,500', 'RM 100 – RM 250/mo', '2 – 3 months'],
-      ['Operations / MyInvois Connector', 'RM 4,500 – RM 6,000', 'RM 150 – RM 400/mo', '2 – 4 months'],
-      ['Multi-Department Stack', 'RM 6,500 – RM 15,000+', 'RM 300 – RM 600+/mo', '3 – 6 months']
-    ]
-  },
   'clinic-appointment-automation-malaysia': {
     quickAnswer:
       'Malaysian clinics cut patient no-shows by up to 40% and recover missed after-hours enquiries by replacing manual front-desk WhatsApp replies with an Official Cloud API booking flow. Automated triage responds in under 3 seconds in English, BM, and Mandarin, checks live practitioner slots, and sends 48h/24h attendance reminders.',

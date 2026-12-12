@@ -1,4 +1,5 @@
 ---
+import { RETIRED_BLOG_SLUGS } from '../data/retiredBlogPosts';
 import { sanityClient } from "sanity:client";
 import NewsletterCTA from './NewsletterCTA.astro';
 
@@ -127,7 +128,7 @@ const sanityMapped = sanityPosts.length > 0 ? sanityPosts.map((post: any) => {
 
 const seenBlogSlugs = new Set<string>();
 const posts = [...staticFeaturedPosts, ...sanityMapped].filter((post) => {
-    if (!post.slug || seenBlogSlugs.has(post.slug)) return false;
+    if (!post.slug || seenBlogSlugs.has(post.slug) || RETIRED_BLOG_SLUGS.has(post.slug)) return false;
     seenBlogSlugs.add(post.slug);
     return true;
 });

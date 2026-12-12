@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/blog/business-automation-cost-in-malaysia-the-complete-guide",
+      "destination": "/my/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/my/blog/business-automation-cost-in-malaysia-the-complete-guide",
+      "destination": "/my/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/ms/blog/business-automation-cost-in-malaysia-the-complete-guide",
+      "destination": "/my/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/uk/blog/business-automation-cost-in-malaysia-the-complete-guide",
+      "destination": "/my/pricing",
+      "permanent": true
+    },
+    {
       "source": "/consultation",
       "destination": "/self-audit/consultation",
       "permanent": false

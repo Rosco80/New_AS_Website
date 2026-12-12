@@ -1,0 +1,5 @@
+// Sanity posts merged into other pages. Their URLs 301 in vercel.json, so they are
+// hidden from the blog listing and the blog sitemap even while they still exist in Sanity.
+export const RETIRED_BLOG_SLUGS = new Set<string>([
+  'business-automation-cost-in-malaysia-the-complete-guide', // merged into /my/pricing
+]);
