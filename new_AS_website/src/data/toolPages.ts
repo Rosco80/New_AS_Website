@@ -350,7 +350,7 @@ function highlevel(m: MarketConfig): ToolPageContent {
     badge: 'Platform: HighLevel',
     h1: ['HIGHLEVEL AGENCY', `${isMY ? 'MALAYSIA' : 'UNITED KINGDOM'}.`],
     subhead: 'HighLevel set up properly: pipelines, follow-up and booking that run without chasing',
-    intro: `We set up and automate HighLevel (GoHighLevel) for ${m.adj} businesses that lose leads between the ad, the conversation and the booking. We have built HighLevel setups for clients, always on accounts the client owns, and we connect HighLevel to the rest of the business when its native features stop.`,
+    intro: `We set up and automate HighLevel (GoHighLevel) for ${m.adj} businesses that lose leads between the ad, the conversation and the booking. For a UK lead-generation client we built AI booking automation on top of HighLevel: it reads each lead's text reply, offers real free slots from the HighLevel calendar, books or reschedules, and flags warm leads to the team. Every build runs on accounts the client owns.`,
     ...ctas(m),
     flow: {
       label: 'EXAMPLE_PIPELINE',
@@ -371,7 +371,7 @@ function highlevel(m: MarketConfig): ToolPageContent {
         ? { title: 'WhatsApp follow-up', body: 'WhatsApp replies in English, Bahasa Malaysia or Mandarin sent the moment a lead comes in, and again if they go quiet, from your own +60 business number.' }
         : { title: 'SMS, email and WhatsApp follow-up', body: 'Replies sent the moment a lead comes in, and again if they go quiet, on the channel each lead actually answers.' },
       { title: 'Booking and reminders', body: 'Calendars connected to your team, with confirmations and reminders that cut no-shows and reschedule links that do not need a phone call.' },
-      { title: 'AI chat with a human handover', body: "HighLevel's Conversation AI, or a custom AI agent, answering common questions and booking calls, handing over to a person when the question needs one." },
+      { title: 'AI replies that book appointments', body: "An AI step reads each lead's reply, works out whether they agreed, want another time or need a person, then pulls free slots through the HighLevel API, books or reschedules, and tags the contact. We have built this for a client." },
       { title: 'Reviews and reputation', body: 'Google review requests sent automatically after a completed job or visit, only to real customers, with negative feedback routed to you first.' },
       { title: 'Integrations beyond HighLevel', body: `Make.com or n8n connecting HighLevel to ${m.accounting}${isMY ? ', e-invoicing' : ''} and your operations systems.` },
     ],
@@ -397,7 +397,7 @@ function highlevel(m: MarketConfig): ToolPageContent {
       slugs: isMY ? ['yap-chan-kor', 'genera'] : ['genera', 'yap-chan-kor'],
       label: 'Related builds',
       heading: 'Lead capture and CRM systems we have shipped',
-      intro: 'Our HighLevel client work is not published as case studies. These two builds run on other stacks, a custom clinic CRM and Brevo, and solve the same problem a HighLevel build does: every lead captured, followed up and tracked to a booking.',
+      intro: 'Our HighLevel booking automation for a UK lead-generation client is not published as a case study. These two builds run on other stacks, a custom clinic CRM and Brevo, and solve the same problem: every lead captured, followed up and tracked to a booking.',
     },
     pricing: pricing(m, 'HighLevel', 'Your HighLevel subscription and messaging fees are separate and billed to your own account.'),
     faqs: [
@@ -420,6 +420,10 @@ function highlevel(m: MarketConfig): ToolPageContent {
       {
         q: 'HighLevel, HubSpot or Zoho: which should we use?',
         a: 'HighLevel bundles CRM, calendars, inbox, forms and follow-up at one price, which suits marketing-led SMEs. If your team already works well in HubSpot or Zoho, we automate that instead of moving you.',
+      },
+      {
+        q: 'Can AI book appointments from text replies in HighLevel?',
+        a: "Yes, and we have built it. When a lead replies to a reminder or follow-up, an AI step classifies the reply, offers real free slots from your HighLevel calendar, and books or reschedules through the HighLevel API. Anything unclear is flagged to your team in Slack or the HighLevel inbox instead of guessed.",
       },
       {
         q: 'Can you fix an existing HighLevel account?',
