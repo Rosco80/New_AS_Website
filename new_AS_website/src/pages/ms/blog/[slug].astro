@@ -54,6 +54,7 @@ const blogSchema = {
 ---
 
 <BaseLayout 
+    canonical={`https://autoflow-solutions.com/blog/${slug}`}
     title={`${currentPost.title} | Blog Autoflow (Malaysia)`}
     description={currentPost.excerpt || currentPost.title}
     schemaData={blogSchema}

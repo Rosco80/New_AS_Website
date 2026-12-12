@@ -5,6 +5,7 @@ import Schema from '../components/Schema.astro';
 import Analytics from '@vercel/analytics/astro';
 import PostHog from '../components/PostHog.astro';
 import ChatWidget from '../components/chat/ChatWidget';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import '../styles/variant.css';
 
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
 	schema?: Record<string, any> | Record<string, any>[];
 	schemaData?: Record<string, any> | Record<string, any>[];
 	noindex?: boolean;
+	/** Absolute canonical URL override (e.g. locale copies of a blog post point at /blog/<slug>). */
+	canonical?: string;
 }
 
 const {
@@ -22,7 +25,8 @@ const {
 	image = "/AS%20logos/logo-square-dark-initials-removebg-preview.webp",
 	schema,
 	schemaData,
-	noindex = false
+	noindex = false,
+	canonical
 } = Astro.props;
 
 const combinedSchema = schema || schemaData;
@@ -30,10 +34,6 @@ const combinedSchema = schema || schemaData;
 const sanitizedPath = Astro.url.pathname.endsWith('/') && Astro.url.pathname.length > 1 
 	? Astro.url.pathname.slice(0, -1) 
 	: Astro.url.pathname;
-const canonicalURL = sanitizedPath === '/'
-	? 'https://autoflow-solutions.com'
-	: `https://autoflow-solutions.com${sanitizedPath}`;
-
 const getLocale = (path: string) => {
 	if (path.startsWith('/ms')) return 'ms';
 	if (path.startsWith('/my')) return 'my';
@@ -51,6 +51,21 @@ const htmlLangByLocale = {
 const currentLocale = getLocale(sanitizedPath);
 const htmlLang = htmlLangByLocale[currentLocale];
 const basePath = sanitizedPath.replace(/^\/(my|ms|uk)(?=\/|$)/, '') || '/';
+
+// Locale indexing policy (Dec 2026): Google was refusing most /ms and /uk pages as near-duplicates.
+// /ms is not indexed at all; /uk is indexed only for its homepage and /uk/tools/* (real UK demand).
+const isIndexableLocalePath = (locale: string, path: string) => {
+	if (locale === 'ms') return false;
+	if (locale === 'uk') return path === '/' || path.startsWith('/tools/');
+	return true;
+};
+const pageNoindex = noindex || !isIndexableLocalePath(currentLocale, basePath);
+
+const selfCanonical = sanitizedPath === '/'
+	? 'https://autoflow-solutions.com'
+	: `https://autoflow-solutions.com${sanitizedPath}`;
+// Never combine noindex with a canonical that points elsewhere: Google can carry the noindex across.
+const canonicalURL = !pageNoindex && canonical ? canonical : selfCanonical;
 
 const routeMap = {
 	default: new Set([
@@ -104,22 +119,49 @@ const alternateLinks = ([
 	{ locale: 'uk', hreflang: 'en-GB' },
 	{ locale: 'default', hreflang: 'en' }
 ] as const)
-	.filter(({ locale }) => routeMap[locale].has(basePath))
+	.filter(({ locale }) => routeMap[locale].has(basePath) && isIndexableLocalePath(locale, basePath))
 	.map(({ locale, hreflang }) => ({ hreflang, href: localeUrl(locale, basePath) }));
 
 const defaultAlternate = routeMap.default.has(basePath)
 	? localeUrl('default', basePath)
 	: undefined;
 
+// Entity schema. Keep name/url/areaServed identical to the Google Business Profile (NAP consistency).
 const organizationSchema = {
 	"@context": "https://schema.org",
-	"@type": "Organization",
+	"@type": ["Organization", "ProfessionalService"],
+	"@id": "https://autoflow-solutions.com/#organization",
 	"name": "Autoflow Solutions",
 	"url": "https://autoflow-solutions.com",
 	"logo": "https://autoflow-solutions.com/AS%20logos/logo-square-dark-initials-removebg-preview.webp",
-	"description": "AI Automation Agency providing custom AI agents and automation pipelines for SMEs and Professional Services.",
+	"image": "https://autoflow-solutions.com/AS%20logos/logo-square-dark-initials-removebg-preview.webp",
+	"description": "AI automation agency in Malaysia building custom WhatsApp automation, LHDN MyInvois e-invoicing integrations, clinic systems and n8n / Make workflows for SMEs.",
+	"foundingDate": "2021",
+	"foundingLocation": { "@type": "Country", "name": "Malaysia" },
+	"founder": { "@type": "Person", "name": "Andrea Rossi", "jobTitle": "Founder" },
+	"areaServed": [
+		{ "@type": "City", "name": "Kuala Lumpur" },
+		{ "@type": "City", "name": "Petaling Jaya" },
+		{ "@type": "State", "name": "Selangor" },
+		{ "@type": "Country", "name": "Malaysia" },
+		{ "@type": "Country", "name": "United Kingdom" }
+	],
+	"priceRange": "RM 3,000 to RM 6,000+ setup, from RM 300/month",
+	"currenciesAccepted": "MYR, USD, GBP",
+	"knowsAbout": [
+		"WhatsApp Business API automation",
+		"LHDN MyInvois e-invoicing integration",
+		"Clinic management and patient booking automation",
+		"n8n workflow automation",
+		"Make.com automation",
+		"HighLevel CRM automation",
+		"AI agents for SMEs"
+	],
+	"telephone": "+60 11-1431 0063",
 	"sameAs": [
-		"https://www.linkedin.com/company/autoflow-solutions"
+		"https://www.linkedin.com/company/autoflow-solutions",
+		"https://www.youtube.com/@AutoflowSolutions",
+		"https://www.instagram.com/autoflowsolutionsagency/"
 	],
 	"contactPoint": {
 		"@type": "ContactPoint",
@@ -161,7 +203,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?${fontFamilies}&display=swa
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalURL} />
 		<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
-		{noindex && <meta name="robots" content="noindex, follow" />}
+		{pageNoindex && <meta name="robots" content="noindex, follow" />}
 
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
@@ -207,8 +249,8 @@ const fontsHref = `https://fonts.googleapis.com/css2?${fontFamilies}&display=swa
 		</script>
 
 		<!-- SEO: Regional Alt Versions -->
-		{!noindex && alternateLinks.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
-		{!noindex && defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate} />}
+		{!pageNoindex && alternateLinks.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+		{!pageNoindex && defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate} />}
 	</head>
 	<body>
 		<a href="#main-content" class="skip-link">Skip to main content</a>
@@ -220,6 +262,37 @@ const fontsHref = `https://fonts.googleapis.com/css2?${fontFamilies}&display=swa
 		<Footer />
 		<ChatWidget client:idle />
 		<PostHog />
+		{(currentLocale === 'my' || currentLocale === 'ms') && (
+			<WhatsAppCTA pageTitle={title.split(' | ')[0]} locale={currentLocale} />
+		)}
+		<!-- Funnel events: one delegated listener so every CTA on every page is attributed to its landing page. -->
+		<script is:inline>
+		  (function () {
+		    function ph() { return window.posthog && typeof window.posthog.capture === 'function' ? window.posthog : null; }
+		    var p = ph();
+		    if (p && p.register_once) p.register_once({ first_landing_page: location.pathname });
+		    function classify(href) {
+		      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return 'whatsapp_click';
+		      if (/consultation/i.test(href)) return 'booking_click';
+		      if (/^\/self-audit(\/|\?|$)|ai-self-audit\.autoflow-solutions\.com/i.test(href)) return 'self_audit_start';
+		      if (/^\/(my\/|ms\/|uk\/)?ai-self-audit(\/|\?|$)/i.test(href)) return 'self_audit_cta_click';
+		      return null;
+		    }
+		    document.addEventListener('click', function (e) {
+		      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+		      if (!a) return;
+		      var href = a.getAttribute('href') || '';
+		      var ev = classify(href);
+		      var client = ph();
+		      if (!ev || !client) return;
+		      client.capture(ev, {
+		        landing_page: location.pathname,
+		        link_href: href.split('?')[0],
+		        link_text: (a.textContent || '').trim().slice(0, 80)
+		      });
+		    }, { capture: true });
+		  })();
+		</script>
 		<!-- Speculation Rules — progressive enhancement for near-instant MPA navigation -->
 		<script type="speculationrules" is:inline>
 		  {

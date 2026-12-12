@@ -26,7 +26,7 @@ export default defineConfig({
       const excluded = [
         '/admin',
         '/my/case-studies',
-        '/my/seo-report',
+        '/seo-report',
         '/cookies',
         '/disclaimer',
         '/privacy',
@@ -34,7 +34,12 @@ export default defineConfig({
         '/blog/lhdn-myinvois-e-invoice-automation-malaysia-2026',
         '/blog/whatsapp-ai-automation-malaysia-smes-2026'
       ];
-      return !excluded.some((path) => page.includes(path));
+      if (excluded.some((path) => page.includes(path))) return false;
+      // Locale indexing policy: mirror BaseLayout. No /ms; /uk only for its homepage and /uk/tools/*.
+      const pathname = new URL(page).pathname.replace(/\/$/, '') || '/';
+      if (/^\/ms(\/|$)/.test(pathname)) return false;
+      if (/^\/uk(\/|$)/.test(pathname) && !(pathname === '/uk' || pathname.startsWith('/uk/tools/'))) return false;
+      return true;
     }
   })],
   vite: {

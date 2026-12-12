@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyProof from '../../components/CaseStudyProof.astro';
 
 const faqs = [
   {
@@ -126,4 +127,5 @@ const faqSchema = {
       </div>
     </div>
   </section>
+    <CaseStudyProof slugs={['yap-chan-kor', 'accounting-back-office']} label="Proof, not promises" heading="Invoicing and paperwork automation in production" intro="We built the LHDN e-invoicing service inside Yap Chan Kor's clinic system, and an accounting back office that reads supplier paperwork and files it automatically." />
 </BaseLayout>

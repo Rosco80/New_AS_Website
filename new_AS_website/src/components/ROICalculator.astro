@@ -821,12 +821,20 @@ const auditHref = currentPath.startsWith('/my')
     }
   }
 
+  // Funnel event: the calculator updates live (no submit), so record the first real use per page view.
+  let roiUseTracked = false;
+  function trackRoiUse(trigger) {
+    if (roiUseTracked) return;
+    roiUseTracked = true;
+    window.posthog?.capture?.('roi_calc_used', { landing_page: window.location.pathname, trigger });
+  }
+
   function init() {
     ['staff-count', 'avg-salary', 'repetitive-hours', 'automation-rate', 'error-reduction', 'revenue-impact', 'setup-fee', 'monthly-retainer'].forEach(id => {
-      const el = get(id); if (el) { el.addEventListener('input', () => { clearActivePreset(); updateSlider(id); recalc(); }); updateSlider(id); }
+      const el = get(id); if (el) { el.addEventListener('input', () => { clearActivePreset(); updateSlider(id); recalc(); trackRoiUse(id); }); updateSlider(id); }
     });
     document.querySelectorAll('.preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      btn.addEventListener('click', () => { applyPreset(btn.dataset.preset); trackRoiUse('preset'); });
     });
     get('engine-tier').addEventListener('change', applyTierSelection);
     document.querySelectorAll('.currency-btn').forEach(b => b.addEventListener('click', () => setCurrency(b.dataset.currency)));
@@ -835,7 +843,10 @@ const auditHref = currentPath.startsWith('/my')
       this.setAttribute('aria-expanded', !open); get('assumptions-body').classList.toggle('is-open', !open);
     });
     get('reset-btn')?.addEventListener('click', resetCalculator);
-    get('share-btn')?.addEventListener('click', shareResults);
+    get('share-btn')?.addEventListener('click', () => {
+      window.posthog?.capture?.('roi_calc_share', { landing_page: window.location.pathname });
+      shareResults();
+    });
 
     const params = new URLSearchParams(window.location.search);
     const paramCurrency = (params.get('currency') || '').toUpperCase();

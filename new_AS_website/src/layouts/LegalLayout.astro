@@ -7,7 +7,8 @@ interface Props {
     noindex?: boolean;
 }
 
-const { title, effectiveDate, noindex = false } = Astro.props;
+// Legal pages carry no search value and dilute crawl focus: noindex by default.
+const { title, effectiveDate, noindex = true } = Astro.props;
 ---
 
 <BaseLayout title={title} noindex={noindex}>

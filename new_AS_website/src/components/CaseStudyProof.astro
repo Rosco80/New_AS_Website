@@ -1,0 +1,61 @@
+---
+// Proof block for money pages: links the page to the real builds behind it.
+// Data comes from src/data/caseStudies.ts so headlines never drift from the case studies.
+import { caseStudies } from '../data/caseStudies';
+
+interface Props {
+  slugs: string[];
+  label?: string;
+  heading?: string;
+  intro?: string;
+  gray?: boolean;
+}
+
+const {
+  slugs,
+  label = 'Proof, not promises',
+  heading = 'Systems we have built and shipped',
+  intro,
+  gray = false,
+} = Astro.props;
+
+const items = slugs
+  .map((slug) => ({ slug, cs: caseStudies[slug] }))
+  .filter((item) => item.cs);
+---
+
+{items.length > 0 && (
+  <section class={gray ? 'density-section density-section--gray' : 'density-section'} aria-labelledby="case-proof-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">{label}</span>
+        <h2 id="case-proof-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">{heading}</h2>
+        {intro && <p class="text-body-lg" style="margin-top: 1.5rem;">{intro}</p>}
+      </div>
+
+      <div class="blueprint-grid">
+        {items.map(({ slug, cs }) => (
+          <div class="blueprint-cell">
+            <span class="cell-id">{cs.tag} · {cs.country}</span>
+            <h3 class="text-h3" style="margin-top: 0.5rem;">{cs.client}</h3>
+            <p class="text-body" style="margin-top: 1rem;">{cs.headline}</p>
+            <p style="margin-top: 1.25rem;">
+              <a href={`/case-studies/${slug}`} class="case-proof-link">
+                Read the {cs.client} case study <span aria-hidden="true">→</span>
+              </a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .case-proof-link {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

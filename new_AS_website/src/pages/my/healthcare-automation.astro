@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyProof from '../../components/CaseStudyProof.astro';
 
 const title = "Healthcare Automation Malaysia — AI for Clinics & Medical Practices";
 const description = "Automate appointment booking, patient follow-ups, and admin workflows for Malaysian clinics and healthcare providers. PDPA-compliant AI implementation. Free audit.";
@@ -123,4 +124,5 @@ const schemaData = [serviceSchema, faqSchema];
             </div>
         </div>
     </section>
+    <CaseStudyProof slugs={['yap-chan-kor']} label="Clinic system in production" heading="One connected clinic system, live across four branches" intro="Yap Chan Kor runs patient bookings, WhatsApp conversations, treatment plans and e-invoicing on a custom system we designed and built." />
 </BaseLayout>

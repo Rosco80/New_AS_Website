@@ -1,0 +1,51 @@
+# Autoflow Solutions
+
+> Autoflow Solutions is an AI automation agency founded in Malaysia in 2021. We design, build and run custom automation for SMEs: WhatsApp lead handling and booking, LHDN MyInvois e-invoicing integration, clinic systems, and n8n / Make.com / HighLevel workflows. We serve Kuala Lumpur, Selangor and the rest of Malaysia, plus clients in the United Kingdom and elsewhere. Founder: Andrea Rossi.
+
+Key facts:
+- Delivery model: done-for-you builds with a monthly maintenance retainer. Clients keep their own Meta / OpenAI accounts (no usage markup) and own their workflows and data.
+- Languages handled in chat automation: English, Bahasa Malaysia, Mandarin.
+- Malaysian pricing (published, MYR): WhatsApp & Lead Handling from RM 3,000 setup + RM 300/month; MyInvois & Workflow Automation from RM 5,400 setup + RM 540/month; Clinic OS & AI Digital Workers from RM 6,000+ setup + RM 600/month. Custom clinic systems are scoped per project.
+- Free starting point: the AI Self-Audit and the Automation ROI Calculator.
+
+## Services (Malaysia)
+- [AI Automation Agency Malaysia](https://autoflow-solutions.com/my): overview of what we build for Malaysian SMEs
+- [Pricing (RM)](https://autoflow-solutions.com/my/pricing): packages, setup and monthly costs, FAQ
+- [WhatsApp AI automation](https://autoflow-solutions.com/my/whatsapp-automation): WhatsApp Business API lead capture, qualification, booking and CRM sync
+- [LHDN MyInvois automation](https://autoflow-solutions.com/my/lhdn-myinvois-automation): e-invoice submission, PDF/OCR extraction, AutoCount / SQL Accounting / Xero sync
+- [Clinic and healthcare automation](https://autoflow-solutions.com/my/healthcare-automation): patient booking, reminders, intake and clinic CRM, PDPA-aware
+- [Services overview](https://autoflow-solutions.com/my/services): lead handling, workflow automation, AI task execution
+
+## Platform expertise
+- [n8n automation agency](https://autoflow-solutions.com/my/tools/n8n)
+- [Make.com automation agency](https://autoflow-solutions.com/my/tools/make)
+- [HighLevel (GHL) automation](https://autoflow-solutions.com/my/tools/highlevel)
+- [Zoho automation](https://autoflow-solutions.com/my/tools/zoho)
+- [Voiceflow AI agents](https://autoflow-solutions.com/my/tools/voiceflow)
+
+## Fixed-scope add-ons
+- [All add-ons and free blueprints](https://autoflow-solutions.com/features)
+- [WhatsApp AI Lead Qualifier & CRM Sync](https://autoflow-solutions.com/features/whatsapp-lead-qualifier)
+- [LHDN MyInvois API Connector](https://autoflow-solutions.com/features/lhdn-myinvois-connector)
+- [PDF Invoice & Document-to-Accounting Extractor](https://autoflow-solutions.com/features/pdf-invoice-accounting-extractor)
+- [Clinic Patient Intake & Appointment AI](https://autoflow-solutions.com/features/clinic-patient-intake-ai)
+
+## Case studies
+- [Yap Chan Kor (Malaysia)](https://autoflow-solutions.com/case-studies/yap-chan-kor): four-branch pain clinic; AI ad dashboard, WhatsApp chatbot, clinic CRM and LHDN e-invoicing in one system
+- [Rent A Car in Kenya](https://autoflow-solutions.com/case-studies/raci-kenya): booking front end plus fleet operations system on one backend
+- [Genera Software (UK)](https://autoflow-solutions.com/case-studies/genera): demo request to active trial without manual chasing
+- [Accounting back office](https://autoflow-solutions.com/case-studies/accounting-back-office): document extraction, filing and client reminders
+- [STEM Agro](https://autoflow-solutions.com/case-studies/stem-agro): farm data to pest and disease decisions
+
+## Tools and guides
+- [AI Self-Audit](https://autoflow-solutions.com/my/ai-self-audit): free automation readiness assessment
+- [Automation ROI Calculator](https://autoflow-solutions.com/my/tools/automation-roi-calculator)
+- [WhatsApp AI automation for Malaysian SMEs (2026)](https://autoflow-solutions.com/blog/whatsapp-ai-automation-malaysia-smes-2026)
+- [How to automate LHDN MyInvois e-invoicing (2026)](https://autoflow-solutions.com/blog/lhdn-myinvois-e-invoice-automation-malaysia-2026)
+
+## Company
+- [About](https://autoflow-solutions.com/my/about)
+- [LinkedIn](https://www.linkedin.com/company/autoflow-solutions)
+- [YouTube](https://www.youtube.com/@AutoflowSolutions)
+- [Instagram](https://www.instagram.com/autoflowsolutionsagency/)
+- WhatsApp: +60 11-1431 0063 (https://wa.me/601114310063)
