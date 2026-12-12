@@ -1,11 +1,11 @@
 // Content for the platform pages (/my/tools/* and /uk/tools/*).
 // One builder per tool, localised per market, so the MY and UK pages stay in step.
 // Rules: no em dashes, no invented clients or metrics. Proof comes from src/data/caseStudies.ts.
-// n8n: no client builds to cite, so the page describes capability only.
-// HighLevel: client setups exist but are unnamed, so they are mentioned without detail.
+// n8n and Zoho: no client builds to cite, so those pages describe capability only.
+// HighLevel and Voiceflow: client builds exist but are unnamed, so they are mentioned without detail.
 
 export type Market = 'my' | 'uk';
-export type ToolSlug = 'n8n' | 'make' | 'highlevel';
+export type ToolSlug = 'n8n' | 'make' | 'highlevel' | 'zoho' | 'voiceflow';
 
 export interface ToolPageContent {
   market: Market;
@@ -55,6 +55,8 @@ interface MarketConfig {
   entryMonthly: string;
   midPrice: string;
   midMonthly: string;
+  topPrice: string;
+  topMonthly: string;
   setupFrom: number;
 }
 
@@ -74,6 +76,8 @@ const MY: MarketConfig = {
   entryMonthly: 'RM 300',
   midPrice: 'RM 5,400',
   midMonthly: 'RM 540',
+  topPrice: 'RM 6,000',
+  topMonthly: 'RM 600',
   setupFrom: 3000,
   tiers: [
     { name: 'Lead handling', price: 'From RM 3,000 setup + RM 300/month', body: 'One lead or enquiry flow: capture, qualify, reply, sync to your CRM.' },
@@ -98,6 +102,8 @@ const UK: MarketConfig = {
   entryMonthly: '£149',
   midPrice: '£1,319',
   midMonthly: '£200',
+  topPrice: '£1,499',
+  topMonthly: '£249',
   setupFrom: 719,
   tiers: [
     { name: 'Lead handling', price: 'From £719 setup + £149/month', body: 'One lead or enquiry flow: capture, qualify, reply, sync to your CRM.' },
@@ -128,9 +134,10 @@ function related(m: MarketConfig, self: ToolSlug) {
     { slug: 'n8n', label: 'n8n automation' },
     { slug: 'make', label: 'Make.com automation' },
     { slug: 'highlevel', label: 'HighLevel automation' },
+    { slug: 'zoho', label: 'Zoho automation' },
+    { slug: 'voiceflow', label: 'Voiceflow AI agents' },
   ];
   const links = tools.filter((t) => t.slug !== self).map((t) => ({ label: t.label, href: `${m.prefix}/tools/${t.slug}` }));
-  links.push({ label: 'Zoho automation', href: `${m.prefix}/tools/zoho` });
   links.push({ label: 'Automation ROI calculator', href: `${m.prefix}/tools/automation-roi-calculator` });
   if (m.market === 'my') {
     links.push({ label: 'Pricing in RM', href: '/my/pricing' });
@@ -423,7 +430,191 @@ function highlevel(m: MarketConfig): ToolPageContent {
   };
 }
 
-const BUILDERS: Record<ToolSlug, (m: MarketConfig) => ToolPageContent> = { n8n, make, highlevel };
+function zoho(m: MarketConfig): ToolPageContent {
+  const isMY = m.market === 'my';
+  return {
+    market: m.market,
+    slug: 'zoho',
+    serviceName: `Zoho automation ${m.placeShort}`,
+    title: `Zoho Automation ${m.placeShort}: CRM, Books and Deluge Workflows`,
+    description: `Zoho CRM, Zoho Books and Deluge automation for ${m.adj} businesses, connected to ${isMY ? 'WhatsApp, e-invoicing' : 'email, accounting'} and your other tools. Fixed-scope builds from ${m.entryPrice}.`,
+    badge: 'Platform: Zoho',
+    h1: ['ZOHO AGENCY', `${isMY ? 'MALAYSIA' : 'UNITED KINGDOM'}.`],
+    subhead: 'Zoho CRM and Books, connected and automated around how you actually work',
+    intro: `We automate Zoho for ${m.adj} businesses: workflow rules, Deluge scripts, Blueprints and integrations that connect Zoho to the tools it does not cover well on its own. We are an independent automation agency, not a Zoho reseller, so we only recommend Zoho where it fits.`,
+    ...ctas(m),
+    flow: {
+      label: 'EXAMPLE_FLOW',
+      steps: [
+        `Web form or ${isMY ? 'WhatsApp' : 'email'} enquiry`,
+        'Zoho CRM: lead created and assigned',
+        'Blueprint: stage rules and approvals',
+        'Zoho Books: quote to invoice',
+        'Deluge or webhook: sync other systems',
+      ],
+      note: 'Built in your own Zoho organisation',
+    },
+    buildHeading: 'What we build with Zoho',
+    buildIntro: 'Zoho has an app for almost everything. The value is in connecting the ones you use, so data is entered once and then moves on its own.',
+    builds: [
+      { title: 'Zoho CRM setup and clean-up', body: 'Modules, fields, layouts and assignment rules that match how you sell, plus de-duplication and imports from spreadsheets or an old CRM.' },
+      { title: 'Blueprints and workflow rules', body: 'Stage-by-stage processes with required fields, approvals and automatic follow-up tasks, so deals and requests cannot skip steps.' },
+      { title: 'Deluge scripting', body: "Custom functions in Zoho's own scripting language for the rules standard workflows cannot express: calculations, cross-module updates and API calls." },
+      isMY
+        ? { title: 'Zoho Books and e-invoicing', body: 'Quotes, invoices and payments flowing from Zoho CRM into Zoho Books, with LHDN MyInvois e-invoicing set up and tested before go-live.' }
+        : { title: 'Zoho Books and accounting', body: 'Quotes, invoices and payments flowing from Zoho CRM into Zoho Books, or into Xero or QuickBooks if your accountant prefers them.' },
+      isMY
+        ? { title: 'WhatsApp into Zoho', body: 'WhatsApp enquiries captured as Zoho CRM leads, with replies and reminders sent from the same record, in English, Bahasa Malaysia or Mandarin.' }
+        : { title: 'Lead capture into Zoho', body: 'Website forms, inbound emails and ad leads created as Zoho CRM leads, assigned and followed up within minutes.' },
+      { title: 'Integrations with Make.com or n8n', body: "When Zoho's native integrations stop, we connect it to the rest of your stack with Make.com or n8n, with error alerts on every flow." },
+    ],
+    fit: {
+      heading: 'Is Zoho right for your business?',
+      intro: 'Zoho is good value for many SMEs and a poor fit for some. We will say which before you commit.',
+      yesTitle: 'Zoho fits when',
+      yes: [
+        'You want CRM, accounting, helpdesk and more from one vendor at a low per-user price.',
+        'You already pay for Zoho and use only a fraction of it.',
+        'Your processes need stages and approvals enforced, which Blueprints handle well.',
+        'Someone on your team is willing to own the system day to day.',
+      ],
+      noTitle: 'Something else fits better when',
+      no: [
+        'Your sales run on WhatsApp, ads and bookings, and you want it all in one inbox. HighLevel can be simpler.',
+        `Your accountant works in ${isMY ? 'AutoCount or SQL Accounting' : 'Xero or QuickBooks'}. We connect Zoho CRM to it rather than moving your books.`,
+        'You only need one or two automations between existing apps. Make.com or n8n costs less than a platform switch.',
+      ],
+      link: { label: 'See our HighLevel page', href: `${m.prefix}/tools/highlevel` },
+    },
+    proof: {
+      slugs: isMY ? ['yap-chan-kor', 'accounting-back-office', 'genera'] : ['genera', 'accounting-back-office', 'yap-chan-kor'],
+      label: 'Shipped automation',
+      heading: 'Production systems we have built',
+      intro: 'Our published case studies run on Make.com and custom builds, not Zoho. They show the engineering we bring to any platform: clean data models, fallbacks when a step fails, logging, and accounts the client owns.',
+    },
+    pricing: pricing(m, 'Zoho', 'Your Zoho subscription is separate and paid to Zoho directly.'),
+    faqs: [
+      {
+        q: `How much does Zoho automation cost in ${m.place}?`,
+        a: `A focused build, such as lead capture and follow-up in Zoho CRM, starts from ${m.entryPrice} setup plus ${m.entryMonthly} a month. CRM-to-Books processes with approvals and integrations start from ${m.midPrice} setup plus ${m.midMonthly} a month. Your Zoho subscription is paid to Zoho directly.`,
+      },
+      {
+        q: 'Are you a Zoho Partner?',
+        a: 'No. We are an independent automation agency. You buy Zoho directly or through any reseller, and we build and maintain the automation on your account. That keeps our advice on which tool to use independent.',
+      },
+      {
+        q: 'Do we need Zoho One, or just Zoho CRM?',
+        a: 'It depends on how many Zoho apps you will really use. If it is two or three, separate subscriptions are often cheaper. We check this during the audit, before you upgrade anything.',
+      },
+      isMY
+        ? { q: 'Can Zoho connect to WhatsApp and LHDN MyInvois?', a: "Yes. WhatsApp connects to Zoho CRM through the WhatsApp Business Platform, using Zoho's own integration or a connector we build. MyInvois e-invoices can be issued from Zoho Books or through a separate integration, and we test submissions before go-live." }
+        : { q: 'Can Zoho CRM work with Xero or QuickBooks?', a: 'Yes. Contacts and invoices can sync between Zoho CRM and Xero or QuickBooks through ready-made integrations or a Make.com or n8n flow, so your accountant keeps the tool they prefer.' },
+      {
+        q: `Can we use Zoho and meet ${m.privacy}?`,
+        a: `Yes, with care. We set up role-based access, consent fields and retention rules so the system holds only the data you need, and document where it is stored. Compliance still depends on how your team uses it.`,
+      },
+      {
+        q: 'Can you fix a Zoho setup someone else built?',
+        a: 'Yes. We review the workflow rules, Blueprints and Deluge functions, remove the ones that conflict, fix what is broken and document the rest.',
+      },
+    ],
+    related: related(m, 'zoho'),
+  };
+}
+
+function voiceflow(m: MarketConfig): ToolPageContent {
+  const isMY = m.market === 'my';
+  return {
+    market: m.market,
+    slug: 'voiceflow',
+    serviceName: `Voiceflow AI agent development ${m.placeShort}`,
+    title: `Voiceflow Agency ${m.placeShort}: AI Chat and Voice Agents`,
+    description: `Voiceflow AI agents for ${m.adj} businesses: website and ${isMY ? 'WhatsApp' : 'messaging'} chat, answers from your own documents, bookings and human handover. Fixed-scope builds from ${m.entryPrice}.`,
+    badge: 'Platform: Voiceflow',
+    h1: ['VOICEFLOW AGENCY', `${isMY ? 'MALAYSIA' : 'UNITED KINGDOM'}.`],
+    subhead: 'AI agents that answer, act, and know when to hand over',
+    intro: `We design and build Voiceflow AI agents for ${m.adj} businesses: chat on your website and ${isMY ? 'WhatsApp' : 'messaging channels'}, and voice agents for routine calls. We have built Voiceflow agents for clients, always on accounts the client owns, and we connect them to your CRM and booking systems so they finish the job instead of just talking.`,
+    ...ctas(m),
+    flow: {
+      label: 'EXAMPLE_AGENT',
+      steps: [
+        'Customer asks a question',
+        'Knowledge base: answer from your documents',
+        'Intent: booking, quote or support?',
+        'API call: check availability or CRM',
+        'Hand over to a person when needed',
+      ],
+      note: "Runs on your company's Voiceflow workspace",
+    },
+    buildHeading: 'What we build with Voiceflow',
+    buildIntro: 'Voiceflow is a platform for designing, testing and running AI agents. Its strength is control: you can see every path the agent can take and change it without a developer.',
+    builds: [
+      { title: 'Knowledge-base agents', body: 'Agents that answer from your own documents, price lists and policies, and say so when they do not know instead of guessing.' },
+      isMY
+        ? { title: 'Website and WhatsApp chat', body: 'The same agent on your website widget and on WhatsApp through the WhatsApp Business Platform, answering in English, Bahasa Malaysia or Mandarin.' }
+        : { title: 'Website and messaging chat', body: 'The same agent on your website widget and messaging channels such as WhatsApp, so customers get consistent answers everywhere.' },
+      { title: 'Voice agents', body: 'Phone agents for routine calls such as opening hours, booking changes and order status, with transfer to your team for anything else.' },
+      { title: 'Bookings and CRM actions', body: 'API steps that check availability, create bookings, look up orders and update your CRM, so the conversation ends with the task done.' },
+      { title: 'Human handover', body: 'Clear rules for when a person takes over, with the conversation history passed along so the customer never has to repeat themselves.' },
+      { title: 'Testing and guardrails', body: 'Test conversations before launch, limits on what the agent may say or promise, and transcript reviews in the first weeks to tighten weak answers.' },
+    ],
+    fit: {
+      heading: 'Voiceflow or a simpler chatbot?',
+      intro: 'Not every business needs Voiceflow. We will tell you which fits before you pay for anything.',
+      yesTitle: 'Voiceflow fits when',
+      yes: [
+        'Conversations branch a lot, and you want to see and control every path.',
+        'The agent has to take actions through APIs, not just answer questions.',
+        'You want one agent across chat and voice.',
+        'Several people need to review and edit the agent without code.',
+      ],
+      noTitle: 'Something simpler fits when',
+      no: [
+        'You only need FAQ answers on one channel. A ManyChat or WhatsApp flow may be enough, like our clinic chatbot.',
+        "Your team already lives in HighLevel. Its Conversation AI may cover the basics.",
+        'The AI is one small step inside a bigger process. n8n or Make.com can run it there.',
+      ],
+      link: isMY
+        ? { label: 'See WhatsApp AI automation', href: '/my/whatsapp-automation' }
+        : { label: 'See our Make.com page', href: '/uk/tools/make' },
+    },
+    proof: {
+      slugs: isMY ? ['yap-chan-kor', 'genera'] : ['genera', 'yap-chan-kor'],
+      label: 'Related builds',
+      heading: 'Conversational and lead systems we have shipped',
+      intro: 'Our Voiceflow client work is not published as case studies. These builds use other stacks: the clinic chatbot runs on ManyChat and Make.com over a retrieval knowledge base, and the Genera funnel uses Claude to write each welcome message. The same rules apply: grounded answers, fallbacks, and a person in the loop.',
+    },
+    pricing: pricing(m, 'Voiceflow', 'Your Voiceflow plan and AI model usage are separate and billed to your own accounts.'),
+    faqs: [
+      {
+        q: `How much does a Voiceflow AI agent cost in ${m.place}?`,
+        a: `A focused chat agent on one channel starts from ${m.entryPrice} setup plus ${m.entryMonthly} a month. Agents that take actions across your systems, or voice agents, start from ${m.topPrice} setup plus ${m.topMonthly} a month. Voiceflow and AI usage are billed to your own accounts.`,
+      },
+      isMY
+        ? { q: 'Can the agent handle English, Bahasa Malaysia and Mandarin?', a: "Yes. The underlying language models handle all three, including messages that mix them. We test with real phrasing from your past chats and set the agent to reply in the customer's language." }
+        : { q: 'Can the agent work on the phone as well as chat?', a: 'Yes. Voiceflow supports voice agents on a phone number, so routine calls are answered the same way as chats, with transfer to your team when needed.' },
+      {
+        q: 'How do you stop the agent making things up?',
+        a: 'We ground answers in your own knowledge base, instruct the agent to say when it does not know, limit what it may promise on price or availability, and review transcripts in the first weeks to fix weak answers.',
+      },
+      {
+        q: 'Can the agent hand over to a person?',
+        a: 'Yes. We set rules for when a human takes over, such as complaints, pricing exceptions or low confidence, and pass the full conversation along so the customer does not have to repeat anything.',
+      },
+      {
+        q: 'Do we need our own Voiceflow account?',
+        a: "Yes. The workspace is in your company's name, and AI usage runs on your own plan or keys, billed directly with no markup. If we stop working together, the agent stays with you.",
+      },
+      {
+        q: `Can we use an AI agent and meet ${m.privacy}?`,
+        a: 'Yes, with care. The agent should tell people they are talking to an AI, collect only the personal data the task needs, and your privacy notice should name the services that process it. We set this up as part of the build.',
+      },
+    ],
+    related: related(m, 'voiceflow'),
+  };
+}
+
+const BUILDERS: Record<ToolSlug, (m: MarketConfig) => ToolPageContent> = { n8n, make, highlevel, zoho, voiceflow };
 
 export function getToolPage(slug: ToolSlug, market: Market): ToolPageContent {
   return BUILDERS[slug](MARKETS[market]);
