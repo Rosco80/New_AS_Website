@@ -371,7 +371,7 @@ function highlevel(m: MarketConfig): ToolPageContent {
         ? { title: 'WhatsApp follow-up', body: 'WhatsApp replies in English, Bahasa Malaysia or Mandarin sent the moment a lead comes in, and again if they go quiet, from your own +60 business number.' }
         : { title: 'SMS, email and WhatsApp follow-up', body: 'Replies sent the moment a lead comes in, and again if they go quiet, on the channel each lead actually answers.' },
       { title: 'Booking and reminders', body: 'Calendars connected to your team, with confirmations and reminders that cut no-shows and reschedule links that do not need a phone call.' },
-      { title: 'AI replies that book appointments', body: "An AI step reads each lead's reply, works out whether they agreed, want another time or need a person, then pulls free slots through the HighLevel API, books or reschedules, and tags the contact. We have built this for a client." },
+      { title: 'AI replies that book appointments', body: "An AI step reads each lead's reply, works out whether they agreed, want another time or need a person, then pulls free slots through the HighLevel API, books or reschedules, and tags the contact. We built this for a client and it runs in production." },
       { title: 'Reviews and reputation', body: 'Google review requests sent automatically after a completed job or visit, only to real customers, with negative feedback routed to you first.' },
       { title: 'Integrations beyond HighLevel', body: `Make.com or n8n connecting HighLevel to ${m.accounting}${isMY ? ', e-invoicing' : ''} and your operations systems.` },
     ],
