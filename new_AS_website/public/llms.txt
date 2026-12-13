@@ -1,6 +1,6 @@
 # Autoflow Solutions
 
-> Autoflow Solutions is an AI automation agency founded in Malaysia in 2021. We design, build and run custom automation for SMEs: WhatsApp lead handling and booking, LHDN MyInvois e-invoicing integration, clinic systems, and n8n / Make.com / HighLevel workflows. We serve Kuala Lumpur, Selangor and the rest of Malaysia, plus clients in the United Kingdom and elsewhere. Founder: Andrea Rossi.
+> Autoflow Solutions is an AI automation agency founded in Malaysia in May 2024. We design, build and run custom automation for SMEs: WhatsApp lead handling and booking, LHDN MyInvois e-invoicing integration, clinic systems, and n8n / Make.com / HighLevel workflows. We serve Kuala Lumpur, Selangor and the rest of Malaysia, plus clients in the United Kingdom and elsewhere. Founder: Andrea Rossi.
 
 Key facts:
 - Delivery model: done-for-you builds with a monthly maintenance retainer. Clients keep their own Meta / OpenAI accounts (no usage markup) and own their workflows and data.
