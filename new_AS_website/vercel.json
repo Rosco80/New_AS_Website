@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/blog/case-study-ai-powered-diagnostic-software",
+      "destination": "/case-studies/compressor-diagnostics",
+      "permanent": true
+    },
+    {
+      "source": "/my/blog/case-study-ai-powered-diagnostic-software",
+      "destination": "/case-studies/compressor-diagnostics",
+      "permanent": true
+    },
+    {
+      "source": "/ms/blog/case-study-ai-powered-diagnostic-software",
+      "destination": "/case-studies/compressor-diagnostics",
+      "permanent": true
+    },
+    {
+      "source": "/uk/blog/case-study-ai-powered-diagnostic-software",
+      "destination": "/case-studies/compressor-diagnostics",
+      "permanent": true
+    },
+    {
       "source": "/lhdn-myinvois-automation",
       "destination": "/my/lhdn-myinvois-automation",
       "permanent": true

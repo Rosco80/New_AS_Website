@@ -487,4 +487,65 @@ export const caseStudies: Record<string, any> = {
     },
   ],
 },
+'compressor-diagnostics': {
+  tag: 'Industrial AI Diagnostics',
+  client: 'Condition monitoring team',
+  country: 'USA',
+  headline: 'Valve-leak diagnostics for reciprocating compressors in under two minutes instead of hours.',
+  summary:
+    'Condition monitoring engineers spent two to four hours per compressor reading Windrock waveforms by hand to spot leaking valves. Autoflow built a web platform that reads the field data, including Windrock\'s undocumented binary format, and flags valve leaks automatically. It detected 93% of known leak cases and returns a result in under two minutes.',
+  role:
+    'Autoflow Solutions designed and built the platform end to end: the parsers for Windrock XML and WRPM binary files, the physics-based detection engine, the interactive waveform views, the machine-learning training pipeline, and the documentation.',
+  scope: ['Windrock XML + WRPM ingestion', 'Valve-leak detection', '93% on known leaks', 'Under 2 min per machine'],
+  stack: ['Python + Streamlit', 'Plotly (waveform views)', 'XGBoost + Random Forest', 'Turso (sessions)'],
+  system: {
+    caption: 'Engineers upload what they already collect in the field. The platform reads it, flags likely leaks, and shows the waveforms behind every finding so a person can verify it.',
+    nodes: [
+      { label: 'Ingest', sub: 'Windrock XML sets and WRPM binary archives, detected and parsed automatically.' },
+      { label: 'Detect', sub: 'Physics-based rules on acoustic emission amplitude score each valve for leak probability.' },
+      { label: 'Verify', sub: 'Interactive pressure and acoustic waveforms so engineers can check every flag.' },
+      { label: 'Improve', sub: 'A labelling app and 28-feature ML pipeline that sharpen detection as data grows.' },
+    ],
+  },
+  challenge: [
+    'Reciprocating compressors run natural gas and petrochemical operations, and a leaking valve that goes unnoticed can turn a single repair into a multi-valve rebuild or an unplanned shutdown. Engineers collect data with Windrock portable analysers, but the analysis stayed manual: open each pressure and acoustic waveform in desktop software, judge it by eye, and write a report.',
+    'A single machine took two to four hours of expert time, results depended on who did the review, and by the time a report went out, days or weeks could have passed. The skill to read the waveforms sat with a few experienced engineers.',
+  ],
+  constraints: [
+    'Most historical field data exists only as WRPM files: ZIP archives of binary channel data in formats Windrock does not document.',
+    'Only eight confirmed valve-leak examples were available, far too few to train a reliable machine-learning model from scratch.',
+    'Data from engine-driven compressors contains large spikes from ignition events that can swamp the acoustic signal.',
+    'Engineers had to be able to check every automated finding against the raw waveforms, to the standard they expect from Windrock\'s own software.',
+  ],
+  decisions: [
+    {
+      h: 'Physics first, machine learning second',
+      p: 'With eight leak examples, a supervised model would have guessed. We built detection on the known relationship between acoustic emission amplitude and valve condition, which reached 93% on known leaks straight away, and added the machine-learning pipeline as a layer that improves as engineers label more data.',
+    },
+    {
+      h: 'Validate the parser at every layer',
+      p: 'The first WRPM parser read the wrong file type and produced plausible but wrong numbers. We rebuilt it to read the waveform files and checked every output against Windrock\'s own software. Plausible output is not the same as correct output.',
+    },
+    {
+      h: 'Configure itself from the data',
+      p: 'Instead of asking engineers to set up each machine, the platform reads cylinder counts, valve positions and sensor types from the files, and filters engine ignition spikes before analysis. The first upload produces a result.',
+    },
+  ],
+  deliverables: [
+    'A unified loader for Windrock XML three-file sets and WRPM binary archives, with file type detected automatically.',
+    'A physics-based valve-leak detection engine scoring each valve, with filtering for engine ignition interference.',
+    'Interactive pressure, P-V and acoustic emission views so engineers can verify each finding.',
+    'A browser-based labelling app and a 28-feature extraction pipeline training XGBoost and Random Forest models.',
+    'A hybrid detector that combines the physics rules with the trained models as labelled data grows.',
+    'Ten production Python modules with a developer guide, training guide, WRPM guide and labelling instructions.',
+  ],
+  results: {
+    items: [
+      { value: '93%', label: 'of known valve-leak cases detected' },
+      { value: 'Under 2 min', label: 'from upload to diagnostic result, against 2 to 4 hours by hand' },
+      { value: '12%', label: 'leak probability on a valve known to be healthy, showing clear separation' },
+    ],
+    note: 'Validated against historical records where valve condition was confirmed by inspection. The set of known cases is small; the machine-learning layer is designed to improve accuracy as labelled data accumulates.',
+  },
+},
 };

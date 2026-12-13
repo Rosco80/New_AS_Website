@@ -36,6 +36,7 @@ Key facts:
 - [Genera Software (UK)](https://autoflow-solutions.com/case-studies/genera): demo request to active trial without manual chasing
 - [Accounting back office](https://autoflow-solutions.com/case-studies/accounting-back-office): document extraction, filing and client reminders
 - [STEM Agro](https://autoflow-solutions.com/case-studies/stem-agro): farm data to pest and disease decisions
+- [Compressor diagnostics (USA)](https://autoflow-solutions.com/case-studies/compressor-diagnostics): Windrock valve-leak detection, 93% on known leaks, under 2 minutes per machine
 
 ## Tools and guides
 - [AI Self-Audit](https://autoflow-solutions.com/my/ai-self-audit): free automation readiness assessment

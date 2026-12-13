@@ -94,17 +94,6 @@ export const BLOG_QUICK_ANSWERS: Record<string, QuickAnswerEntry> = {
       ['Auditability', 'Opaque terminal logs', 'Full PostgreSQL / n8n execution log']
     ]
   },
-  'case-study-ai-powered-diagnostic-software': {
-    quickAnswer:
-      'Combining deterministic telemetry ingestion with AI-assisted anomaly diagnostics cuts engineering triage from hours to seconds for reciprocating compressors and industrial engines—flagging bearing, valve, and thermal drift trends early without replacing operator safety checks.',
-    tableCaption: 'Manual Diagnostic Logs vs. Automated Condition Monitoring',
-    headers: ['Inspection Stage', 'Manual Log Review', 'AI Diagnostic Pipeline'],
-    rows: [
-      ['Sensor Aggregation', 'Manual CSV exports per machine', 'Automated streaming threshold capture'],
-      ['Fault Pattern Triage', 'Hours of engineer chart review', 'Instant flagged anomaly + severity rank'],
-      ['Maintenance Planning', 'Reactive unplanned downtime', 'Scheduled preventive intervention']
-    ]
-  },
   'business-automation-for-smes': {
     quickAnswer:
       'Successful SME automation focuses on repeatable workflows between existing tools—connecting lead intake, CRM updates, scheduling, and invoicing—rather than replacing core ERP or POS software. Start with one high-friction workflow, verify accuracy on historical data, and scale module by module.',

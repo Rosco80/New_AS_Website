@@ -2,4 +2,5 @@
 // hidden from the blog listing and the blog sitemap even while they still exist in Sanity.
 export const RETIRED_BLOG_SLUGS = new Set<string>([
   'business-automation-cost-in-malaysia-the-complete-guide', // merged into /my/pricing
+  'case-study-ai-powered-diagnostic-software', // moved to /case-studies/compressor-diagnostics
 ]);
