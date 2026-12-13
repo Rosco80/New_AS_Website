@@ -2,29 +2,73 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyProof from '../../components/CaseStudyProof.astro';
 
+// WhatsApp hub for Malaysia (commercial intent). The RM cost comparison of platforms lives in
+// /blog/whatsapp-ai-automation-malaysia-smes-2026. Proof = Yap Chan Kor chatbot (live).
+// No invented chats, response times or conversion stats. No em dashes.
+const UPDATED = 'December 2026';
+
+const builds = [
+  { title: 'Answers from your own content', body: 'The assistant answers prices, opening hours, locations and service questions from a knowledge base you approve, and says so when it does not know instead of guessing.' },
+  { title: 'Qualify before your team steps in', body: 'It asks the questions your sales team would ask first, such as service, branch, budget and timing, and only passes on leads that fit.' },
+  { title: 'Book, reschedule and cancel', body: 'Free slots are checked in your calendar or CRM and the booking is written back automatically, all inside the same WhatsApp chat.' },
+  { title: 'CRM sync with the full story', body: 'Every contact, answer and booking lands in HighLevel, Zoho, HubSpot, a custom CRM or a Google Sheet, tagged with the ad or page that started the chat.' },
+  { title: 'Three languages, voice notes and photos', body: 'English, Bahasa Malaysia and Mandarin, including messages that mix them. Voice notes and photos are handled, not ignored.' },
+  { title: 'Human handover', body: 'Complaints, sensitive questions and anything uncertain go to a named person with the conversation attached, inside your normal WhatsApp inbox.' },
+];
+
+const options = [
+  {
+    name: 'Shared inbox platform (Wati, SleekFlow, respond.io)',
+    fit: 'Your team mainly needs one WhatsApp inbox, broadcasts and simple keyword bots.',
+    cost: 'Monthly subscription, often per seat, plus Meta message fees.',
+    limit: 'Logic and integrations stop where the platform stops. Bookings into your own system usually need extra work.',
+  },
+  {
+    name: 'Custom build on the WhatsApp Business API (what we do)',
+    fit: 'Replies must check live availability, write to your CRM, or follow your own qualification and handover rules.',
+    cost: 'From RM 3,000 setup + RM 300/month, plus Meta message and AI usage fees on your own accounts.',
+    limit: 'More upfront work. Overkill if a shared inbox and a few saved replies already cover you.',
+  },
+];
+
 const faqs = [
   {
-    question: 'Does the WhatsApp AI support English, Bahasa Melayu, and Mandarin?',
-    answer: 'Yes. It detects whether your customer messages in English, Bahasa Melayu, Manglish, or Mandarin and replies naturally in the same language.'
+    question: 'How much does a WhatsApp AI chatbot cost in Malaysia?',
+    answer: 'Our managed WhatsApp lead handling starts at RM 3,000 setup plus RM 300 a month. A fixed-scope WhatsApp Lead Qualifier with CRM sync starts from RM 2,500. Meta message fees and AI usage are billed to your own accounts with no markup, typically RM 100 to RM 450 a month for an SME.'
   },
   {
-    question: 'How much does WhatsApp AI automation cost in Malaysia?',
-    answer: 'Turnkey WhatsApp Business API lead capture and CRM sync starts at RM 3,000 one-time setup + RM 300/mo ongoing monitoring retainer.'
+    question: 'What does Meta charge for WhatsApp Business API messages?',
+    answer: "Meta charges per message for templates your business sends first, such as reminders, follow-ups and promotions, at its Malaysia rates. Normal replies within 24 hours of a customer's own message are free. Check Meta's current pricing page, as rates and rules change."
   },
   {
-    question: 'Can it connect to HighLevel, Zoho CRM, or Google Sheets?',
-    answer: 'Yes. Every qualified lead, booking, and conversation transcript syncs directly into HighLevel, Zoho, HubSpot, or your existing spreadsheet/ERP.'
-  }
+    question: 'Should we use Wati or SleekFlow instead?',
+    answer: 'If your team mainly needs a shared inbox and broadcasts, yes, a platform like that is cheaper and faster. A custom build makes sense when the assistant has to book into your own system, sync a CRM properly, or follow rules a platform cannot express.'
+  },
+  {
+    question: 'Does it handle Bahasa Malaysia and Mandarin?',
+    answer: 'Yes. The chatbot we run for Yap Chan Kor works in English, Bahasa Malaysia and Mandarin, including messages that mix languages and voice notes.'
+  },
+  {
+    question: 'Can we keep our existing WhatsApp number?',
+    answer: 'Usually yes. Depending on your setup, the number either moves from the WhatsApp Business app to the API, or keeps running on both. We check which applies before switching, so you do not miss messages.'
+  },
+  {
+    question: 'Can it connect to HighLevel, Zoho or Google Sheets?',
+    answer: 'Yes. Leads, answers and bookings sync to HighLevel, Zoho, HubSpot, a custom CRM or a Google Sheet, with the source of each lead attached.'
+  },
 ];
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "WhatsApp AI Chatbot & Automation Malaysia",
-  "description": "Multilingual WhatsApp Business API AI agents for Malaysian SMEs from RM 300/mo.",
-  "areaServed": "MY",
-  "provider": { "@type": "Organization", "name": "Autoflow Solutions", "url": "https://autoflow-solutions.com" },
-  "offers": { "@type": "Offer", "price": "3000", "priceCurrency": "MYR" }
+  "@id": "https://autoflow-solutions.com/my/whatsapp-automation#service",
+  "name": "WhatsApp AI chatbot and automation Malaysia",
+  "serviceType": "WhatsApp Business API automation",
+  "description": "Custom WhatsApp AI assistants for Malaysian businesses on the WhatsApp Business API: answers, qualification, bookings and CRM sync in English, Bahasa Malaysia and Mandarin.",
+  "url": "https://autoflow-solutions.com/my/whatsapp-automation",
+  "provider": { "@id": "https://autoflow-solutions.com/#organization" },
+  "areaServed": { "@type": "Country", "name": "MY" },
+  "offers": { "@type": "Offer", "price": "3000", "priceCurrency": "MYR", "description": "From RM 3,000 setup + RM 300/month" }
 };
 
 const faqSchema = {
@@ -39,75 +83,132 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="WhatsApp AI Chatbot Malaysia | 24/7 Lead Capture & Booking"
-  description="Automate WhatsApp Business inquiries for Malaysian SMEs in EN, BM & Mandarin from RM 300/mo. Instant qualification, CRM sync, and appointment booking."
+  title="WhatsApp AI Chatbot Malaysia: Booking, CRM Sync, EN/BM/中文"
+  description="Custom WhatsApp AI chatbots for Malaysian businesses: answers, qualification, bookings and CRM sync in English, BM and Mandarin. From RM 3,000 setup + RM 300/mo."
   schemaData={[serviceSchema, faqSchema]}
 >
   <header class="hero" style="min-height: 78vh;">
     <div class="hero-left">
-      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">WHATSAPP AI MALAYSIA</span>
-      <h1 class="text-display">WHATSAPP AI FOR MALAYSIAN SMES.</h1>
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">WHATSAPP AI MALAYSIA · UPDATED {UPDATED.toUpperCase()}</span>
+      <h1 class="text-display">WHATSAPP AI FOR MALAYSIAN BUSINESSES.</h1>
       <p class="text-body-lg" style="margin-top: 1.25rem; margin-bottom: 2rem;">
-        Reply to every WhatsApp inquiry in under 3 seconds in English, Bahasa Melayu, or Mandarin — from RM 3,000 setup + RM 300/mo.
+        A WhatsApp assistant that answers from your own content, qualifies the enquiry, books the appointment and syncs it all to your CRM, in English, Bahasa Malaysia or Mandarin. Built on the official WhatsApp Business API, on accounts you own. From RM 3,000 setup + RM 300/month.
       </p>
       <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
         <a href="/my/ai-self-audit" class="btn btn-solid">Start Free AI Self Audit</a>
-        <a href="/my/tools/automation-roi-calculator?tier=engagement&hours=14&staff=3&currency=MYR" class="btn btn-outline">Calculate RM ROI</a>
+        <a href="/my/consultation" class="btn btn-outline">Book a discovery call</a>
       </div>
     </div>
 
     <div class="hero-right">
       <div style="padding: 2.5rem; width: 100%; max-width: 500px;">
         <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 16px 16px 0 var(--black);">
-          <div class="card-header">
-            <span class="label-micro">WHATSAPP_MY // MULTILINGUAL</span>
-            <span class="status" aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%; border: 1px solid var(--black);"></span>
-          </div>
-          <p class="text-body" style="font-size: 0.9rem; margin-bottom: 1rem;"><strong>Prospek (9:45 PM):</strong> "Hi, klinik buka Sabtu ni tak? Berapa harga check-up?"</p>
-          <p class="text-body" style="font-size: 0.9rem; background: var(--neon); padding: 0.75rem; border: 1px solid var(--black); margin-bottom: 1rem;"><strong>Autoflow AI (2.0s):</strong> "Hai! Ya, kami buka Sabtu 9 pagi–5 petang. Sesi konsultasi bermula RM 80. Nak saya tempah slot 10:30 pagi atau 2:00 petang?"</p>
-          <span class="label-micro">✓ Synced to CRM • Booking Confirmed</span>
+          <div class="card-header"><span class="label-micro">WHATSAPP_FLOW // HOW IT RUNS</span></div>
+          <ol class="wa-flow">
+            <li>Customer messages from an ad, site or QR code</li>
+            <li>Answer from your approved knowledge base</li>
+            <li>Qualify: service, branch, budget, timing</li>
+            <li>Check free slots and book in the chat</li>
+            <li>Lead and booking synced to your CRM</li>
+            <li>Hand over to your team when needed</li>
+          </ol>
+          <span class="label-micro">Runs on your own WhatsApp Business API account</span>
         </div>
       </div>
     </div>
   </header>
 
-  <section class="density-section">
+  <section class="density-section" aria-labelledby="wa-answer-heading">
     <div class="container">
-      <div class="section-header">
-        <span class="label-micro">Workflow Architecture</span>
-        <h2 class="text-h2" style="margin-top: 0.75rem;">Built for Malaysian WhatsApp Buying Behavior</h2>
-      </div>
-    </div>
-    <div class="process-strip">
-      <div class="step-cell">
-        <span class="step-num" aria-hidden="true">01</span>
-        <h3 class="text-h3" style="margin-bottom: 0.5rem;">EN / BM / ZH Triage</h3>
-        <p class="text-body" style="font-size: 0.95rem;">Handles bilingual phrasing, price inquiries, and service FAQs 24/7.</p>
-      </div>
-      <div class="step-cell">
-        <span class="step-num" aria-hidden="true">02</span>
-        <h3 class="text-h3" style="margin-bottom: 0.5rem;">Lead Qualification</h3>
-        <p class="text-body" style="font-size: 0.95rem;">Captures name, branch preference, budget, and urgency before alerting staff.</p>
-      </div>
-      <div class="step-cell">
-        <span class="step-num" aria-hidden="true">03</span>
-        <h3 class="text-h3" style="margin-bottom: 0.5rem;">CRM & Sheet Sync</h3>
-        <p class="text-body" style="font-size: 0.95rem;">Writes clean lead data straight into HighLevel, Zoho, or HubSpot.</p>
-      </div>
-      <div class="step-cell">
-        <span class="step-num" aria-hidden="true">04</span>
-        <h3 class="text-h3" style="margin-bottom: 0.5rem;">No-Show Recovery</h3>
-        <p class="text-body" style="font-size: 0.95rem;">Automated WhatsApp reminders and re-engagement sequences recover dropped leads.</p>
+      <div class="wa-answer">
+        <span class="label-micro">Quick answer</span>
+        <h2 id="wa-answer-heading" class="text-h3" style="margin-top: 0.75rem;">Do you need a custom WhatsApp chatbot?</h2>
+        <p class="text-body-lg" style="margin-top: 1rem;">If your team only needs a shared WhatsApp inbox and broadcasts, a platform such as Wati or SleekFlow is the cheaper choice. You need a custom build when the chatbot has to book into your own calendar or CRM, follow your qualification rules, or work across English, Bahasa Malaysia and Mandarin without losing the thread. Ours start from RM 3,000 setup plus RM 300 a month, with Meta and AI fees paid directly on your accounts.</p>
       </div>
     </div>
   </section>
 
-  <section class="density-section density-section--gray">
+  <section class="density-section density-section--gray" aria-labelledby="wa-build-heading">
     <div class="container">
-      <h2 class="text-h2" style="margin-bottom: 2rem;">WhatsApp AI Malaysia FAQ</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+      <div class="section-header">
+        <span class="label-micro">What we build</span>
+        <h2 id="wa-build-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">A WhatsApp assistant that finishes the job</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Most WhatsApp bots answer questions. The useful ones end with a qualified lead or a booking in your system.</p>
+      </div>
+      <div class="blueprint-grid wa-grid-3">
+        {builds.map((b, i) => (
+          <div class="blueprint-cell">
+            <span class="cell-id">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-h3">{b.title}</h3>
+            <p class="text-body" style="margin-top: 1rem;">{b.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="wa-options-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Your options</span>
+        <h2 id="wa-options-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Shared inbox platform or custom build</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Both run on the same official WhatsApp Business API. The difference is how much of your process they can carry. For a full RM comparison, see our <a href="/blog/whatsapp-ai-automation-malaysia-smes-2026" class="wa-link">2026 guide to WhatsApp AI costs in Malaysia</a>.</p>
+      </div>
+      <div class="wa-table-wrap">
+        <table class="wa-table">
+          <caption class="wa-sr">WhatsApp automation options for Malaysian businesses compared</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">Best for</th><th scope="col">Cost</th><th scope="col">Limit</th></tr></thead>
+          <tbody>
+            {options.map((o) => (
+              <tr><th scope="row">{o.name}</th><td>{o.fit}</td><td>{o.cost}</td><td>{o.limit}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CaseStudyProof
+    slugs={['yap-chan-kor', 'genera']}
+    label="Proof, not promises"
+    heading="Lead capture and booking we have shipped"
+    intro="Yap Chan Kor's WhatsApp chatbot answers patient questions in three languages from a retrieval knowledge base, books, reschedules and cancels appointments across four branches, and tags every booking to the ad that produced it. Genera's funnel shows the same follow-up logic on email."
+    gray
+  />
+
+  <section class="density-section" aria-labelledby="wa-price-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Pricing</span>
+        <h2 id="wa-price-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">What WhatsApp automation costs</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Setup is fixed in writing before work starts. Meta message fees and AI usage go on your own accounts, at cost.</p>
+      </div>
+      <div class="wa-card-grid wa-card-grid--3">
+        <a href="/features/whatsapp-lead-qualifier" class="wa-card wa-card--link">
+          <span class="label-micro">Fixed-scope add-on</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">From RM 2,500</p>
+          <p class="text-body" style="margin-top: 0.75rem;">WhatsApp Lead Qualifier with CRM sync. Typical delivery 7 to 14 days.</p>
+        </a>
+        <a href="/my/pricing" class="wa-card wa-card--link">
+          <span class="label-micro">Managed package</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">RM 3,000 setup + RM 300/month</p>
+          <p class="text-body" style="margin-top: 0.75rem;">WhatsApp and web chat, booking, CRM sync, follow-up, with monitoring and changes included.</p>
+        </a>
+        <div class="wa-card">
+          <span class="label-micro">Running costs</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">About RM 100 to RM 450/month</p>
+          <p class="text-body" style="margin-top: 0.75rem;">Meta message fees and AI usage for a typical SME, billed directly by Meta and your AI provider.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="wa-faq-heading">
+    <div class="container">
+      <h2 id="wa-faq-heading" class="text-h2" style="margin-bottom: 2rem;">WhatsApp AI Malaysia FAQ</h2>
+      <div class="wa-card-grid wa-card-grid--3">
         {faqs.map((faq) => (
-          <div style="background: var(--white); border: 2px solid var(--black); padding: 2rem;">
+          <div class="wa-card">
             <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
             <p class="text-body">{faq.answer}</p>
           </div>
@@ -118,13 +219,47 @@ const faqSchema = {
 
   <section class="density-section density-section--inverse">
     <div class="container">
-      <h2 class="text-h2" style="margin-bottom: 1.5rem;">Stop losing after-hours WhatsApp inquiries</h2>
+      <h2 class="text-h2" style="margin-bottom: 1.5rem;">Stop losing after-hours WhatsApp enquiries</h2>
       <div class="cta-stripe-actions">
-        <a href="/features/whatsapp-lead-qualifier" class="btn btn-neon">WhatsApp Lead Qualifier Add-On →</a>
-        <a href="/my/pricing" class="btn btn-outline-light">View RM Pricing</a>
-        <a href="/my/services#request" class="btn btn-outline-light">Request Build Brief</a>
+        <a href="/my/ai-self-audit" class="btn btn-neon">Start Free AI Self Audit</a>
+        <a href="/my/services/lead-handling" class="btn btn-outline-light">Lead follow-up automation</a>
+        <a href="/my/healthcare-automation" class="btn btn-outline-light">For clinics</a>
       </div>
     </div>
   </section>
-    <CaseStudyProof slugs={['yap-chan-kor', 'genera']} label="Proof, not promises" heading="Lead capture and follow-up we have shipped" />
 </BaseLayout>
+
+<style>
+  .wa-flow { margin: 1.25rem 0; padding: 0; list-style: none; counter-reset: wa; }
+  .wa-flow li {
+    counter-increment: wa;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.55rem 0.75rem;
+    background: #f4f4f4;
+    border-left: 2px solid var(--neon);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .wa-flow li + li { margin-top: 0.5rem; }
+  .wa-flow li::before { content: counter(wa, decimal-leading-zero); font-family: monospace; font-size: 0.75rem; color: var(--gray-dark); }
+  .wa-answer { border: 2px solid var(--black); border-left: 8px solid var(--neon); padding: 2rem; max-width: 880px; }
+  .wa-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .wa-table-wrap { overflow-x: auto; }
+  .wa-table { width: 100%; min-width: 680px; border-collapse: collapse; border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
+  .wa-table th, .wa-table td { text-align: left; padding: 1rem 1.25rem 1rem 0; border-bottom: 1px solid var(--gray-light); vertical-align: top; }
+  .wa-table thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .wa-table tbody th { font-weight: 800; }
+  .wa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wa-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  @media (min-width: 900px) {
+    .wa-card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .wa-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .wa-grid-3 > .blueprint-cell:nth-child(-n + 3) { border-bottom: 1px solid var(--gray-light); }
+    .wa-grid-3 > .blueprint-cell:nth-child(3n) { border-right: none; }
+  }
+  .wa-card { display: block; border: 2px solid var(--black); padding: 2rem; background: var(--white); color: inherit; }
+  .wa-card--link { text-decoration: none; }
+  .wa-card--link:hover { background: #fafafa; }
+</style>

@@ -1,211 +1,224 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseStudyProof from '../../../components/CaseStudyProof.astro';
 
-const title = "AI Lead Handling Service Malaysia — 24/7 WhatsApp & Web Chat Automation";
-const description = "Capture, qualify, and route every inquiry from WhatsApp, web chat, and forms in under 3 seconds. Done-for-you AI lead handling for Malaysian SMEs.";
+// Targets "lead follow up automation malaysia" (GSC impressions). Distinct from
+// /my/whatsapp-automation: this page is channel-agnostic and about follow-up after the first
+// reply. Proof: Genera (email funnel), Yap Chan Kor (WhatsApp), unnamed HighLevel SMS build.
+// No unsourced stats. No em dashes.
+
+const steps = [
+  { title: 'First reply in seconds', body: 'Every enquiry from WhatsApp, web chat, Facebook, Instagram or a form gets an answer straight away, day or night, instead of waiting for someone to see it.' },
+  { title: 'Qualify and route', body: 'The questions your team would ask first are asked automatically. Good leads go to the right person or branch with the answers attached; poor fits get a polite close.' },
+  { title: 'Follow up until there is an answer', body: 'Leads who go quiet get timed follow-ups on the channel they used, which stop the moment they reply, book or say no.' },
+  { title: 'Replies that act', body: 'When a lead answers a follow-up or reminder, the reply is read and acted on: a time is offered from your real calendar, a booking is made, or your team is alerted.' },
+  { title: 'Everything in your CRM', body: 'Each lead, message, answer and outcome is written to your CRM with the ad or page it came from, so you can see what each channel really produces.' },
+  { title: 'Weekly visibility', body: 'You see which enquiries were answered, followed up, booked or lost, instead of finding out from a customer who never heard back.' },
+];
+
+const proofPoints = [
+  { title: 'Demo request to active trial, without chasing', body: 'For Genera, a UK software company, every demo request now moves through booking, trial and a 31-day onboarding on its own. Follow-ups react to what each user actually does in the product.' },
+  { title: 'Text replies that book appointments', body: 'For a UK lead-generation agency serving estate agents and roofing companies, an AI step reads each lead\'s text reply, offers real free slots from the HighLevel calendar, books or reschedules, and flags warm leads to the team. It runs in production.' },
+  { title: 'WhatsApp enquiries tied to the ad that paid for them', body: 'Yap Chan Kor\'s WhatsApp assistant answers in three languages, books across four branches, and tags every patient to the campaign that produced them.' },
+];
+
+const faqs = [
+  {
+    question: 'How much does lead follow-up automation cost in Malaysia?',
+    answer: 'Our managed lead handling starts at RM 3,000 setup plus RM 300 a month, covering first replies, qualification, follow-up, CRM sync and monitoring. Messaging and AI usage are billed to your own accounts with no markup.'
+  },
+  {
+    question: 'Which channels does it cover?',
+    answer: 'WhatsApp Business API, website chat, Facebook Messenger, Instagram DMs, web forms, email and SMS. Most businesses start with the one or two channels where most of their enquiries arrive.'
+  },
+  {
+    question: 'Will follow-ups annoy our leads?',
+    answer: 'Not if they are set up properly. Sequences are short, stop as soon as the lead replies, books or opts out, and use the channel the lead chose. You approve every message before it goes live.'
+  },
+  {
+    question: 'Which CRM does it work with?',
+    answer: 'HighLevel, Zoho, HubSpot, a custom CRM or a Google Sheet. If you do not have a CRM yet, we will recommend the simplest one that fits rather than the most expensive.'
+  },
+  {
+    question: 'How is this different from your WhatsApp automation?',
+    answer: 'WhatsApp automation is the assistant inside one channel. Lead follow-up covers every channel and what happens after the first reply: qualification, routing, follow-ups and reporting.'
+  },
+  {
+    question: 'How long does setup take?',
+    answer: 'A focused setup on one or two channels with a single CRM is usually live within a few weeks of agreeing the scope. You get a written timeline before work starts.'
+  },
+];
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "AI Lead Handling and Chatbot Automation",
-  "description": "24/7 AI lead capture, qualification, and routing from WhatsApp, web chat, and forms. Done-for-you for Malaysian professional service SMEs.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Autoflow Solutions"
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "MY"
-  },
-  "serviceType": "AI Lead Handling and Chatbot Automation",
-  "offers": {
-    "@type": "Offer",
-    "price": "300",
-    "priceCurrency": "MYR",
-    "description": "RM 300/mo + RM 3,000 setup"
-  }
+  "@id": "https://autoflow-solutions.com/my/services/lead-handling#service",
+  "name": "Lead follow-up automation Malaysia",
+  "serviceType": "Lead follow-up and qualification automation",
+  "description": "Done-for-you lead follow-up for Malaysian businesses: instant first replies, qualification, timed follow-ups, AI reply handling and CRM sync across WhatsApp, web chat, social, forms, email and SMS.",
+  "url": "https://autoflow-solutions.com/my/services/lead-handling",
+  "provider": { "@id": "https://autoflow-solutions.com/#organization" },
+  "areaServed": { "@type": "Country", "name": "MY" },
+  "offers": { "@type": "Offer", "price": "3000", "priceCurrency": "MYR", "description": "RM 3,000 setup + RM 300/month" }
 };
 
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What channels does Lead Handling cover?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "WhatsApp Business API, web chat widgets, and form submissions — all routed and qualified automatically."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How fast does it respond to inquiries?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Under 3 seconds, 24/7, including outside business hours."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can it qualify leads before passing them to my team?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The AI asks pre-set qualification questions and only escalates hot leads to your CRM or team."
-      }
-    }
-  ]
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
 };
-
-const schemaData = [serviceSchema, faqSchema];
 ---
 
-<BaseLayout title={title} description={description} schemaData={schemaData}>
-    <header class="hero" style="min-height: 80vh;">
-        <div class="hero-left">
-            <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 8px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">Service Offer</span>
-            <h1 class="text-display">LEAD HANDLING.</h1>
-            <h2 class="text-h2" style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--black); line-height: 1.2;">AI-Powered Lead Capture and Qualification for Malaysian SMEs</h2>
-            <p class="text-body-lg" style="margin-bottom: 2.5rem;">Every inquiry answered in under 3 seconds. Every lead qualified and routed to your CRM before your competitor even picks up the phone.</p>
-            <div class="hero-btns" style="display: flex; gap: 1rem;">
-                <a href="/my/services#request" class="btn btn-solid">Send Build Brief</a>
-                <a href="/my/ai-self-audit" class="btn btn-neon">Free AI Audit</a>
-            </div>
+<BaseLayout
+  title="Lead Follow-Up Automation Malaysia: Every Enquiry Answered"
+  description="Lead follow-up automation for Malaysian businesses: instant replies, qualification, timed follow-ups and CRM sync across WhatsApp, web, social and forms. RM 3,000 + RM 300/mo."
+  schemaData={[serviceSchema, faqSchema]}
+>
+  <header class="hero" style="min-height: 80vh;">
+    <div class="hero-left">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 8px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">Service: Lead Handling</span>
+      <h1 class="text-display">LEAD FOLLOW-UP<br />AUTOMATION.</h1>
+      <p class="text-h2" style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--black); line-height: 1.2;">Every enquiry answered, qualified and followed up until there is a decision</p>
+      <p class="text-body-lg" style="margin-bottom: 2.5rem;">Most leads are not lost to competitors. They are lost to a late reply or a follow-up nobody sent. We automate the first reply, the qualifying questions, the follow-ups and the CRM update, across every channel your enquiries arrive on.</p>
+      <div class="hero-btns" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/my/ai-self-audit" class="btn btn-solid">Free AI Self-Audit</a>
+        <a href="/my/consultation" class="btn btn-outline">Book a discovery call</a>
+      </div>
+    </div>
+    <div class="hero-right" style="background-color: #f8f8f8;">
+      <div style="padding: 3rem; width: 100%;">
+        <div class="ui-card lh-card">
+          <div class="card-header"><span class="label-micro">LEAD_FOLLOW_UP // HOW IT RUNS</span></div>
+          <ol class="lh-flow">
+            <li>Enquiry: WhatsApp, chat, social or form</li>
+            <li>Instant reply + qualifying questions</li>
+            <li>Routed to the right person or branch</li>
+            <li>No reply? Timed follow-ups</li>
+            <li>Reply read by AI: book, rebook or alert</li>
+            <li>Outcome written to your CRM</li>
+          </ol>
+          <p class="label-micro" style="color: var(--gray-dark);">Stops the moment the lead decides</p>
         </div>
-        <div class="hero-right" style="background-color: #f8f8f8;">
-            <div style="padding: 3rem; width: 100%;">
-                <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 20px 20px 0 var(--black);">
-                    <div class="card-header">
-                        <span class="label-micro">LEAD_QUALIFY_AGENT_MY</span>
-                        <span class="status" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%;"></span>
-                    </div>
-                    <div style="margin: 1.5rem 0;">
-                        <div style="padding: 0.75rem; background: #f0f0f0; border-radius: 4px; margin-bottom: 0.75rem;">
-                            <p class="label-micro">Incoming: WhatsApp Inquiry</p>
-                            <p style="font-size: 0.85rem; font-weight: 700;">"Hi, I need a quote for your services"</p>
-                        </div>
-                        <div style="text-align: center; margin: 0.5rem 0; font-size: 0.8rem; color: var(--gray-dark);">⚡ 2.1s response</div>
-                        <div style="padding: 0.75rem; background: var(--neon); border-radius: 4px; border: 1px solid var(--black);">
-                            <p class="label-micro">AI Response + Qualification</p>
-                            <p style="font-size: 0.85rem;">Budget confirmed. Hot lead routed to CRM.</p>
-                        </div>
-                    </div>
-                    <p class="text-body" style="font-size: 0.85rem; color: var(--gray-dark);">0 missed inquiries. 24/7 coverage.</p>
-                </div>
-            </div>
-        </div>
-    </header>
+      </div>
+    </div>
+  </header>
 
-    <section class="density-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="label-micro">How It Works</span>
-                <h2 class="text-display" style="margin-top: 1rem;">NEVER MISS<br>A LEAD.</h2>
-                <p class="text-body-lg" style="margin-top: 1.5rem;">Most Malaysian SMEs lose 40–60% of leads to slow response times. Our Lead Handling system catches every inquiry, qualifies it automatically, and pushes it to the right place before a competitor responds.</p>
-            </div>
+  <section class="density-section" aria-labelledby="lh-how-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">How it works</span>
+        <h2 id="lh-how-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">From first message to booked or closed</h2>
+      </div>
+      <div class="blueprint-grid lh-grid-3">
+        {steps.map((s, i) => (
+          <div class="blueprint-cell">
+            <span class="cell-id">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-h3">{s.title}</h3>
+            <p class="text-body" style="margin-top: 1rem;">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-            <div class="blueprint-grid">
-                <div class="blueprint-cell">
-                    <span class="cell-id">01</span>
-                    <h3 class="text-h3">WhatsApp & Web Chat</h3>
-                    <p class="text-body" style="margin-top: 1rem;">AI agents deployed on WhatsApp Business API and your website chat widget. Respond to every inquiry in under 3 seconds, around the clock.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <span class="cell-id">02</span>
-                    <h3 class="text-h3">FAQ Handling</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Trained on your services, pricing, and policies. Handles the 80% of questions your team answers repeatedly — in English, Bahasa Malaysia, or Mandarin.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <span class="cell-id">03</span>
-                    <h3 class="text-h3">Lead Qualification</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Pre-set qualification questions filter out time-wasters. Only leads that meet your criteria get escalated to your team or CRM.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <span class="cell-id">04</span>
-                    <h3 class="text-h3">Missed Inquiry Recovery</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Automated follow-up sequences re-engage anyone who dropped off mid-conversation, recovering leads that would otherwise be lost.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="density-section density-section--gray" aria-labelledby="lh-proof-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">In production</span>
+        <h2 id="lh-proof-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Follow-up systems we have built</h2>
+      </div>
+      <div class="lh-card-grid lh-card-grid--3">
+        {proofPoints.map((p) => (
+          <div class="lh-box">
+            <h3 class="text-h3">{p.title}</h3>
+            <p class="text-body" style="margin-top: 0.75rem;">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <section style="padding: var(--space-xl) 0; background: var(--white);">
-        <div class="container">
-            <h2 class="text-h2" style="margin-bottom: 2rem;">Industries We Deploy For</h2>
-            <p class="text-body-lg" style="max-width: 800px;">Lead Handling is built for any Malaysian professional service business where speed-to-response determines whether you win or lose the deal — clinics, law firms, consultancies, agencies, property agents, financial services.</p>
-        </div>
-    </section>
+  <CaseStudyProof slugs={['genera', 'yap-chan-kor']} label="Case studies" heading="Read the full builds" />
 
-    <section style="padding: var(--space-xl) 0; background: #f8f8f8;">
-        <div class="container">
-            <h2 class="text-h2" style="margin-bottom: 2rem;">Tech Stack</h2>
-            <div class="blueprint-grid">
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Conversation AI</h3>
-                    <p class="text-body" style="margin-top: 1rem;"><a href="/my/tools/voiceflow">Voiceflow</a> for multi-step conversation flows. GPT-4 class models for natural language understanding in English, BM, and Mandarin.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">CRM Integration</h3>
-                    <p class="text-body" style="margin-top: 1rem;"><a href="/my/tools/highlevel">HighLevel</a>, Zoho CRM, HubSpot — lead data pushed automatically on qualification.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Channels</h3>
-                    <p class="text-body" style="margin-top: 1rem;">WhatsApp Business API, website chat embed, Facebook Messenger, Instagram DM, form webhooks.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Orchestration</h3>
-                    <p class="text-body" style="margin-top: 1rem;"><a href="/my/tools/n8n">n8n</a> or <a href="/my/tools/make">Make.com</a> for routing logic, notifications, and CRM sync automation.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="density-section density-section--gray" aria-labelledby="lh-fit-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Who it is for</span>
+        <h2 id="lh-fit-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Built for businesses where speed wins the deal</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Clinics, property agents, education providers, home services, consultancies, agencies and B2B sellers: anywhere an enquiry goes cold if nobody answers tonight. Running on <a href="/my/tools/highlevel" class="lh-link">HighLevel</a>, <a href="/my/tools/zoho" class="lh-link">Zoho</a>, or connected with <a href="/my/tools/make" class="lh-link">Make.com</a> and <a href="/my/tools/n8n" class="lh-link">n8n</a>.</p>
+      </div>
+    </div>
+  </section>
 
-    <section style="padding: var(--space-xl) 0; background: var(--white);">
-        <div class="container">
-            <div style="max-width: 600px;">
-                <h2 class="text-h2" style="margin-bottom: 2rem;">Pricing</h2>
-                <div style="padding: 2rem; border: 2px solid var(--black); border-radius: var(--radius-md);">
-                    <p class="label-micro">LEAD HANDLING — MALAYSIA</p>
-                    <p style="font-size: 2rem; font-weight: 900; margin: 1rem 0;">RM 300<span style="font-size: 1rem; font-weight: 400;">/mo</span></p>
-                    <p style="font-size: 1rem; color: var(--gray-dark); margin-bottom: 1.5rem;">+ RM 3,000 one-time setup</p>
-                    <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem;">
-                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">WhatsApp Business API + web chat deployment</li>
-                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">Custom qualification flow built for your business</li>
-                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">CRM integration included</li>
-                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">Missed inquiry recovery sequences</li>
-                        <li style="padding: 0.5rem 0;">Ongoing monitoring and optimization</li>
-                    </ul>
-                    <a href="/my/services#request" class="btn btn-solid" style="display: inline-block;">Get Started</a>
-                </div>
-            </div>
+  <section class="density-section" aria-labelledby="lh-price-heading">
+    <div class="container">
+      <div class="lh-price">
+        <span class="label-micro">Lead handling, Malaysia</span>
+        <p id="lh-price-heading" style="font-size: 2rem; font-weight: 900; margin: 1rem 0 0.25rem;">RM 3,000 setup + RM 300/month</p>
+        <p class="text-body">Messaging and AI usage are billed to your own accounts at cost.</p>
+        <ul class="lh-list">
+          <li>WhatsApp Business API and website chat set up, with instant replies</li>
+          <li>Qualification and routing built around your sales process</li>
+          <li>Follow-up sequences that stop when the lead decides</li>
+          <li>CRM sync with lead source attached</li>
+          <li>Monitoring, fixes and small changes every month</li>
+        </ul>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+          <a href="/my/services#request" class="btn btn-solid">Request a build brief</a>
+          <a href="/my/pricing" class="btn btn-outline">All RM pricing</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section style="padding: var(--space-xl) 0; background: #f8f8f8;">
-        <div class="container">
-            <h2 class="text-h2" style="margin-bottom: 2rem;">Frequently Asked Questions</h2>
-            <div style="max-width: 800px;">
-                <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee;">
-                    <h3 class="text-h3">What channels does Lead Handling cover?</h3>
-                    <p class="text-body" style="margin-top: 0.75rem;">WhatsApp Business API, web chat widgets, and form submissions — all routed and qualified automatically.</p>
-                </div>
-                <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee;">
-                    <h3 class="text-h3">How fast does it respond to inquiries?</h3>
-                    <p class="text-body" style="margin-top: 0.75rem;">Under 3 seconds, 24/7, including outside business hours.</p>
-                </div>
-                <div style="margin-bottom: 1.5rem;">
-                    <h3 class="text-h3">Can it qualify leads before passing them to my team?</h3>
-                    <p class="text-body" style="margin-top: 0.75rem;">Yes. The AI asks pre-set qualification questions and only escalates hot leads to your CRM or team.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section style="padding: var(--space-xl) 0; background: var(--white);">
-        <div class="container">
-            <p class="text-body" style="color: var(--gray-dark);">
-                Related services: <a href="/my/services/workflow-automation">Workflow Automation</a> · <a href="/my/services/ai-task-execution">AI Task Execution</a> · <a href="/my/services">All Services</a>
-            </p>
-        </div>
-    </section>
+  <section class="density-section density-section--gray" aria-labelledby="lh-faq-heading">
+    <div class="container">
+      <h2 id="lh-faq-heading" class="text-h2" style="margin-bottom: 2rem;">Lead follow-up FAQ</h2>
+      <div class="lh-card-grid lh-card-grid--3">
+        {faqs.map((faq) => (
+          <div class="lh-box">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+            <p class="text-body">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body" style="margin-top: 2.5rem;">
+        Related: <a href="/my/whatsapp-automation" class="lh-link">WhatsApp AI automation</a> · <a href="/my/services/workflow-automation" class="lh-link">Workflow automation</a> · <a href="/my/services/ai-task-execution" class="lh-link">AI task execution</a> · <a href="/my/services" class="lh-link">All services</a>
+      </p>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .lh-card { position: relative; width: 100%; transform: none; box-shadow: 20px 20px 0 var(--black); background: #fff; }
+  .lh-flow { margin: 1.25rem 0; padding: 0; list-style: none; counter-reset: lh; }
+  .lh-flow li {
+    counter-increment: lh;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.55rem 0.75rem;
+    background: #f4f4f4;
+    border-left: 2px solid var(--neon);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .lh-flow li + li { margin-top: 0.5rem; }
+  .lh-flow li::before { content: counter(lh, decimal-leading-zero); font-family: monospace; font-size: 0.75rem; color: var(--gray-dark); }
+  .lh-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  @media (min-width: 900px) {
+    .lh-card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .lh-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .lh-grid-3 > .blueprint-cell:nth-child(-n + 3) { border-bottom: 1px solid var(--gray-light); }
+    .lh-grid-3 > .blueprint-cell:nth-child(3n) { border-right: none; }
+  }
+  .lh-box { border: 2px solid var(--black); padding: 2rem; background: var(--white); }
+  .lh-price { border: 2px solid var(--black); padding: 2rem; max-width: 640px; }
+  .lh-list { margin: 1.25rem 0 0; padding-left: 1.25rem; }
+  .lh-list li + li { margin-top: 0.5rem; }
+  .lh-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+</style>

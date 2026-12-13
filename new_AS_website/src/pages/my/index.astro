@@ -1,11 +1,46 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyProof from '../../components/CaseStudyProof.astro';
+
+// Homepage FAQ: entity facts for search and AI answers. Published prices only. No em dashes.
+const faqs = [
+  {
+    question: 'What does Autoflow Solutions do?',
+    answer: 'Autoflow Solutions is an AI automation agency founded in Malaysia in 2021. We design, build and maintain automation for SMEs: WhatsApp lead handling and booking, LHDN MyInvois e-invoicing integration, clinic systems, and workflows on n8n, Make.com and HighLevel.'
+  },
+  {
+    question: 'How much does AI automation cost with Autoflow?',
+    answer: 'WhatsApp and lead handling starts at RM 3,000 setup plus RM 300 a month, MyInvois and back-office automation at RM 5,400 plus RM 540 a month, and AI agents or clinic systems at RM 6,000 plus RM 600 a month. Fixed-scope add-ons start from RM 2,500, and larger custom systems are quoted per project.'
+  },
+  {
+    question: 'Who do you work with?',
+    answer: 'Malaysian SMEs in Kuala Lumpur, Selangor and across Malaysia, especially clinics, professional services, e-commerce and logistics businesses, plus clients in the UK and elsewhere.'
+  },
+  {
+    question: 'Do we own the system you build?',
+    answer: 'Yes. Everything runs on accounts in your company name, including WhatsApp, AI and automation platforms. Usage fees are billed to you directly with no markup, and you keep the workflows and data if we stop working together.'
+  },
+  {
+    question: 'How do we start?',
+    answer: 'Take the free AI Self-Audit or message us on WhatsApp. We find the process that costs you the most hours, then send a written scope with a fixed setup price before any work begins.'
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
+};
 ---
 
 <BaseLayout
     title="AI Automation Agency Malaysia | WhatsApp, MyInvois & CRM Workflows"
     description="Done-for-you AI automation for Malaysian SMEs from RM 300/mo. WhatsApp lead capture, LHDN MyInvois e-invoicing workflows, and CRM sync without adding headcount."
+    schemaData={[faqSchema]}
 >
     <header class="hero">
         <div class="hero-left">
@@ -32,7 +67,7 @@ import CaseStudyProof from '../../components/CaseStudyProof.astro';
                     <div style="background: var(--gray-light); height: 4px; border-radius: 2px; width: 100%; margin-bottom: 4px;">
                         <div style="background: var(--black); height: 100%; width: 100%; border-radius: 2px;"></div>
                     </div>
-                    <span class="label-micro" style="color: var(--black);">100% Automated</span>
+                    <span class="label-micro" style="color: var(--black);">Rules-checked before submission</span>
                 </div>
 
                 <div class="ui-card card-2">
@@ -41,7 +76,7 @@ import CaseStudyProof from '../../components/CaseStudyProof.astro';
                         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
                     </div>
                     <h3 class="text-h3" style="margin-bottom: 8px;">WhatsApp & CRM Sync</h3>
-                    <p class="text-body" style="font-size: 0.85rem; margin-bottom: 12px;">Inquiries qualify on WhatsApp in &lt;3s and sync straight to HighLevel, Zoho, or HubSpot.</p>
+                    <p class="text-body" style="font-size: 0.85rem; margin-bottom: 12px;">Inquiries are answered and qualified on WhatsApp within seconds, then synced to HighLevel, Zoho, or HubSpot.</p>
                     <div style="display: flex; gap: 4px;">
                         <span style="padding: 2px 6px; border: 1px solid var(--gray-dark); border-radius: 4px; font-size: 0.7rem; font-family: monospace;">WA_API</span>
                         <span style="padding: 2px 6px; border: 1px solid var(--gray-dark); border-radius: 4px; font-size: 0.7rem; font-family: monospace;">SYNCED</span>
@@ -49,19 +84,19 @@ import CaseStudyProof from '../../components/CaseStudyProof.astro';
                 </div>
 
                 <div class="ui-card card-3">
-                    <svg class="doodle-arrow" role="img" aria-label="Annotation: You save 20+ hours a week" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="doodle-arrow" role="img" aria-label="Annotation: no more manual keying" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M10 50 C 50 10, 150 10, 190 50" stroke="#050505" stroke-width="4" stroke-linecap="round"></path>
                         <path d="M170 30 L 195 55 L 160 70" stroke="#050505" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <text x="60" y="20" font-family="'Gloria Hallelujah', cursive, sans-serif" font-size="18" fill="#050505" transform="rotate(-10 60 20)">You save 20+ hrs/wk!</text>
+                        <text x="60" y="20" font-family="'Gloria Hallelujah', cursive, sans-serif" font-size="18" fill="#050505" transform="rotate(-10 60 20)">No more manual keying!</text>
                     </svg>
 
                     <div class="card-header">
-                        <span class="label-micro">Output: Reconciliation</span>
+                        <span class="label-micro">Output: MyInvois</span>
                     </div>
-                    <h3 class="text-h3" style="margin-bottom: 8px;">Reconciliation</h3>
+                    <h3 class="text-h3" style="margin-bottom: 8px;">Validated e-invoice</h3>
                     <div style="display: flex; align-items: baseline; gap: 8px;">
-                        <span style="font-size: 2.5rem; font-weight: 900; letter-spacing: -0.05em;">RM 0.00</span>
-                        <span class="label-micro">Discrepancy</span>
+                        <span style="font-size: 2.5rem; font-weight: 900; letter-spacing: -0.05em;">UIN</span>
+                        <span class="label-micro">+ QR written back</span>
                     </div>
                     <a href="/my/lhdn-myinvois-automation" class="btn btn-solid" style="width: 100%; margin-top: 16px; padding: 0.5rem; font-size: 0.85rem;">Explore MyInvois</a>
                 </div>
@@ -135,24 +170,24 @@ import CaseStudyProof from '../../components/CaseStudyProof.astro';
     <section class="density-section density-section--gray">
         <div class="container">
             <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
-                <h2 class="text-h2">What this should improve.</h2>
-                <p class="text-body-lg">Outcomes Malaysian SMEs see once the system is in place.</p>
+                <h2 class="text-h2">What we have shipped.</h2>
+                <p class="text-body-lg">Real systems, running for clients today.</p>
             </div>
             <div class="outcome-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); background-color: var(--white);">
                 <div class="stat-cell">
-                    <span class="stat-figure">40%</span>
-                    <span class="stat-label">Fewer no-shows on booked appointments</span>
-                    <span class="stat-source">After-hours follow-up automation</span>
+                    <span class="stat-figure">4</span>
+                    <span class="stat-label">Clinic branches on one connected system</span>
+                    <span class="stat-source">Yap Chan Kor, Malaysia</span>
                 </div>
                 <div class="stat-cell">
-                    <span class="stat-figure"><mark>20+</mark></span>
-                    <span class="stat-label">Hours/week given back to the team</span>
-                    <span class="stat-source">Lead capture, CRM sync, routing</span>
+                    <span class="stat-figure"><mark>3</mark></span>
+                    <span class="stat-label">Languages in one WhatsApp booking assistant</span>
+                    <span class="stat-source">English, Bahasa Malaysia, Mandarin</span>
                 </div>
                 <div class="stat-cell">
-                    <span class="stat-figure">&lt;3s</span>
-                    <span class="stat-label">Response time on inbound inquiries</span>
-                    <span class="stat-source">WhatsApp, web chat, forms</span>
+                    <span class="stat-figure">10</span>
+                    <span class="stat-label">Make.com scenarios running a demo-to-trial funnel</span>
+                    <span class="stat-source">Genera Software, UK</span>
                 </div>
             </div>
         </div>
@@ -198,4 +233,29 @@ import CaseStudyProof from '../../components/CaseStudyProof.astro';
         </div>
     </section>
     <CaseStudyProof slugs={['yap-chan-kor', 'raci-kenya', 'accounting-back-office']} label="Proof, not promises" heading="Systems we have built and shipped" />
+
+    <section class="density-section density-section--gray" aria-labelledby="home-faq-heading">
+        <div class="container">
+            <div class="section-header">
+                <span class="label-micro">About Autoflow</span>
+                <h2 id="home-faq-heading" class="text-h2" style="margin-top: 1rem; max-width: 24ch;">AI automation agency in Malaysia, since 2021</h2>
+                <p class="text-body-lg" style="margin-top: 1.5rem; max-width: 760px;">Based in Kuala Lumpur, we build automation that runs on your own accounts, price it in RM before work starts, and stay on to keep it working. See <a href="/my/pricing" class="home-link">pricing</a>, <a href="/case-studies" class="home-link">case studies</a> or <a href="/my/about" class="home-link">who we are</a>.</p>
+            </div>
+            <div class="home-faq-grid">
+                {faqs.map((faq) => (
+                    <div class="home-faq">
+                        <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+                        <p class="text-body">{faq.answer}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
 </BaseLayout>
+
+<style>
+    .home-faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    @media (min-width: 900px) { .home-faq-grid { grid-template-columns: repeat(3, 1fr); } }
+    .home-faq { border: 2px solid var(--black); padding: 2rem; background: var(--white); }
+    .home-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+</style>
