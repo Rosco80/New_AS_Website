@@ -1,49 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-// Proof-first: real client builds only. Each card links to a full case study.
-// Chips describe delivered scope, not unmeasured business metrics.
-const cases = [
-    {
-        slug: "yap-chan-kor",
-        tag: "Sistem Klinik",
-        client: "Yap Chan Kor (MY)",
-        headline: "Menggantikan perisian klinik siap-pakai dengan sistem milik klinik sendiri.",
-        image: "/case-studies/yap-chan-kor/patient-guide-en.png",
-        points: ["4 cawangan", "Web + apl klinik", "EN / MS / ZH", "Sedia e-invois"]
-    },
-    {
-        slug: "raci-kenya",
-        tag: "Platform Operasi",
-        client: "Rent A Car in Kenya (KE)",
-        headline: "Laman tempahan lima bahasa dan platform operasi yang menguruskan armada.",
-        image: "/case-studies/raci-kenya/landing-hero-mobile.png",
-        points: ["Laman tempahan + pejabat belakang", "5 bahasa", "M-Pesa + kad", "Sebut harga ke invois"]
-    },
-    {
-        slug: "stem-agro",
-        tag: "Perisikan Ladang",
-        client: "STEM Agro",
-        headline: "Platform perisikan ladang yang mengira perosak dan memberitahu pengurus langkah seterusnya.",
-        image: "/case-studies/stem-agro/scout-rounds-synced.png",
-        points: ["Tangkap hingga cadang", "CV + semakan manusia", "Berbilang penyewa", "M1 + M2 diterima"]
-    },
-    {
-        slug: "genera",
-        tag: "Automasi Pertumbuhan",
-        client: "Genera Software (UK)",
-        headline: "Enjin demo-ke-percubaan yang membuat susulan sendiri dan berhenti sebaik pengguna mendaftar.",
-        image: "/case-studies/genera/make-intake.png",
-        points: ["Demo ke percubaan", "10 senario Make", "15 e-mel onboarding", "Pencetus peristiwa produk"]
-    },
-    {
-        slug: "accounting-back-office",
-        tag: "Automasi Pejabat Belakang",
-        client: "Firma perakaunan (IT)",
-        headline: "Pejabat belakang perakaunan yang membaca dokumen, memfailkannya, dan mengingatkan pelanggan tepat pada masanya.",
-        image: "/case-studies/accounting-back-office/f24-extraction.png",
-        points: ["Saluran borang cukai", "Peringatan pelanggan", "2 orang kurang diperlukan", "35% kurang ralat"]
-    }
-];
+// Proof-first: real client builds only. Cards come from src/data/caseStudyCards.ts.
+import { caseStudyCardsMs, caseStudyRange } from '../../data/caseStudyCards';
+const cases = caseStudyCardsMs();
 ---
 
 <BaseLayout title="Kajian Kes">
@@ -52,7 +11,7 @@ const cases = [
             <h1 class="header-title">
                 PENGGUNAAN <br>
                 <span class="graphic-box">TERBUKTI</span> <br>
-                <span class="graphic-box fill">HASIL // 01-05</span>
+                <span class="graphic-box fill">HASIL // {caseStudyRange}</span>
             </h1>
             <p style="max-width: 550px; font-size: 1.35rem; font-weight: 500; line-height: 1.5;">
                 Sistem sebenar, dibina dan dihantar untuk perniagaan sebenar. Setiap satu boleh dibuka dan dibaca, bukan sekadar slaid. Klik mana-mana kad untuk kisah penuh.

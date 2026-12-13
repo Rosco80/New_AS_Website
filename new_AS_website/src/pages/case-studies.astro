@@ -1,57 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-// Proof-first: real client builds only. Each card links to a full case study.
-// Chips describe delivered scope, not unmeasured business metrics.
-const cases = [
-    {
-        slug: "yap-chan-kor",
-        tag: "Clinic Systems",
-        client: "Yap Chan Kor (MY)",
-        headline: "Replacing an off-the-shelf clinic SaaS with a system the clinic owns.",
-        image: "/case-studies/yap-chan-kor/patient-guide-en.png",
-        points: ["4 branches", "Web + clinic app", "EN / MS / ZH", "e-invoicing ready"]
-    },
-    {
-        slug: "raci-kenya",
-        tag: "Operations Platform",
-        client: "Rent A Car in Kenya (KE)",
-        headline: "A five-language booking site and the ops platform that runs the fleet.",
-        image: "/case-studies/raci-kenya/landing-hero-mobile.png",
-        points: ["Booking site + back office", "5 languages", "M-Pesa + card", "Quote to invoice"]
-    },
-    {
-        slug: "stem-agro",
-        tag: "Farm Intelligence",
-        client: "STEM Agro",
-        headline: "A farm-intelligence platform that counts pests and tells managers what to do next.",
-        image: "/case-studies/stem-agro/scout-rounds-synced.png",
-        points: ["Capture to recommend", "CV + human review", "Multi-tenant", "M1 + M2 accepted"]
-    },
-    {
-        slug: "genera",
-        tag: "Growth Automation",
-        client: "Genera Software (UK)",
-        headline: "A demo-to-trial engine that follows up on its own and stops the moment someone signs up.",
-        image: "/case-studies/genera/make-intake.png",
-        points: ["Demo to trial", "10 Make scenarios", "15-email onboarding", "Product-event triggers"]
-    },
-    {
-        slug: "accounting-back-office",
-        tag: "Back-Office Automation",
-        client: "Accounting practice (IT)",
-        headline: "An accounting back office that reads the paperwork, files it, and reminds clients on time.",
-        image: "/case-studies/accounting-back-office/f24-extraction.png",
-        points: ["Tax-form pipeline", "Client reminders", "2 fewer people needed", "35% fewer errors"]
-    },
-    {
-        slug: "compressor-diagnostics",
-        tag: "Industrial AI Diagnostics",
-        client: "Condition monitoring team (US)",
-        headline: "Valve-leak diagnostics for reciprocating compressors in under two minutes instead of hours.",
-        image: "",
-        points: ["Windrock WRPM + XML", "Physics-first detection", "93% on known leaks", "Under 2 min per machine"]
-    }
-];
+// Proof-first: real client builds only. Cards come from src/data/caseStudyCards.ts.
+import { caseStudyCards, caseStudyRange } from '../data/caseStudyCards';
+const cases = caseStudyCards;
 ---
 
 <BaseLayout title="Case Studies">
@@ -60,7 +11,7 @@ const cases = [
             <h1 class="header-title">
                 PROVEN <br>
                 <span class="graphic-box">DEPLOYMENTS</span> <br>
-                <span class="graphic-box fill">RESULTS // 01-05</span>
+                <span class="graphic-box fill">RESULTS // {caseStudyRange}</span>
             </h1>
             <p style="max-width: 550px; font-size: 1.35rem; font-weight: 500; line-height: 1.5;">
                 Real systems, built and shipped for real businesses. Each one is a full build you can open and read, not a slide. Click any card for the whole story.
