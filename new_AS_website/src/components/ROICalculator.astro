@@ -18,7 +18,7 @@ const auditHref = currentPath.startsWith('/my')
   <!-- HERO -->
   <section class="hero-section" aria-label="Tool introduction">
     <div class="hero-inner">
-        <div class="hero-badge">FREE TOOL &mdash; NO EMAIL REQUIRED</div>
+        <div class="hero-badge">FREE TOOL · NO EMAIL REQUIRED</div>
         <h1 class="hero-h1">SEE YOUR <span>AUTOMATION ROI</span><br>IN 60 SECONDS</h1>
         <p class="hero-sub">ENTER YOUR NUMBERS. GET YOUR REAL PAYBACK PROJECTION.</p>
         <div class="hero-body">
@@ -352,8 +352,44 @@ const auditHref = currentPath.startsWith('/my')
           First, we derive your baseline hourly labor cost by dividing gross monthly salary by <strong>160 working hours</strong>, then multiply by weekly manual hours across 52 weeks. Next, we apply three adjustable efficiency drivers: direct <strong>automation efficiency gain</strong> (typically 70%–80% on structured workflows), <strong>error-rework savings</strong> weighted conservatively at 25% of annual labor exposure for reduced manual mistakes, and a <strong>productivity reinvestment factor</strong> representing recovered hours redirected toward revenue-generating sales follow-up or patient retention.
         </p>
         <p>
-          Finally, annual ongoing maintenance retainers are deducted to compute <strong>net annual savings</strong>, and initial build setup investment is divided by monthly net savings to show your true <strong>payback period in months</strong>. Across Malaysian and UK SMEs, focused single-department deployments—such as an <a href="/features/whatsapp-lead-qualifier">Official WhatsApp Lead Qualifier</a> or <a href="/features/lhdn-myinvois-connector">LHDN MyInvois API Connector</a>—typically pay back within <strong>2 to 5 months</strong> and operate at low direct VPS + API usage costs with zero per-seat SaaS markups.
+          Finally, annual ongoing maintenance retainers are deducted to compute <strong>net annual savings</strong>, and initial build setup investment is divided by monthly net savings to show your <strong>payback period in months</strong>. Focused single-department builds, such as a <a href="/features/whatsapp-lead-qualifier">WhatsApp Lead Qualifier</a> or an <a href="/features/lhdn-myinvois-connector">LHDN MyInvois API Connector</a>, run on low direct hosting and API usage costs with no per-seat SaaS markup.
         </p>
+
+        <h3 class="methodology-subtitle">The formula</h3>
+        <div class="methodology-formula" role="group" aria-label="ROI calculator formula">
+          <p><strong>Annual manual labour cost</strong> = staff × (monthly salary ÷ 160) × manual hours per week per person × 52</p>
+          <p><strong>Annual savings</strong> = labour cost × (efficiency gain + error reduction × 0.25 + productivity reinvestment)</p>
+          <p><strong>Net annual savings</strong> = annual savings − (monthly retainer × 12)</p>
+          <p><strong>Payback (months)</strong> = setup cost ÷ (net annual savings ÷ 12)</p>
+          <p><strong>First-year ROI</strong> = net annual savings ÷ setup cost × 100</p>
+        </div>
+
+        <h3 class="methodology-subtitle">Default assumptions</h3>
+        <table class="methodology-table">
+          <caption class="visually-hidden">Default assumptions used by the Autoflow automation ROI calculator</caption>
+          <thead><tr><th scope="col">Assumption</th><th scope="col">Default</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Working hours per month</th><td>160</td><td>40 hours × 4 weeks, used to turn salary into an hourly cost</td></tr>
+            <tr><th scope="row">Weeks per year</th><td>52</td><td>Manual work does not stop for the calendar</td></tr>
+            <tr><th scope="row">Efficiency gain</th><td>70%</td><td>Share of manual time a structured workflow replaces; adjustable 30% to 90%</td></tr>
+            <tr><th scope="row">Error reduction</th><td>40%, weighted at 0.25</td><td>Rework is only part of labour time, so error savings are deliberately discounted</td></tr>
+            <tr><th scope="row">Productivity reinvestment</th><td>5%</td><td>Recovered hours redirected to revenue work; adjustable 0% to 20%</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="methodology-subtitle">Worked example</h3>
+        <p>
+          Two staff earning RM 3,500 a month each spend 10 hours a week on invoice keying. Annual labour cost is 2 × (3,500 ÷ 160) × 10 × 52 = <strong>RM 22,750</strong>. With the defaults, annual savings are RM 19,338. After a RM 540 monthly retainer, net annual savings are <strong>RM 12,858</strong>. On a RM 5,400 setup, payback is just over <strong>5 months</strong> (the calculator rounds up and shows 6) and first-year ROI is <strong>238%</strong>.
+        </p>
+
+        <div class="methodology-cite" id="cite-calculator">
+          <h3 class="methodology-subtitle" style="margin-top: 0;">Cite or link to this calculator</h3>
+          <p>Writing about automation costs, SME productivity or AI adoption? You are welcome to reference this calculator and its methodology. Please link to the page so readers can run their own numbers.</p>
+          <p class="methodology-cite__ref">Autoflow Solutions (2026). <em>Automation ROI Calculator: SME payback and annual savings model.</em> https://autoflow-solutions.com/tools/automation-roi-calculator</p>
+          <label class="methodology-cite__label" for="cite-snippet">HTML link</label>
+          <textarea id="cite-snippet" class="methodology-cite__snippet" readonly rows="2">&lt;a href="https://autoflow-solutions.com/tools/automation-roi-calculator"&gt;Automation ROI Calculator by Autoflow Solutions&lt;/a&gt;</textarea>
+          <button type="button" class="methodology-cite__copy" id="cite-copy-btn">Copy link HTML</button>
+        </div>
       </div>
 
       <div class="methodology-faqs">
@@ -361,11 +397,11 @@ const auditHref = currentPath.startsWith('/my')
         <div class="methodology-faq-list">
           <div class="methodology-faq-item">
             <h4>How long does SME automation take to pay back?</h4>
-            <p>Most fixed-scope SME automation workflows pay back within 2 to 5 months. Workflows recovering 14–25 hours/week across sales or accounts commonly generate 200%+ first-year ROI.</p>
+            <p>Teams replacing 15 to 25 hours a week of manual WhatsApp replies or invoice keying typically recover setup costs within 2 to 4 months. Smaller workloads take longer; run your own numbers above.</p>
           </div>
           <div class="methodology-faq-item">
             <h4>Are OpenAI, WhatsApp Cloud API, and VPS hosting costs included?</h4>
-            <p>Setup and maintenance figures cover build engineering and support. Direct LLM tokens, Meta WhatsApp conversation fees, and hosting run directly on your own accounts (~RM50–RM150/mo) with no SaaS seat markup.</p>
+            <p>Setup and maintenance figures cover build engineering and support. AI usage, Meta WhatsApp message fees and hosting run on your own accounts, typically about RM 100 to RM 450 a month for an SME, with no markup.</p>
           </div>
           <div class="methodology-faq-item">
             <h4>Which workflow should our team automate first?</h4>
@@ -881,4 +917,40 @@ const auditHref = currentPath.startsWith('/my')
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
 })();
+</script>
+
+<style>
+  .methodology-subtitle { font-size: 1.1rem; font-weight: 800; margin: 2rem 0 0.75rem; }
+  .methodology-formula { border: 2px solid #050505; border-left: 8px solid #c4ef17; padding: 1.25rem 1.5rem; background: #fff; font-family: ui-monospace, monospace; font-size: 0.9rem; }
+  .methodology-formula p + p { margin-top: 0.5rem; }
+  .methodology-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .methodology-table th, .methodology-table td { text-align: left; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  .methodology-table thead th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .methodology-cite { margin-top: 2rem; border: 2px solid #050505; padding: 1.5rem; background: #fff; }
+  .methodology-cite__ref { font-size: 0.9rem; word-break: break-word; }
+  .methodology-cite__label { display: block; margin-top: 1rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .methodology-cite__snippet { width: 100%; margin-top: 0.4rem; font-family: ui-monospace, monospace; font-size: 0.8rem; padding: 0.6rem; border: 1px solid #050505; resize: none; }
+  .methodology-cite__copy { margin-top: 0.75rem; padding: 0.6rem 1rem; border: 2px solid #050505; background: #c4ef17; font-weight: 800; cursor: pointer; }
+</style>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('cite-copy-btn');
+    var box = document.getElementById('cite-snippet');
+    if (!btn || !box) return;
+    btn.addEventListener('click', function () {
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy link HTML'; }, 2000);
+        if (window.posthog && typeof window.posthog.capture === 'function') {
+          window.posthog.capture('roi_calc_cite_copy', { landing_page: location.pathname });
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(done, function () { box.select(); });
+      } else {
+        box.select();
+      }
+    });
+  })();
 </script>

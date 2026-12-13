@@ -7,7 +7,7 @@ export const ROI_CALCULATOR_FAQ_SCHEMA = {
       "name": "How long does SME automation take to pay back?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most fixed-scope SME automation workflows pay back their build cost within 2 to 5 months. High-volume workflows such as WhatsApp lead qualification, LHDN MyInvois middleware, and supplier PDF invoice extraction typically recover 14 to 25 staff hours per week, generating 200%+ first-year ROI."
+        "text": "Teams replacing 15 to 25 hours a week of manual work, such as WhatsApp lead replies, LHDN MyInvois preparation or supplier invoice keying, typically recover setup costs within 2 to 4 months. Smaller workloads take longer, so run your own numbers in the calculator."
       }
     },
     {
@@ -15,7 +15,7 @@ export const ROI_CALCULATOR_FAQ_SCHEMA = {
       "name": "How does the Autoflow ROI calculator compute annual net savings?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We calculate hourly loaded cost from monthly gross salary divided by 160 working hours, multiply by weekly manual hours and 52 weeks, apply your efficiency gain percentage (typically 70%–80%), add estimated error-rework savings and productivity reinvestment, and subtract 12 months of ongoing maintenance retainer."
+        "text": "We calculate hourly loaded cost from monthly gross salary divided by 160 working hours, multiply by weekly manual hours and 52 weeks, apply your efficiency gain percentage (default 70%), add error-rework savings (error reduction weighted at 0.25) and productivity reinvestment (default 5%), and subtract 12 months of maintenance retainer. Payback in months is setup cost divided by monthly net savings."
       }
     },
     {
@@ -46,7 +46,7 @@ export const SELF_AUDIT_FAQ_SCHEMA = {
       "name": "What is an AI readiness assessment for SMEs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An AI readiness assessment evaluates where repetitive manual tasks, fragmented software tools, and slow customer response times are costing your business time and margin—scoring readiness across lead response, document admin, CRM hygiene, and exception handling before you spend on custom builds."
+        "text": "An AI readiness assessment evaluates where repetitive manual tasks, fragmented software tools, and slow customer response times are costing your business time and margin, scoring readiness across lead response, document admin, CRM hygiene, and exception handling before you spend on custom builds."
       }
     },
     {
@@ -67,3 +67,19 @@ export const SELF_AUDIT_FAQ_SCHEMA = {
     }
   ]
 };
+
+// WebApplication schema for the ROI calculator pages (link-asset positioning).
+export function roiCalculatorAppSchema(path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Automation ROI Calculator",
+    "url": `https://autoflow-solutions.com${path}`,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (web browser)",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free calculator for SME automation payback, first-year ROI and annual savings, with a published formula and default assumptions.",
+    "creator": { "@id": "https://autoflow-solutions.com/#organization" }
+  };
+}
