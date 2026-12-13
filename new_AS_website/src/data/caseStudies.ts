@@ -326,7 +326,11 @@ export const caseStudies: Record<string, any> = {
     },
     {
       h: 'One click hands the call outcome back to the system',
-      p: 'When a demo call ends, the team gets an email with a Yes and a No button. Yes starts the trial path: an invite, then a personal alert to the team if the prospect still has not registered. No sends a short, no-hard-feelings email with one-click reasons that land in a sheet, then parks the contact for a check-in about three months later.',
+      p: 'When a demo call ends, the host gets an email with a Yes and a No button. Yes starts a timed trial path: if the prospect has not registered two days after the call, they get their trial link; at seven days the team gets an alert to follow up personally; at fourteen days the contact moves to a "not now" list. No waits fifteen minutes in case they sign up straight after the call, then sends a short, no-hard-feelings email with six one-click reasons (price, timing, a missing feature, happy with their current system, a team decision, something else). Each click is logged to a Google Sheet, so Genera can see what actually stops people, and the contact is parked for one check-in about three months later.',
+    },
+    {
+      h: 'Register anywhere and the chasing stops',
+      p: 'A prospect can register on the call, from any email, or straight from the website. Every timed step checks registration before it sends, so the moment someone signs up they leave the demo journey and start onboarding, and nobody who has already said yes gets another reminder.',
     },
     {
       h: 'Failure paths designed in, not discovered later',
@@ -336,7 +340,7 @@ export const caseStudies: Record<string, any> = {
   deliverables: [
     'Application intake: the website form creates the Brevo contact with its segment flags and a deal on a seven-stage sales pipeline, then sends a welcome email with a paragraph written by Claude from the prospect’s own biggest challenge and a pre-filled booking link.',
     'Booking follow-up: a Cal.com booking updates the contact and the deal and stops the reminders. Prospects who have not booked get one 24-hour reminder, then Day 3 and Day 7 emails, then move to a longer-term list.',
-    'A post-call decision layer: a one-click Yes/No email to the team when a demo ends, a staged trial-invite path with a personal alert if a "yes" never registers, and a polite exit path that logs the reason to a Google Sheet.',
+    'A post-call decision layer: a one-click Yes/No email to the host when a demo ends. Yes: trial link at two days, a personal-follow-up alert to the team at seven days, and a move to "not now" at fourteen days if the prospect still has not registered. No: a polite exit email after fifteen minutes with six one-click reasons, each logged to a Google Sheet.',
     'Trial registration: sign-ups from the Genera app land in Brevo, start onboarding, and stamp a 30-day trial end date that the emails count down to.',
     'A 15-email, 31-day onboarding sequence split into four setup paths (team or solo, with or without collections), each opening with its matching setup guide attached.',
     'Product-event tracking: four in-app actions feed Brevo and drive payment and first-booking rescue emails, plus an end-of-trial checklist that only shows what is left.',
