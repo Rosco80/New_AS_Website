@@ -2,127 +2,276 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyProof from '../../components/CaseStudyProof.astro';
 
-const title = "Healthcare Automation Malaysia — AI for Clinics & Medical Practices";
-const description = "Automate appointment booking, patient follow-ups, and admin workflows for Malaysian clinics and healthcare providers. PDPA-compliant AI implementation. Free audit.";
+// Clinic hub for Malaysia. Proof = Yap Chan Kor (live, four branches). Capabilities listed
+// here are ones running in that build; no invented clinics, metrics or PMS integrations.
+// Custom clinic systems are quoted per project. No em dashes.
+const UPDATED = 'December 2026';
+
+const builds = [
+  { title: 'WhatsApp booking assistant', body: 'Patients book, reschedule or cancel on WhatsApp. The assistant searches free slots by branch and therapist, books into your system, and confirms in the same chat.' },
+  { title: 'Reminders that handle replies', body: 'Appointment reminders go out automatically, and the reply is acted on: a confirmation is recorded against the booking, and a request for another time is passed to the team to rebook.' },
+  { title: 'Ad leads that become patients', body: 'Enquiries from Google and Meta ads are answered within seconds and tagged to the campaign that brought them in, so the clinic can see which ad produced which patient.' },
+  { title: 'Voice notes, photos and three languages', body: 'Patients send voice notes and photos as often as text. The assistant handles them, and answers in English, Bahasa Malaysia or Mandarin.' },
+  { title: 'Handover to your front desk', body: 'Anything clinical, sensitive or unclear is passed to a named person on your team with the conversation attached. The assistant never diagnoses.' },
+  { title: 'Clinic CRM and e-invoicing', body: 'Where off-the-shelf software no longer fits, a custom clinic system: patient records, treatment plans, collections, multi-branch reporting and LHDN e-invoicing.' },
+];
+
+const routes = [
+  {
+    title: 'Connect your current clinic system',
+    when: 'Your practice management system works for you and has an API, a calendar or a reliable export.',
+    what: 'We add WhatsApp booking, reminders and follow-up on top and write bookings back into it. Fastest and cheapest route.',
+  },
+  {
+    title: 'Replace it with a custom clinic system',
+    when: 'You run several branches, your software cannot be connected to, or you cannot see which marketing brings in patients.',
+    what: 'We build a clinic CRM around how you actually work, migrate your data, and connect booking, marketing and invoicing to it. This is what we built for Yap Chan Kor.',
+  },
+];
+
+const safeguards = [
+  'The chat assistant reads and writes patient data only through a small set of locked-down server functions, never the database directly.',
+  'Looking up a returning patient needs both their phone number and full name, and stored details are never read back in the chat, so nobody can fish for who is a patient.',
+  'Answers come from content your clinic approves. Clinical questions go to your staff.',
+  'Each workflow collects only the data it needs, and everything runs on accounts in your clinic\'s name.',
+];
+
+const faqs = [
+  {
+    question: 'How much does clinic automation cost in Malaysia?',
+    answer: 'Our fixed-scope Clinic Patient Intake & Appointment AI starts from RM 3,000, with typical delivery in 7 to 14 days. A managed clinic package with booking, reminders and AI agents starts from RM 6,000 setup plus RM 600 a month. Custom clinic systems for multi-branch practices are quoted per project after a free audit.'
+  },
+  {
+    question: 'Can it work with our existing clinic software?',
+    answer: 'Often, yes. If your system has an API, a shared calendar or a dependable export, we connect booking and reminders to it. If it cannot be connected to, we will say so, and a custom clinic system may be the better route.'
+  },
+  {
+    question: 'Can patients book in Bahasa Malaysia and Mandarin?',
+    answer: 'Yes. The system we run for Yap Chan Kor works in English, Bahasa Malaysia and Mandarin across the chatbot, the patient guides and the CRM, including voice notes.'
+  },
+  {
+    question: 'Is patient data handled in line with PDPA?',
+    answer: 'We design for it: data access is restricted to specific server functions, returning-patient checks never reveal stored details, each workflow collects the minimum it needs, and all accounts are in your clinic\'s name. Your clinic remains the data user under PDPA, so your consent notices and policies still matter.'
+  },
+  {
+    question: 'Does the AI give medical advice?',
+    answer: 'No. It handles bookings, reminders, directions and general questions from content your clinic has approved. Anything clinical is handed to your staff.'
+  },
+  {
+    question: 'Can it handle several branches?',
+    answer: 'Yes. Slot search, therapists, reporting and collections can all be split by branch. The Yap Chan Kor system runs four branches from one CRM.'
+  },
+];
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Malaysia Private Healthcare & Clinic Automation",
-  "description": "MOH-compliant patient journey automation, AI reception, and admin workflows for Malaysian medical practices.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Autoflow Solutions"
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "MY"
-  },
-  "serviceType": "Healthcare AI Automation"
+  "@id": "https://autoflow-solutions.com/my/healthcare-automation#service",
+  "name": "Clinic automation Malaysia",
+  "serviceType": "Healthcare practice automation",
+  "description": "WhatsApp booking, reminders, lead follow-up and custom clinic systems for private clinics in Malaysia, in English, Bahasa Malaysia and Mandarin.",
+  "url": "https://autoflow-solutions.com/my/healthcare-automation",
+  "provider": { "@id": "https://autoflow-solutions.com/#organization" },
+  "areaServed": { "@type": "Country", "name": "MY" },
+  "offers": { "@type": "Offer", "price": "3000", "priceCurrency": "MYR", "description": "Clinic intake and appointment AI from RM 3,000; managed package from RM 6,000 setup + RM 600/month" }
 };
 
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Are your systems PDPA compliant?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We build healthcare automation with PDPA compliance as a baseline requirement, not an afterthought."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can the appointment booking AI handle Bahasa Malaysia and Mandarin?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We deploy multilingual AI for clinics serving Malay, English, and Mandarin-speaking patients."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How quickly can a clinic go live?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Appointment automation and patient follow-up flows typically go live in 3–5 weeks."
-      }
-    }
-  ]
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
 };
-
-const schemaData = [serviceSchema, faqSchema];
 ---
 
-<BaseLayout title={title} description={description} schemaData={schemaData}>
-    <header class="hero" style="min-height: 80vh;">
-        <div class="hero-left">
-            <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 8px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">Vertical Focus: Healthcare</span>
-            <h1 class="text-display">PRIVATE CLINIC<br>AUTOMATION.</h1>
-            <h2 class="text-h2" style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--black); line-height: 1.2;">AI Automation for Healthcare Providers and Clinics in Malaysia</h2>
-            <p class="text-body-lg" style="margin-bottom: 2.5rem;">We help Malaysian private medical practices, dental clinics, and aesthetic specialists reduce no-shows and automate patient administration.</p>
-            <div class="hero-btns" style="display: flex; gap: 1rem;">
-                <a href="/my/services#request" class="btn btn-solid">Request a Clinic Audit (RM)</a>
-                <a href="/my/ai-self-audit" class="btn btn-neon">Free AI Self Audit</a>
-            </div>
+<BaseLayout
+  title="Clinic Automation Malaysia: WhatsApp Booking and Clinic Systems"
+  description="WhatsApp booking, reminders and custom clinic systems for Malaysian clinics, in English, BM and Mandarin. Live across four branches. From RM 3,000."
+  schemaData={[serviceSchema, faqSchema]}
+>
+  <header class="hero" style="min-height: 80vh;">
+    <div class="hero-left">
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 8px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">MALAYSIA // CLINICS · UPDATED {UPDATED.toUpperCase()}</span>
+      <h1 class="text-display">CLINIC<br />AUTOMATION.</h1>
+      <p class="text-h2" style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--black); line-height: 1.2;">WhatsApp booking, reminders and clinic systems for private clinics in Malaysia</p>
+      <p class="text-body-lg" style="margin-bottom: 2.5rem;">We build the booking and admin automation clinics need, and custom clinic systems when off-the-shelf software stops fitting. Our system for Yap Chan Kor runs four branches in three languages: patients book on WhatsApp, reminders handle replies, and every booking is tied back to the ad that brought it in.</p>
+      <div class="hero-btns" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/my/ai-self-audit" class="btn btn-solid">Free AI Self-Audit</a>
+        <a href="/my/consultation" class="btn btn-outline">Book a discovery call</a>
+      </div>
+    </div>
+    <div class="hero-right" style="background-color: #fafafa;">
+      <div style="padding: 3rem; width: 100%;">
+        <div class="ui-card hc-card">
+          <div class="card-header"><span class="label-micro">PATIENT_JOURNEY // HOW IT RUNS</span></div>
+          <ol class="hc-flow">
+            <li>Patient messages on WhatsApp (EN / BM / 中文)</li>
+            <li>Answer from clinic-approved content</li>
+            <li>Free slots by branch and therapist</li>
+            <li>Booking written to the clinic system</li>
+            <li>Reminder sent; the reply is recorded</li>
+            <li>Clinical questions go to your team</li>
+          </ol>
+          <p class="label-micro" style="color: var(--gray-dark);">Live at a four-branch clinic chain</p>
         </div>
-        <div class="hero-right" style="background-color: #f0f7ff;">
-            <div style="padding: 3rem; width: 100%;">
-                <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 20px 20px 0 var(--black); background: #fff;">
-                    <div class="card-header">
-                        <span class="label-micro">PATIENT_JOURNEY_AI_MY</span>
-                        <span class="status" style="display: inline-block; width: 8px; height: 8px; background: #4287f5; border-radius: 50%;"></span>
-                    </div>
-                    <div style="margin: 1.5rem 0;">
-                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
-                            <div style="width: 40px; height: 40px; background: #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center;">👤</div>
-                            <div>
-                                <p style="font-size: 0.8rem; font-weight: 700;">New Inquiry: KL Aesthetic Center</p>
-                                <p class="label-micro" style="color: var(--gray-dark);">Type: Slot Confirmation</p>
-                            </div>
-                        </div>
-                        <div style="padding: 1rem; border-left: 3px solid var(--neon); background: #f9f9f9; border-radius: 0 4px 4px 0;">
-                            <p style="font-size: 0.85rem; font-style: italic;">"AI Agent: Hello! We have slots this Wednesday at 3pm at the Bangsar branch. Should I book it?"</p>
-                        </div>
-                    </div>
-                    <p class="label-micro" style="color: var(--gray-dark);">✓ Slot Booked in Plato API • WhatsApp Confirmation Sent</p>
-                </div>
-            </div>
-        </div>
-    </header>
+      </div>
+    </div>
+  </header>
 
-    <section class="density-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="label-micro">The Trust Factor</span>
-                <h2 class="text-display" style="margin-top: 1rem;">MOH READY<br>BY DESIGN.</h2>
-                <p class="text-body-lg" style="margin-top: 1.5rem;">Malaysian healthcare is strictly regulated by the Ministry of Health (MOH). We build automation that supports your administrative load without replacing clinical judgement.</p>
-            </div>
-            
-            <div class="blueprint-grid">
-                <div class="blueprint-cell">
-                    <span class="cell-id">01</span>
-                    <h3 class="text-h3">Admin & Pre-Care</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Automated digital registration forms, PDPA consent captures, and medical history syncing with your PMS (Plato, Kreloses).</p>
-                </div>
-                <div class="blueprint-cell">
-                    <span class="cell-id">02</span>
-                    <h3 class="text-h3">24/7 AI Reception</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Context-aware WhatsApp and voice agents that handle bookings and FAQs in English, BM, and Mandarin.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <span class="cell-id">03</span>
-                    <h3 class="text-h3">PDPA Compliance</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Ensuring all patient data collection and automated follow-ups are fully compliant with Malaysia's Personal Data Protection Act.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <span class="cell-id">04</span>
-                    <h3 class="text-h3">Follow-up Care</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Automated aftercare instructions, feedback surveys, and re-booking reminders via WhatsApp/SMS integration.</p>
-                </div>
-            </div>
+  <section class="density-section" aria-labelledby="hc-answer-heading">
+    <div class="container">
+      <div class="hc-answer">
+        <span class="label-micro">Quick answer</span>
+        <h2 id="hc-answer-heading" class="text-h3" style="margin-top: 0.75rem;">What clinic automation looks like, and what it costs</h2>
+        <p class="text-body-lg" style="margin-top: 1rem;">Most clinics start with WhatsApp booking and reminders on top of the system they already use: from RM 3,000, live in 7 to 14 days. Clinics that want booking, reminders and AI agents managed for them start at RM 6,000 setup plus RM 600 a month. Multi-branch practices that need their own clinic system get a custom build, quoted per project.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="hc-build-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">What we build</span>
+        <h2 id="hc-build-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Automation that runs in a real clinic</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Everything below runs in production at Yap Chan Kor today.</p>
+      </div>
+      <div class="blueprint-grid hc-grid-3">
+        {builds.map((b, i) => (
+          <div class="blueprint-cell">
+            <span class="cell-id">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-h3">{b.title}</h3>
+            <p class="text-body" style="margin-top: 1rem;">{b.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="hc-routes-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Two routes</span>
+        <h2 id="hc-routes-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">Connect your clinic system, or replace it</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Most clinics should not replace software that works. We will tell you which route fits before you spend anything.</p>
+      </div>
+      <div class="hc-card-grid">
+        {routes.map((r) => (
+          <div class="hc-box">
+            <h3 class="text-h3">{r.title}</h3>
+            <p class="text-body" style="margin-top: 1rem;"><strong>When:</strong> {r.when}</p>
+            <p class="text-body" style="margin-top: 0.75rem;"><strong>What happens:</strong> {r.what}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="hc-data-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Patient data</span>
+        <h2 id="hc-data-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">How patient data is protected</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">A chatbot connected to patient records is only acceptable if it cannot leak them. These are the rules built into our clinic work:</p>
+      </div>
+      <ul class="hc-list">
+        {safeguards.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CaseStudyProof
+    slugs={['yap-chan-kor']}
+    label="Clinic system in production"
+    heading="One connected clinic system, live across four branches"
+    intro="Yap Chan Kor runs patient bookings, WhatsApp conversations, treatment plans, collections and e-invoicing on a custom system we designed and built, with every booking tied back to the campaign that produced it."
+  />
+
+  <section class="density-section density-section--gray" aria-labelledby="hc-price-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Pricing</span>
+        <h2 id="hc-price-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">What clinic automation costs</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Setup is fixed in writing before work starts. WhatsApp messaging and AI usage are billed to your clinic's own accounts, with no markup.</p>
+      </div>
+      <div class="hc-card-grid hc-card-grid--3">
+        <a href="/features/clinic-patient-intake-ai" class="hc-box hc-box--link">
+          <span class="label-micro">Fixed-scope add-on</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">From RM 3,000</p>
+          <p class="text-body" style="margin-top: 0.75rem;">Clinic Patient Intake & Appointment AI: WhatsApp booking, intake forms and reminders. Typical delivery 7 to 14 days.</p>
+        </a>
+        <a href="/my/pricing" class="hc-box hc-box--link">
+          <span class="label-micro">Managed package</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">RM 6,000 setup + RM 600/month</p>
+          <p class="text-body" style="margin-top: 0.75rem;">Clinic OS & AI Digital Workers: booking, reminders, multi-branch routing and AI agents, monitored and maintained.</p>
+        </a>
+        <div class="hc-box">
+          <span class="label-micro">Custom clinic system</span>
+          <p class="text-h3" style="margin-top: 0.75rem;">Quoted per project</p>
+          <p class="text-body" style="margin-top: 0.75rem;">A clinic CRM built around your practice, with data migration, attribution and e-invoicing. Scoped after the free audit.</p>
         </div>
-    </section>
-    <CaseStudyProof slugs={['yap-chan-kor']} label="Clinic system in production" heading="One connected clinic system, live across four branches" intro="Yap Chan Kor runs patient bookings, WhatsApp conversations, treatment plans and e-invoicing on a custom system we designed and built." />
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section" aria-labelledby="hc-faq-heading">
+    <div class="container">
+      <h2 id="hc-faq-heading" class="text-h2" style="margin-bottom: 2rem;">Clinic automation FAQ</h2>
+      <div class="hc-card-grid hc-card-grid--3">
+        {faqs.map((faq) => (
+          <div class="hc-box">
+            <h3 class="text-h3" style="margin-bottom: 0.75rem;">{faq.question}</h3>
+            <p class="text-body">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+      <div style="margin-top: 3rem;">
+        <span class="label-micro">Related</span>
+        <ul class="hc-related">
+          <li><a href="/case-studies/yap-chan-kor">Yap Chan Kor case study</a></li>
+          <li><a href="/my/whatsapp-automation">WhatsApp AI automation</a></li>
+          <li><a href="/blog/clinic-appointment-automation-malaysia">Reducing clinic no-shows</a></li>
+          <li><a href="/my/lhdn-myinvois-automation">LHDN MyInvois integration</a></li>
+          <li><a href="/my/pricing">Pricing in RM</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hc-card { position: relative; width: 100%; transform: none; box-shadow: 20px 20px 0 var(--black); background: #fff; }
+  .hc-flow { margin: 1.25rem 0; padding: 0; list-style: none; counter-reset: hc; }
+  .hc-flow li {
+    counter-increment: hc;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.55rem 0.75rem;
+    background: #f4f4f4;
+    border-left: 2px solid var(--neon);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .hc-flow li + li { margin-top: 0.5rem; }
+  .hc-flow li::before { content: counter(hc, decimal-leading-zero); font-family: monospace; font-size: 0.75rem; color: var(--gray-dark); }
+  .hc-answer { border: 2px solid var(--black); border-left: 8px solid var(--neon); padding: 2rem; max-width: 880px; }
+  .hc-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  @media (min-width: 900px) {
+    .hc-card-grid { grid-template-columns: repeat(2, 1fr); }
+    .hc-card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .hc-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .hc-grid-3 > .blueprint-cell:nth-child(-n + 3) { border-bottom: 1px solid var(--gray-light); }
+    .hc-grid-3 > .blueprint-cell:nth-child(3n) { border-right: none; }
+  }
+  .hc-box { display: block; border: 2px solid var(--black); padding: 2rem; background: var(--white); color: inherit; }
+  .hc-box--link { text-decoration: none; }
+  .hc-box--link:hover { background: #fafafa; }
+  .hc-list { max-width: 880px; margin: 0; padding-left: 1.25rem; }
+  .hc-list li { font-size: 1.05rem; line-height: 1.6; }
+  .hc-list li + li { margin-top: 0.75rem; }
+  .hc-related { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+  .hc-related a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+</style>
