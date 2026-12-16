@@ -1,0 +1,41 @@
+---
+// WhatsApp Business Platform section for the privacy policy pages.
+// Meta shows the app's privacy URL to clients during Embedded Signup and uses
+// /privacy#whatsapp as the app's data deletion URL, so keep the id stable.
+interface Props {
+    lang?: 'en' | 'ms';
+    region?: 'global' | 'uk';
+}
+
+const { lang = 'en', region = 'global' } = Astro.props;
+---
+
+{lang === 'ms' ? (
+    <section id="whatsapp">
+        <h2>Perkhidmatan WhatsApp Business Platform</h2>
+        <p>Apabila sesebuah perniagaan melantik Autoflow Solutions untuk mengautomasikan akaun WhatsApp mereka, kami memproses data pelanggan perniagaan itu bagi pihak mereka. Perniagaan tersebut yang menentukan data apa yang dikumpul dan tujuannya.</p>
+        <p><strong>Data yang kami proses:</strong> nama profil WhatsApp, nombor telefon, kandungan mesej, media yang dihantar oleh pelanggan, dan ringkasan perbualan yang dihasilkan oleh ejen AI Meta.</p>
+        <p><strong>Tujuan:</strong> hanya untuk menjalankan perkhidmatan yang diminta oleh perniagaan tersebut, iaitu menghala mesej masuk, memaklumkan kakitangan perniagaan, menghantar balasan yang ditulis oleh kakitangan mereka, dan mengembalikan perbualan kepada ejen AI.</p>
+        <p><strong>Dengan siapa kami berkongsi:</strong> Meta Platforms (WhatsApp Business Platform), platform automasi yang menjalankan aliran kerja (n8n yang kami kendalikan sendiri, atau Make.com), dan alat yang dipilih oleh perniagaan untuk makluman kakitangan (contohnya Telegram).</p>
+        <p><strong>Apa yang kami tidak lakukan:</strong> kami tidak menjual data ini, tidak menggunakannya untuk pengiklanan, dan tidak menggunakannya untuk melatih model AI.</p>
+        <p><strong>Tempoh simpanan:</strong> kami menyimpan log aliran kerja hanya selama yang diperlukan untuk menjalankan dan menyelesaikan masalah perkhidmatan. Apabila sesebuah perniagaan memutuskan sambungan akaun WhatsApp mereka daripada aplikasi kami, kami memadam data mereka dalam tempoh 30 hari.</p>
+        <p><strong>Memadam data anda:</strong> emel <a href="mailto:info@autoflow-solutions.com">info@autoflow-solutions.com</a> dengan nombor WhatsApp yang berkenaan. Kami akan memadam data tersebut dalam tempoh 30 hari dan mengesahkan apabila selesai. Jika anda pelanggan kepada salah satu klien kami, anda juga boleh membuat permintaan terus kepada perniagaan tersebut.</p>
+        <p>Kami mengendalikan data peribadi selaras dengan Akta Perlindungan Data Peribadi 2010 Malaysia.</p>
+    </section>
+) : (
+    <section id="whatsapp">
+        <h2>WhatsApp Business Platform Services</h2>
+        <p>When a business hires Autoflow Solutions to automate its WhatsApp account, we process its customers' data on the business's behalf. That business decides what data is collected and why.</p>
+        <p><strong>What we process:</strong> WhatsApp profile names, phone numbers, message content, media the customer sends, and conversation summaries produced by Meta's AI agent.</p>
+        <p><strong>Why:</strong> only to run the service the business asked for. That means routing incoming messages, alerting the business's staff, sending the replies their staff write, and handing conversations back to the AI agent.</p>
+        <p><strong>Who we share it with:</strong> Meta Platforms (WhatsApp Business Platform), the automation platform that runs the workflow (n8n, run on servers we manage, or Make.com), and the tool the business chooses for staff alerts (for example Telegram).</p>
+        <p><strong>What we never do:</strong> we never sell this data, use it for advertising, or use it to train AI models.</p>
+        <p><strong>How long we keep it:</strong> we keep workflow logs only as long as we need them to run and troubleshoot the service. When a business disconnects its WhatsApp account from our app, we delete its data within 30 days.</p>
+        <p><strong>Deleting your data:</strong> email <a href="mailto:info@autoflow-solutions.com">info@autoflow-solutions.com</a> with the WhatsApp number concerned. We delete the data within 30 days and confirm when it's done. If you are a customer of one of our clients, you can also ask that business directly.</p>
+        {region === 'uk' ? (
+            <p>We handle personal data in line with the UK General Data Protection Regulation, the Data Protection Act 2018, and Malaysia's Personal Data Protection Act 2010.</p>
+        ) : (
+            <p>We handle personal data in line with Malaysia's Personal Data Protection Act 2010.</p>
+        )}
+    </section>
+)}
