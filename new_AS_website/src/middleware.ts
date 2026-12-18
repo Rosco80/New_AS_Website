@@ -1,8 +1,16 @@
 import { defineMiddleware } from "astro:middleware";
+import type { APIContext, MiddlewareNext } from "astro";
+import { logCrawlerHit } from "./lib/crawlerLog";
 
 const BOT_REGEX = /bot|crawl|spider|googlebot|bingbot|baiduspider|yandex|duckduck|slurp|facebookexternalhit/i;
 
 export const onRequest = defineMiddleware(async (context, next) => {
+  const response = await route(context, next);
+  logCrawlerHit(context.request, context.url, response.status);
+  return response;
+});
+
+async function route(context: APIContext, next: MiddlewareNext): Promise<Response> {
   const { url, request, redirect } = context;
   const pathname = url.pathname;
 
@@ -69,4 +77,4 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   // All other countries stay on the default global (USD) version
   return next();
-});
+}
