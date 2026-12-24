@@ -24,7 +24,7 @@ Key facts:
 - [Voiceflow AI agents](https://autoflow-solutions.com/my/tools/voiceflow)
 
 ## Fixed-scope add-ons
-- [All add-ons and free blueprints](https://autoflow-solutions.com/features)
+- [All add-ons and free calculators and playbooks](https://autoflow-solutions.com/features)
 - [WhatsApp AI Lead Qualifier & CRM Sync](https://autoflow-solutions.com/features/whatsapp-lead-qualifier)
 - [LHDN MyInvois API Connector](https://autoflow-solutions.com/features/lhdn-myinvois-connector)
 - [PDF Invoice & Document-to-Accounting Extractor](https://autoflow-solutions.com/features/pdf-invoice-accounting-extractor)

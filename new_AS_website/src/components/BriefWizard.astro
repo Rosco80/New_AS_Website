@@ -1,0 +1,487 @@
+---
+// Enquiry form asked one question at a time. Posts to the same Formspree form
+// (and the same field names) as the old all-at-once build-brief form.
+interface Props {
+  lang?: 'en' | 'ms';
+  /** Value sent as `locale` to Formspree: en, my, uk or ms. */
+  formLocale: string;
+  websitePlaceholder?: string;
+  submitLabel?: string;
+}
+
+const { lang = 'en', formLocale, websitePlaceholder = 'https://yourcompany.com', submitLabel } = Astro.props;
+
+const T = {
+  en: {
+    stepOf: 'Step {n} of 4',
+    q1: 'What do you want to fix first?',
+    engines: [
+      ['The Engagement Engine (Chat/Lead Capture)', 'Chat and lead capture (WhatsApp, web chat)'],
+      ['The Operations Engine (Back-Office/CRM)', 'Back-office and CRM admin'],
+      ['The Voice Engine (Voice Assistants)', 'Voice assistant for phone calls'],
+      ['The Execution Engine (Digital Workers)', 'Digital workers for repetitive tasks'],
+      ['Not Sure / Custom Build', "Not sure yet, I'll explain"]
+    ],
+    detail: 'In one line, what is the manual task? (optional)',
+    detailPh: 'e.g. Our admin retypes every WhatsApp order into Excel',
+    q2: 'How big is your team?',
+    teams: [['Solo / Just me', 'Just me'], ['2-10', '2 to 10'], ['11-50', '11 to 50'], ['50+', 'More than 50']],
+    q3: 'When do you want to start?',
+    timelines: [['ASAP', 'ASAP, this is costing us now'], ['1-3 months', 'Within 1 to 3 months'], ['Exploring', 'Just exploring for now']],
+    q4: 'Where should we send your assessment?',
+    name: 'Full name',
+    email: 'Work email',
+    website: 'Company website',
+    next: 'Next →',
+    back: '← Back',
+    submit: 'Send my brief →',
+    sending: 'Sending...',
+    pick: 'Please choose one option to continue.',
+    fill: 'Please fill in the highlighted fields.',
+    done: "Brief received. We'll review it and get back to you shortly.",
+    errGeneric: 'Something went wrong. Please try again or email us directly.',
+    errFreemail: 'Please use a work email address (free email providers like Gmail or Yahoo are not accepted).'
+  },
+  ms: {
+    stepOf: 'Langkah {n} daripada 4',
+    q1: 'Apa yang anda mahu selesaikan dahulu?',
+    engines: [
+      ['The Engagement Engine (Chat/Lead Capture)', 'Chat dan tangkapan prospek (WhatsApp, chat web)'],
+      ['The Operations Engine (Back-Office/CRM)', 'Pentadbiran pejabat belakang dan CRM'],
+      ['The Voice Engine (Voice Assistants)', 'Pembantu suara untuk panggilan telefon'],
+      ['The Execution Engine (Digital Workers)', 'Pekerja digital untuk tugasan berulang'],
+      ['Not Sure / Custom Build', 'Belum pasti, saya akan terangkan']
+    ],
+    detail: 'Dalam satu ayat, apakah tugasan manual itu? (pilihan)',
+    detailPh: 'cth: Admin kami menaip semula setiap pesanan WhatsApp ke Excel',
+    q2: 'Berapa ramai ahli pasukan anda?',
+    teams: [['Solo / Just me', 'Saya seorang'], ['2-10', '2 hingga 10'], ['11-50', '11 hingga 50'], ['50+', 'Lebih 50']],
+    q3: 'Bila anda mahu bermula?',
+    timelines: [['ASAP', 'Segera, ini sedang merugikan kami'], ['1-3 months', 'Dalam 1 hingga 3 bulan'], ['Exploring', 'Meneroka buat masa ini']],
+    q4: 'Ke mana kami patut hantar penilaian anda?',
+    name: 'Nama penuh',
+    email: 'Emel kerja',
+    website: 'Laman web syarikat',
+    next: 'Seterusnya →',
+    back: '← Kembali',
+    submit: 'Hantar brif saya →',
+    sending: 'Menghantar...',
+    pick: 'Sila pilih satu jawapan untuk teruskan.',
+    fill: 'Sila isi ruangan yang ditanda.',
+    done: 'Brif diterima. Kami akan semak dan menghubungi anda tidak lama lagi.',
+    errGeneric: 'Ralat berlaku. Sila cuba lagi atau hubungi kami terus melalui emel.',
+    errFreemail: 'Sila gunakan alamat emel kerja (penyedia emel percuma seperti Gmail atau Yahoo tidak diterima).'
+  }
+}[lang];
+
+const steps = [T.q1, T.q2, T.q3, T.q4];
+---
+
+<form
+  class="brief-wizard"
+  data-brief-wizard
+  data-locale={formLocale}
+  data-msg-step={T.stepOf}
+  data-msg-pick={T.pick}
+  data-msg-fill={T.fill}
+  data-msg-sending={T.sending}
+  data-msg-done={T.done}
+  data-msg-err={T.errGeneric}
+  data-msg-freemail={T.errFreemail}
+  novalidate
+>
+  <div class="brief-wizard__progress">
+    <span class="brief-wizard__count" aria-live="polite" data-count>{T.stepOf.replace('{n}', '1')}</span>
+    <div class="brief-wizard__bar" aria-hidden="true"><span data-bar style="width: 25%;"></span></div>
+  </div>
+
+  <fieldset class="brief-wizard__step" data-step="1">
+    <legend class="brief-wizard__q" tabindex="-1">{steps[0]}</legend>
+    <div class="brief-wizard__choices">
+      {T.engines.map(([value, label], i) => (
+        <label class="brief-wizard__choice">
+          <input type="radio" name="target_engine" value={value} required={i === 0} />
+          <span>{label}</span>
+        </label>
+      ))}
+    </div>
+    <div class="brief-wizard__field">
+      <label for="brief-bottleneck">{T.detail}</label>
+      <input id="brief-bottleneck" name="bottleneck" type="text" maxlength="300" placeholder={T.detailPh} enterkeyhint="next" />
+    </div>
+  </fieldset>
+
+  <fieldset class="brief-wizard__step" data-step="2" hidden>
+    <legend class="brief-wizard__q" tabindex="-1">{steps[1]}</legend>
+    <div class="brief-wizard__choices">
+      {T.teams.map(([value, label], i) => (
+        <label class="brief-wizard__choice">
+          <input type="radio" name="team_size" value={value} required={i === 0} />
+          <span>{label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset class="brief-wizard__step" data-step="3" hidden>
+    <legend class="brief-wizard__q" tabindex="-1">{steps[2]}</legend>
+    <div class="brief-wizard__choices">
+      {T.timelines.map(([value, label], i) => (
+        <label class="brief-wizard__choice">
+          <input type="radio" name="timeline" value={value} required={i === 0} />
+          <span>{label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset class="brief-wizard__step" data-step="4" hidden>
+    <legend class="brief-wizard__q" tabindex="-1">{steps[3]}</legend>
+    <div class="brief-wizard__field">
+      <label for="brief-full-name">{T.name}</label>
+      <input id="brief-full-name" type="text" name="full_name" placeholder="John Doe" autocomplete="name" enterkeyhint="next" required />
+    </div>
+    <div class="brief-wizard__field">
+      <label for="brief-email">{T.email}</label>
+      <input id="brief-email" type="email" name="email" placeholder="john@company.com" autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required />
+    </div>
+    <div class="brief-wizard__field">
+      <label for="brief-website">{T.website}</label>
+      <input id="brief-website" type="url" name="website" placeholder={websitePlaceholder} autocomplete="url" inputmode="url" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" required />
+    </div>
+  </fieldset>
+
+  <p class="brief-wizard__status" role="status" aria-live="polite" data-status></p>
+
+  <div class="brief-wizard__nav">
+    <button type="button" class="brief-wizard__back" data-back hidden>{T.back}</button>
+    <button type="button" class="btn-submit-pill brief-wizard__next" data-next>{T.next}</button>
+    <button type="submit" class="btn-submit-pill brief-wizard__next" data-submit hidden>{submitLabel || T.submit}</button>
+  </div>
+</form>
+
+<script>
+  const FORMSPREE = 'https://formspree.io/f/mqeyoabe';
+
+  document.querySelectorAll<HTMLFormElement>('[data-brief-wizard]').forEach((form) => {
+    const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-step]'));
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const count = form.querySelector<HTMLElement>('[data-count]')!;
+    const bar = form.querySelector<HTMLElement>('[data-bar]')!;
+    const msg = form.dataset;
+    const submitLabel = submit.textContent || '';
+    let current = 0;
+
+    const setStatus = (text: string, tone: '' | 'error' | 'success' = '') => {
+      status.textContent = text;
+      status.className = `brief-wizard__status${tone ? ` is-${tone}` : ''}`;
+    };
+
+    const show = (index: number, focus = true) => {
+      current = index;
+      steps.forEach((step, i) => (step.hidden = i !== index));
+      back.hidden = index === 0;
+      next.hidden = index === steps.length - 1;
+      submit.hidden = index !== steps.length - 1;
+      count.textContent = (msg.msgStep || '').replace('{n}', String(index + 1));
+      bar.style.width = `${((index + 1) / steps.length) * 100}%`;
+      setStatus('');
+      if (focus) steps[index].querySelector<HTMLElement>('legend')?.focus();
+    };
+
+    const validStep = (index: number): boolean => {
+      const fields = Array.from(steps[index].querySelectorAll<HTMLInputElement>('input'));
+      const invalid = fields.filter((el) => !el.checkValidity());
+      fields.forEach((el) => {
+        const bad = invalid.includes(el) && el.type !== 'radio';
+        el.classList.toggle('is-field-invalid', bad);
+        el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      });
+      if (invalid.length === 0) return true;
+      const isChoice = invalid.some((el) => el.type === 'radio');
+      setStatus(isChoice ? msg.msgPick || '' : msg.msgFill || '', 'error');
+      (invalid.find((el) => el.type !== 'radio') || invalid[0]).focus();
+      return false;
+    };
+
+    const goNext = () => {
+      if (validStep(current) && current < steps.length - 1) show(current + 1);
+    };
+
+    next.addEventListener('click', goNext);
+    back.addEventListener('click', () => show(Math.max(current - 1, 0)));
+
+    // A tap or click on a choice moves on by itself (questions 2 and 3, which have
+    // nothing else to fill in). Keyboard users move with Next, so arrow keys can still
+    // change the choice.
+    let pointerChoice = false;
+    form.addEventListener('pointerdown', (event) => {
+      pointerChoice = Boolean((event.target as HTMLElement).closest('.brief-wizard__choice'));
+    });
+    form.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const step = steps.indexOf(radio.closest('fieldset') as HTMLFieldSetElement);
+        if (pointerChoice && step > 0 && step < steps.length - 1) {
+          window.setTimeout(() => show(step + 1), 180);
+        }
+        pointerChoice = false;
+      });
+    });
+
+    form.addEventListener('keydown', (event) => {
+      pointerChoice = false;
+      const target = event.target as HTMLElement;
+      if (event.key === 'Enter' && target.tagName === 'INPUT' && current < steps.length - 1) {
+        event.preventDefault();
+        goNext();
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!validStep(current)) return;
+
+      submit.disabled = true;
+      submit.textContent = msg.msgSending || '';
+      setStatus('');
+
+      const data = new FormData(form);
+      data.append('source_page', window.location.pathname);
+      data.append('locale', msg.locale || 'en');
+      data.append('submitted_at', new Date().toISOString());
+
+      try {
+        const response = await fetch(FORMSPREE, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        if (!response.ok) {
+          const res = await response.json().catch(() => ({}));
+          const errors: { code?: string; message?: string }[] = Array.isArray(res.errors) ? res.errors : [];
+          const freemail = errors.find((e) => e.code === 'BLOCKED_FREEMAIL' || (e.message || '').toLowerCase().includes('work email'));
+          throw new Error(freemail ? msg.msgFreemail : errors[0]?.message || res.error || msg.msgErr);
+        }
+        form.reset();
+        steps.forEach((step) => (step.hidden = true));
+        back.hidden = true;
+        submit.hidden = true;
+        bar.style.width = '100%';
+        setStatus(msg.msgDone || '', 'success');
+        status.setAttribute('tabindex', '-1');
+        status.focus();
+      } catch (err) {
+        setStatus((err as Error).message || msg.msgErr || '', 'error');
+        submit.disabled = false;
+        submit.textContent = submitLabel;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    show(0, false);
+  });
+</script>
+
+<style>
+  .brief-wizard {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .brief-wizard__progress {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .brief-wizard__count {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .brief-wizard__bar {
+    height: 6px;
+    background: var(--gray-light, #e5e5e5);
+  }
+
+  .brief-wizard__bar span {
+    display: block;
+    height: 100%;
+    background: var(--black, #050505);
+    transition: width 0.25s ease;
+  }
+
+  .brief-wizard__step {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    display: grid;
+    gap: 1rem;
+    animation: brief-in 0.2s ease;
+  }
+
+  .brief-wizard__step[hidden] {
+    display: none;
+  }
+
+  .brief-wizard__q {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+    padding: 0;
+  }
+
+  .brief-wizard__q:focus {
+    outline: none;
+  }
+
+  .brief-wizard__choices {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .brief-wizard__choice {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  .brief-wizard__choice input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+  }
+
+  .brief-wizard__choice span {
+    display: block;
+    padding: 14px 16px;
+    border: 2px solid var(--black, #050505);
+    font-weight: 700;
+    min-height: 48px;
+    transition: background 0.15s;
+  }
+
+  .brief-wizard__choice:hover span {
+    background: #f6f6f6;
+  }
+
+  .brief-wizard__choice input:checked + span {
+    background: var(--neon, #d4ff00);
+  }
+
+  .brief-wizard__choice input:focus-visible + span {
+    outline: 3px solid var(--black, #050505);
+    outline-offset: 2px;
+  }
+
+  .brief-wizard__field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .brief-wizard__field input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--black, #050505);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: max(1rem, 1em);
+    min-height: 48px;
+    outline: none;
+  }
+
+  .brief-wizard__field input:focus-visible {
+    border-color: var(--neon, #d4ff00);
+    outline: 3px solid var(--black, #050505);
+    outline-offset: 2px;
+  }
+
+  .brief-wizard__field input.is-field-invalid {
+    border-color: #b91c1c;
+    background-color: #fef2f2;
+  }
+
+  .brief-wizard__status {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .brief-wizard__status:empty {
+    display: none;
+  }
+
+  .brief-wizard__status.is-error {
+    color: #b91c1c;
+  }
+
+  .brief-wizard__status.is-success {
+    padding: 1rem;
+    background: rgba(212, 255, 0, 0.25);
+    border: 2px solid var(--black, #050505);
+    font-size: 1rem;
+  }
+
+  .brief-wizard__nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .brief-wizard__back {
+    background: none;
+    border: 0;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 12px 4px;
+    white-space: nowrap;
+  }
+
+  .brief-wizard__next {
+    flex: 1;
+    background: var(--black, #050505);
+    color: var(--white, #fff);
+    padding: 18px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .brief-wizard__next:hover {
+    background: var(--neon, #d4ff00);
+    color: var(--black, #050505);
+  }
+
+  .brief-wizard__next:focus-visible {
+    outline: 3px solid var(--neon, #d4ff00);
+    outline-offset: 3px;
+  }
+
+  .brief-wizard__next[hidden],
+  .brief-wizard__back[hidden] {
+    display: none;
+  }
+
+  @keyframes brief-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brief-wizard__step { animation: none; }
+    .brief-wizard__bar span { transition: none; }
+  }
+</style>

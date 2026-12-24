@@ -184,6 +184,26 @@
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
+    },
+    {
+      "source": "/blueprints/pdpa-whatsapp-triage-blueprint.json",
+      "destination": "/features#free-kits",
+      "permanent": true
+    },
+    {
+      "source": "/blueprints/lhdn-myinvois-validation-checklist.md",
+      "destination": "/features#free-kits",
+      "permanent": true
+    },
+    {
+      "source": "/blueprints/pdf-accounting-matching-spec.md",
+      "destination": "/features#free-kits",
+      "permanent": true
+    },
+    {
+      "source": "/blueprints/clinic-noshow-reminder-templates.md",
+      "destination": "/features#free-kits",
+      "permanent": true
     }
   ],
   "rewrites": [

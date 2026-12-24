@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { FEATURES, type FeaturePageData } from '../../data/features';
+import KitCalculator from '../../components/KitCalculator.astro';
+import { FEATURES, getKitForFeature, type FeaturePageData } from '../../data/features';
 
 export const prerender = true;
 
@@ -48,6 +49,8 @@ const faqSchema = {
     }
   }))
 };
+
+const kit = getKitForFeature(feature.slug);
 
 const roiUrl = `/tools/automation-roi-calculator?tier=${feature.roiTier}&hours=${feature.roiHours}&staff=${feature.roiStaff}`;
 ---
@@ -111,6 +114,8 @@ const roiUrl = `/tools/automation-roi-calculator?tier=${feature.roiTier}&hours=$
       </ul>
     </div>
   </section>
+
+  {kit && <KitCalculator kit={kit} priceMyr={Number(feature.priceMyr)} priceUsd={Number(feature.priceUsd)} />}
 
   <section class="density-section">
     <div class="container">

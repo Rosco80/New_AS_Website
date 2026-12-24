@@ -1,0 +1,245 @@
+---
+import type { LeadKit } from '../data/features';
+
+interface Props {
+  kits: LeadKit[];
+  /** When set, the kit is fixed (feature pages) and no picker is shown. */
+  fixedKitId?: string;
+  heading?: string;
+}
+
+const { kits, fixedKitId, heading = 'Send Me the Free Kit' } = Astro.props;
+const uid = fixedKitId ?? 'hub';
+const fixedKit = fixedKitId ? kits.find((k) => k.id === fixedKitId) : undefined;
+---
+
+<div class="kit-capture" data-kit-capture>
+  <span class="label-micro kit-capture__eyebrow">INSTANT EMAIL DELIVERY (EXCEL + PDF)</span>
+  <h3 class="text-h3 kit-capture__heading">{heading}</h3>
+  <p class="kit-capture__copy">
+    {fixedKit
+      ? `Get the ${fixedKit.title}: a 1-page team playbook plus an Excel copy of this calculator.`
+      : 'Pick a kit and we email you the 1-page team playbook plus the Excel calculator.'}
+  </p>
+
+  <form class="kit-capture__form" data-kit-form novalidate>
+    {fixedKit ? (
+      <input type="hidden" name="kit" value={fixedKit.id} data-pdf={fixedKit.pdfUrl} data-pdf-name={fixedKit.pdfFilename} data-xlsx={fixedKit.xlsxUrl} data-xlsx-name={fixedKit.xlsxFilename} />
+    ) : (
+      <div class="kit-capture__field">
+        <label for={`kit-select-${uid}`}>Choose Kit</label>
+        <select id={`kit-select-${uid}`} name="kit" required data-kit-select>
+          {kits.map((k) => (
+            <option value={k.id} data-pdf={k.pdfUrl} data-pdf-name={k.pdfFilename} data-xlsx={k.xlsxUrl} data-xlsx-name={k.xlsxFilename}>{k.title}</option>
+          ))}
+        </select>
+      </div>
+    )}
+    <div class="kit-capture__field">
+      <label for={`kit-name-${uid}`}>Your Name</label>
+      <input id={`kit-name-${uid}`} name="name" type="text" placeholder="e.g. Daniel Tan" autocomplete="name" required />
+    </div>
+    <div class="kit-capture__field">
+      <label for={`kit-email-${uid}`}>Business Email</label>
+      <input id={`kit-email-${uid}`} name="email" type="email" placeholder="you@company.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required />
+    </div>
+    <button type="submit" class="btn btn-neon kit-capture__submit">Send Me the Free Kit →</button>
+    <p class="kit-capture__consent">We'll email the kit plus 2 short follow-ups. Unsubscribe anytime.</p>
+    <p class="kit-capture__status" role="status" aria-live="polite" data-kit-status></p>
+    <div class="kit-capture__downloads hidden" data-kit-downloads>
+      <a href="#" class="btn btn-outline-light" data-kit-pdf download>Download the PDF playbook →</a>
+      <a href="#" class="btn btn-outline-light" data-kit-xlsx download>Download the Excel calculator →</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  type KitResultDetail = { kitId: string; headline: string; inputs: Record<string, unknown> };
+  const latest: Record<string, KitResultDetail> = {};
+
+  window.addEventListener('kit:result', (event) => {
+    const detail = (event as CustomEvent<KitResultDetail>).detail;
+    if (detail?.kitId) latest[detail.kitId] = detail;
+  });
+
+  // Cards on /features call this to preselect a kit.
+  window.addEventListener('kit:select', (event) => {
+    const kitId = (event as CustomEvent<string>).detail;
+    document.querySelectorAll<HTMLSelectElement>('[data-kit-select]').forEach((sel) => {
+      sel.value = kitId;
+    });
+    const form = document.querySelector<HTMLFormElement>('[data-kit-form]');
+    form?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
+    form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  function selectedKitEl(form: HTMLFormElement): HTMLElement | null {
+    const sel = form.querySelector<HTMLSelectElement>('[data-kit-select]');
+    if (sel) return sel.selectedOptions[0] ?? null;
+    return form.querySelector<HTMLInputElement>('input[name="kit"]');
+  }
+
+  document.querySelectorAll<HTMLFormElement>('[data-kit-form]').forEach((form) => {
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const status = form.querySelector<HTMLElement>('[data-kit-status]');
+    const downloads = form.querySelector<HTMLElement>('[data-kit-downloads]');
+    const pdfLink = form.querySelector<HTMLAnchorElement>('[data-kit-pdf]');
+    const xlsxLink = form.querySelector<HTMLAnchorElement>('[data-kit-xlsx]');
+    if (!submit || !status) return;
+    const defaultLabel = submit.textContent || 'Send Me the Free Kit →';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = new FormData(form);
+      const kitEl = selectedKitEl(form);
+      const kitId = String(data.get('kit') || '');
+      const pdf = kitEl?.getAttribute('data-pdf') || '';
+      const xlsx = kitEl?.getAttribute('data-xlsx') || '';
+      const result = latest[kitId];
+
+      submit.disabled = true;
+      submit.textContent = 'Sending...';
+      status.textContent = '';
+      status.className = 'kit-capture__status';
+      downloads?.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/newsletter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: String(data.get('email') || '').trim(),
+            name: String(data.get('name') || '').trim(),
+            kit: kitId,
+            kit_result: result?.headline,
+            kit_inputs: result ? JSON.stringify(result.inputs) : undefined,
+            download_url: pdf ? `${window.location.origin}${pdf}` : undefined,
+            xlsx_url: xlsx ? `${window.location.origin}${xlsx}` : undefined,
+            source_page: `${window.location.pathname}#kit:${kitId}`,
+            locale: 'en',
+            submitted_at: new Date().toISOString()
+          })
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || body.ok !== true) throw new Error('Request failed');
+
+        form.reset();
+        status.textContent = 'Done. The kit is on its way to your inbox. You can also download it now:';
+        status.classList.add('is-success');
+        if (pdfLink && pdf) {
+          pdfLink.href = pdf;
+          pdfLink.setAttribute('download', kitEl?.getAttribute('data-pdf-name') || '');
+        }
+        if (xlsxLink && xlsx) {
+          xlsxLink.href = xlsx;
+          xlsxLink.setAttribute('download', kitEl?.getAttribute('data-xlsx-name') || '');
+        }
+        downloads?.classList.remove('hidden');
+        const ph = (window as unknown as { posthog?: { capture?: (e: string, p: object) => void } }).posthog;
+        ph?.capture?.('kit_requested', { kit_id: kitId, landing_page: window.location.pathname, used_calculator: Boolean(result) });
+      } catch {
+        status.textContent = 'Sorry, that did not go through. Please try again in a minute.';
+        status.classList.add('is-error');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = defaultLabel;
+      }
+    });
+  });
+</script>
+
+<style>
+  .kit-capture {
+    background: var(--black);
+    color: var(--white);
+    border: 2px solid var(--black);
+    padding: 2rem;
+    box-shadow: 10px 10px 0 var(--neon);
+  }
+
+  .kit-capture__eyebrow {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+
+  .kit-capture__heading {
+    color: var(--white);
+    margin-top: 1rem;
+  }
+
+  .kit-capture__copy {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0.75rem 0 1.5rem;
+    line-height: 1.6;
+  }
+
+  .kit-capture__form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .kit-capture__field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.35rem;
+    color: var(--neon);
+  }
+
+  .kit-capture__field input,
+  .kit-capture__field select {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: #141414;
+    color: var(--white);
+    font-size: 1rem;
+  }
+
+  .kit-capture__field input:focus,
+  .kit-capture__field select:focus {
+    outline: 2px solid var(--neon);
+    border-color: var(--neon);
+  }
+
+  .kit-capture__submit {
+    width: 100%;
+    border: none;
+  }
+
+  .kit-capture__consent {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: -0.35rem 0 0;
+  }
+
+  .kit-capture__status {
+    min-height: 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .kit-capture__status.is-success { color: var(--neon); }
+  .kit-capture__status.is-error { color: #ff8a80; }
+
+  .kit-capture__downloads {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .kit-capture__downloads a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .kit-capture__downloads.hidden { display: none; }
+</style>

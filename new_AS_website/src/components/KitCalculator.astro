@@ -1,0 +1,469 @@
+---
+import KitCaptureForm from './KitCaptureForm.astro';
+import type { LeadKit } from '../data/features';
+import { KIT_CALCULATORS, defaultValues, type KitInput } from '../lib/kitCalculators';
+
+interface Props {
+  kit: LeadKit;
+  priceMyr: number;
+  priceUsd: number;
+}
+
+const { kit, priceMyr, priceUsd } = Astro.props;
+const def = KIT_CALCULATORS[kit.id];
+const initialCurrency = def.currencies[0];
+const initial = def.compute(defaultValues(def, initialCurrency), { currency: initialCurrency, priceMyr, priceUsd });
+
+const unitPrefix = (input: KitInput): string => (input.kind === 'number' && input.unit === 'money' ? 'RM' : '');
+const unitSuffix = (input: KitInput): string => {
+  if (input.kind !== 'number') return '';
+  return { percent: '%', minutes: 'min', hours: 'hrs', count: '', money: '' }[input.unit];
+};
+---
+
+<section id="calculator" class="density-section kit-calc-section" aria-labelledby="kit-calc-heading">
+  <div class="container">
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span class="label-micro">Free calculator</span>
+      <h2 id="kit-calc-heading" class="text-h2" style="margin-top: 0.75rem;">Run your numbers</h2>
+      <p class="text-body" style="max-width: 680px; margin-top: 0.75rem;">{kit.promise} No email needed to see your result.</p>
+    </div>
+
+    <div class="kit-calc-layout">
+      <div
+        class="kit-calc"
+        data-kit-calc
+        data-kit-id={kit.id}
+        data-price-myr={priceMyr}
+        data-price-usd={priceUsd}
+        data-currency={initialCurrency}
+      >
+        {def.currencies.length > 1 && (
+          <fieldset class="kit-calc__currency">
+            <legend class="kit-calc__legend">Currency</legend>
+            {def.currencies.map((c) => (
+              <label class="kit-calc__pill">
+                <input type="radio" name={`currency-${kit.id}`} value={c} checked={c === initialCurrency} data-currency-toggle />
+                <span>{c === 'MYR' ? 'RM' : 'USD'}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+
+        {def.groups.map((group) => (
+          <fieldset class="kit-calc__group">
+            {group.title && <legend class="kit-calc__group-title">{group.title}</legend>}
+            {group.inputs.map((input) => {
+              const id = `${kit.id}-${input.id}`;
+              if (input.kind === 'yesno') {
+                return (
+                  <label class="kit-calc__check" for={id}>
+                    <input id={id} type="checkbox" data-input={input.id} data-kind="yesno" />
+                    <span>{input.label}</span>
+                  </label>
+                );
+              }
+              if (input.kind === 'choice') {
+                return (
+                  <div class="kit-calc__field">
+                    <label for={id}>{input.label}</label>
+                    <select id={id} data-input={input.id} data-kind="choice">
+                      {input.options.map((o) => (
+                        <option value={o.value} selected={o.value === input.default}>{o.label}</option>
+                      ))}
+                    </select>
+                    {input.help && <small>{input.help}</small>}
+                  </div>
+                );
+              }
+              return (
+                <div class="kit-calc__field">
+                  <label for={id}>{input.label}</label>
+                  <div class="kit-calc__input-wrap">
+                    {unitPrefix(input) && <span class="kit-calc__affix" data-money-prefix>{unitPrefix(input)}</span>}
+                    <input
+                      id={id}
+                      type="number"
+                      inputmode="decimal"
+                      min={input.min}
+                      max={input.max}
+                      step={input.step}
+                      value={input.defaultMyr}
+                      data-input={input.id}
+                      data-kind="number"
+                      data-unit={input.unit}
+                      data-default-myr={input.defaultMyr}
+                      data-default-usd={input.defaultUsd ?? input.defaultMyr}
+                    />
+                    {unitSuffix(input) && <span class="kit-calc__affix">{unitSuffix(input)}</span>}
+                  </div>
+                  {input.help && <small>{input.help}</small>}
+                </div>
+              );
+            })}
+          </fieldset>
+        ))}
+
+        <div class="kit-calc__results" aria-live="polite">
+          <span class="label-micro">Your result</span>
+          <dl class="kit-calc__rows" data-results>
+            {initial.rows.map((row) => (
+              <div class={`kit-calc__row${row.tone ? ` is-${row.tone}` : ''}`}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="kit-calc__note" data-note hidden={!initial.note}>{initial.note}</p>
+        </div>
+
+        <details class="kit-calc__method">
+          <summary>How we calculate this</summary>
+          <ul>
+            {def.methodology.map((line) => <li>{line}</li>)}
+          </ul>
+        </details>
+      </div>
+
+      <aside class="kit-calc-aside">
+        <KitCaptureForm kits={[kit]} fixedKitId={kit.id} heading="Get the full kit by email" />
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { KIT_CALCULATORS, type Currency, type KitId, type KitValues } from '../lib/kitCalculators';
+
+  document.querySelectorAll<HTMLElement>('[data-kit-calc]').forEach((root) => {
+    const kitId = root.dataset.kitId as KitId;
+    const def = KIT_CALCULATORS[kitId];
+    if (!def) return;
+    const priceMyr = Number(root.dataset.priceMyr);
+    const priceUsd = Number(root.dataset.priceUsd);
+    const rowsEl = root.querySelector<HTMLElement>('[data-results]');
+    const noteEl = root.querySelector<HTMLElement>('[data-note]');
+    let currency = (root.dataset.currency as Currency) || 'MYR';
+    let tracked = false;
+
+    const read = (): KitValues => {
+      const values: KitValues = {};
+      root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-input]').forEach((el) => {
+        const id = el.dataset.input!;
+        if (el.dataset.kind === 'yesno') values[id] = (el as HTMLInputElement).checked;
+        else if (el.dataset.kind === 'number') values[id] = Number(el.value);
+        else values[id] = el.value;
+      });
+      return values;
+    };
+
+    const render = (emit: boolean) => {
+      const values = read();
+      const result = def.compute(values, { currency, priceMyr, priceUsd });
+      if (rowsEl) {
+        rowsEl.replaceChildren(
+          ...result.rows.map((row) => {
+            const wrap = document.createElement('div');
+            wrap.className = `kit-calc__row${row.tone ? ` is-${row.tone}` : ''}`;
+            const dt = document.createElement('dt');
+            dt.textContent = row.label;
+            const dd = document.createElement('dd');
+            dd.textContent = row.value;
+            wrap.append(dt, dd);
+            return wrap;
+          })
+        );
+      }
+      if (noteEl) {
+        noteEl.textContent = result.note || '';
+        noteEl.hidden = !result.note;
+      }
+      if (emit) {
+        window.dispatchEvent(new CustomEvent('kit:result', { detail: { kitId, headline: result.headline, inputs: { ...values, currency } } }));
+      }
+    };
+
+    root.addEventListener('input', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.matches('[data-currency-toggle]')) return;
+      if (!tracked) {
+        tracked = true;
+        const ph = (window as unknown as { posthog?: { capture?: (e: string, p: object) => void } }).posthog;
+        ph?.capture?.('kit_calculator_used', { kit_id: kitId, landing_page: window.location.pathname });
+      }
+      render(true);
+    });
+
+    root.querySelectorAll<HTMLInputElement>('[data-currency-toggle]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        if (!radio.checked) return;
+        const next = radio.value as Currency;
+        root.querySelectorAll<HTMLInputElement>('input[data-unit="money"]').forEach((el) => {
+          const from = currency === 'USD' ? el.dataset.defaultUsd : el.dataset.defaultMyr;
+          const to = next === 'USD' ? el.dataset.defaultUsd : el.dataset.defaultMyr;
+          if (from !== undefined && to !== undefined && Number(el.value) === Number(from)) el.value = to;
+        });
+        root.querySelectorAll<HTMLElement>('[data-money-prefix]').forEach((el) => {
+          el.textContent = next === 'USD' ? '$' : 'RM';
+        });
+        currency = next;
+        render(true);
+      });
+    });
+
+    // The defaults are a valid result too: share them with the form so a lead
+    // who skips the inputs still gets a personalised follow-up.
+    render(true);
+  });
+</script>
+
+<style>
+  .kit-calc-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .kit-calc-aside {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .kit-calc {
+    background: var(--white);
+    border: 2px solid var(--black);
+    box-shadow: 8px 8px 0 var(--black);
+    padding: 2rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .kit-calc fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .kit-calc__currency {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .kit-calc__legend {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.5rem;
+    float: left;
+  }
+
+  .kit-calc__pill {
+    position: relative;
+  }
+
+  .kit-calc__pill input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+  }
+
+  .kit-calc__pill span {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 2px solid var(--black);
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .kit-calc__pill input:checked + span {
+    background: var(--neon);
+  }
+
+  .kit-calc__pill input:focus-visible + span {
+    outline: 2px solid var(--black);
+    outline-offset: 2px;
+  }
+
+  .kit-calc__group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .kit-calc__group-title {
+    grid-column: 1 / -1;
+    font-weight: 900;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .kit-calc__field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .kit-calc__field small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--gray-dark);
+    margin-top: 0.3rem;
+    line-height: 1.45;
+  }
+
+  .kit-calc__input-wrap {
+    display: flex;
+    align-items: stretch;
+    border: 2px solid var(--black);
+    background: var(--white);
+  }
+
+  .kit-calc__input-wrap:focus-within {
+    outline: 2px solid var(--neon);
+    outline-offset: 1px;
+  }
+
+  .kit-calc__input-wrap input,
+  .kit-calc__field select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    font-size: 1rem;
+    background: transparent;
+  }
+
+  .kit-calc__field select {
+    border: 2px solid var(--black);
+  }
+
+  .kit-calc__input-wrap input:focus {
+    outline: none;
+  }
+
+  .kit-calc__affix {
+    display: flex;
+    align-items: center;
+    padding: 0 0.65rem;
+    font-weight: 800;
+    font-size: 0.85rem;
+    background: #f3f3f3;
+  }
+
+  .kit-calc__check {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .kit-calc__check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.1rem;
+    accent-color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .kit-calc__results {
+    border-top: 2px solid var(--black);
+    padding-top: 1.25rem;
+  }
+
+  .kit-calc__rows {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.85rem 0 0;
+  }
+
+  .kit-calc__rows :global(.kit-calc__row) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .kit-calc__rows :global(.kit-calc__row dt) {
+    font-size: 0.92rem;
+  }
+
+  .kit-calc__rows :global(.kit-calc__row dd) {
+    margin: 0;
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .kit-calc__rows :global(.kit-calc__row.is-headline) {
+    background: var(--neon);
+    border: 2px solid var(--black);
+    padding: 0.75rem;
+  }
+
+  .kit-calc__rows :global(.kit-calc__row.is-headline dd) {
+    font-size: 1.5rem;
+  }
+
+  .kit-calc__rows :global(.kit-calc__row.is-bad dd) { color: #b3261e; }
+  .kit-calc__rows :global(.kit-calc__row.is-warn dd) { color: #8a5a00; }
+  .kit-calc__rows :global(.kit-calc__row.is-good dd) { color: #1b6e2a; }
+
+  .kit-calc__note {
+    font-size: 0.88rem;
+    margin: 0.85rem 0 0;
+    padding: 0.75rem;
+    background: #fafafa;
+    border: 1px solid var(--gray-light);
+    line-height: 1.5;
+  }
+
+  .kit-calc__method summary {
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .kit-calc__method ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 960px) {
+    .kit-calc-layout {
+      grid-template-columns: 1fr;
+    }
+    .kit-calc-aside {
+      position: static;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .kit-calc {
+      padding: 1.25rem;
+    }
+    .kit-calc__rows :global(.kit-calc__row) {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .kit-calc__rows :global(.kit-calc__row dd) {
+      text-align: left;
+      white-space: normal;
+    }
+  }
+</style>

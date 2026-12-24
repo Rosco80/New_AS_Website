@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { FEATURES, FREE_BLUEPRINTS } from '../../data/features';
+import KitCaptureForm from '../../components/KitCaptureForm.astro';
+import { FEATURES, LEAD_KITS } from '../../data/features';
 
 export const prerender = true;
 
 const listSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "AI Automation Features, Add-Ons & Free Blueprints",
-  "description": "Fixed-scope AI automation add-ons with transparent RM/USD pricing plus free n8n blueprints and compliance checklists for SMEs.",
+  "name": "AI Automation Features, Add-Ons & Free Calculators",
+  "description": "Fixed-scope AI automation add-ons with transparent RM/USD pricing plus free ROI calculators and team playbooks for SMEs.",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": FEATURES.map((feature, index) => ({
@@ -22,20 +23,20 @@ const listSchema = {
 ---
 
 <BaseLayout
-  title="AI Automation Add-Ons & Free Blueprints (Fixed RM / USD Scope)"
-  description="Browse fixed-scope AI workflow add-ons with transparent RM 2,500–RM 6,000 ($600–$1,999) starting prices, or download free n8n blueprints and LHDN MyInvois checklists."
+  title="AI Automation Add-Ons & Free ROI Calculators (Fixed RM / USD Scope)"
+  description="Browse fixed-scope AI workflow add-ons with transparent RM 2,500–RM 6,000 ($600–$1,999) starting prices, or run free calculators for WhatsApp leads, LHDN MyInvois readiness, invoice keying and clinic no-shows."
   schemaData={listSchema}
 >
   <header class="density-section" style="padding-top: 10rem;">
     <div class="container">
-      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;">ADD-ONS &amp; FREE BLUEPRINTS</span>
-      <h1 class="text-display" style="max-width: 16ch;">PRODUCTIZED AI WORKFLOWS &amp; FREE TEMPLATES.</h1>
+      <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;">ADD-ONS &amp; FREE CALCULATORS</span>
+      <h1 class="text-display" style="max-width: 16ch;">PRODUCTIZED AI WORKFLOWS &amp; FREE CALCULATORS.</h1>
       <p class="text-body-lg" style="max-width: 720px; margin-top: 1.5rem;">
-        Deploy fixed-scope modules with transparent RM &amp; USD starting prices inside your own stack—or grab a free implementation blueprint below to test internally first.
+        Deploy fixed-scope modules with transparent RM &amp; USD starting prices inside your own stack. Or run a free calculator below to see what manual work is costing you first.
       </p>
       <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
         <a href="#productized-addons" class="btn btn-solid">View 8 Paid Add-Ons</a>
-        <a href="#free-blueprints" class="btn btn-outline">Get Free Blueprints</a>
+        <a href="#free-kits" class="btn btn-outline">Get Free Calculators</a>
         <a href="/ai-self-audit" class="btn btn-outline">Start Free AI Self Audit</a>
       </div>
     </div>
@@ -79,70 +80,42 @@ const listSchema = {
     </div>
   </section>
 
-  <section id="free-blueprints" class="density-section" aria-labelledby="blueprints-heading">
+  <section id="free-kits" class="density-section" aria-labelledby="kits-heading">
     <div class="container">
       <div class="hub-section-header">
-        <span class="label-micro">02 // FREE BLUEPRINTS &amp; TEMPLATES</span>
-        <h2 id="blueprints-heading" class="text-h2" style="margin-top: 0.75rem;">Free Technical Checklists &amp; Starter Packs</h2>
+        <span class="label-micro">02 // FREE CALCULATORS &amp; PLAYBOOKS</span>
+        <h2 id="kits-heading" class="text-h2" style="margin-top: 0.75rem;">See what manual work is costing you</h2>
         <p class="text-body" style="max-width: 680px; margin-top: 0.75rem;">
-          Pick any architecture checklist or n8n template below and enter your business email to receive the files straight to your inbox.
+          Run the numbers on the page, no email needed. Want the 1-page team playbook and an Excel copy? Enter your email and we'll send the kit.
         </p>
       </div>
 
-      <div class="blueprints-layout">
-        <div class="blueprints-grid">
-          {FREE_BLUEPRINTS.map((bp) => (
-            <article class="blueprint-item">
+      <div class="kits-layout">
+        <div class="kits-grid">
+          {LEAD_KITS.map((kit) => (
+            <article class="kit-card">
+              <a href={`/features/${kit.featureSlug}#calculator`} class="kit-card__preview" tabindex="-1" aria-hidden="true">
+                <img src={kit.previewImage} alt="" width="800" height="520" loading="lazy" decoding="async" />
+              </a>
               <div class="feature-hub-top">
-                <span class="label-micro">{bp.category}</span>
-                <span class="delivery-pill delivery-pill--neon">FREE • {bp.format}</span>
+                <span class="label-micro">{kit.category}</span>
+                <span class="delivery-pill delivery-pill--neon">FREE • EXCEL + PDF</span>
               </div>
-              <h3 class="text-h3" style="margin: 0.85rem 0 0.5rem;">{bp.title}</h3>
-              <p class="text-body" style="margin-bottom: 1rem;">{bp.description}</p>
-              <div class="blueprint-item-footer">
-                <span class="blueprint-includes">{bp.includes}</span>
-                <button type="button" class="btn btn-outline select-blueprint-btn" data-blueprint-id={bp.id}>
-                  Select Template →
-                </button>
+              <h3 class="text-h3" style="margin: 0.85rem 0 0.5rem;">{kit.title}</h3>
+              <p class="text-body" style="margin-bottom: 0.85rem;">{kit.promise}</p>
+              <ul class="kit-card__contents">
+                {kit.contents.map((item) => <li>{item}</li>)}
+              </ul>
+              <div class="kit-card__footer">
+                <a href={`/features/${kit.featureSlug}#calculator`} class="btn btn-solid">Run the calculator →</a>
+                <button type="button" class="btn btn-outline" data-select-kit={kit.id}>Send Me the Free Kit →</button>
               </div>
             </article>
           ))}
         </div>
 
-        <aside class="blueprint-capture-card" aria-labelledby="capture-heading">
-          <span class="label-micro" style="border-color: var(--neon); color: var(--neon);">INSTANT DELIVERY VIA N8N</span>
-          <h3 id="capture-heading" class="text-h3" style="color: var(--white); margin-top: 1rem;">Send Me the Blueprint</h3>
-          <p class="capture-copy">
-            No spam. Receive the selected checklist/JSON pack and occasional practical SME workflow updates.
-          </p>
-
-          <form id="blueprint-capture-form" class="capture-form" novalidate>
-            <div class="capture-field">
-              <label for="bp-select">Choose Blueprint</label>
-              <select id="bp-select" name="blueprint" required>
-                {FREE_BLUEPRINTS.map((bp) => (
-                  <option value={bp.id} data-download-url={bp.downloadUrl} data-download-name={bp.downloadFilename}>{bp.title}</option>
-                ))}
-              </select>
-            </div>
-            <div class="capture-field">
-              <label for="bp-name">Your Name</label>
-              <input id="bp-name" name="name" type="text" placeholder="e.g. Daniel Tan" autocomplete="name" required />
-            </div>
-            <div class="capture-field">
-              <label for="bp-email">Business Email</label>
-              <input id="bp-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
-            </div>
-            <button type="submit" id="bp-submit-btn" class="btn btn-neon" style="width: 100%; border: none;">
-              Send Free Blueprint →
-            </button>
-            <p id="bp-form-status" class="capture-status" role="status" aria-live="polite"></p>
-            <div id="bp-download-box" class="capture-download hidden">
-              <a id="bp-download-link" href="#" download class="btn btn-outline-light" style="width: 100%; text-align: center;">
-                Download Blueprint File →
-              </a>
-            </div>
-          </form>
+        <aside class="kits-capture">
+          <KitCaptureForm kits={LEAD_KITS} />
         </aside>
       </div>
     </div>
@@ -150,84 +123,9 @@ const listSchema = {
 </BaseLayout>
 
 <script>
-  // @ts-nocheck
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('blueprint-capture-form');
-    const selectEl = document.getElementById('bp-select');
-    const emailEl = document.getElementById('bp-email');
-    const nameEl = document.getElementById('bp-name');
-    const submitBtn = document.getElementById('bp-submit-btn');
-    const statusEl = document.getElementById('bp-form-status');
-    const downloadBox = document.getElementById('bp-download-box');
-    const downloadLink = document.getElementById('bp-download-link');
-
-    document.querySelectorAll('.select-blueprint-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const bpId = btn.getAttribute('data-blueprint-id');
-        if (bpId && selectEl instanceof HTMLSelectElement) {
-          selectEl.value = bpId;
-        }
-        emailEl?.focus();
-        form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
-
-    if (!(form instanceof HTMLFormElement) || !(submitBtn instanceof HTMLButtonElement) || !(statusEl instanceof HTMLElement)) {
-      return;
-    }
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      const email = emailEl instanceof HTMLInputElement ? emailEl.value.trim() : '';
-      const name = nameEl instanceof HTMLInputElement ? nameEl.value.trim() : '';
-      const blueprint = selectEl instanceof HTMLSelectElement ? selectEl.value : '';
-      const selectedOption = selectEl instanceof HTMLSelectElement ? selectEl.selectedOptions[0] : null;
-      const downloadUrl = selectedOption?.getAttribute('data-download-url') || '';
-      const downloadName = selectedOption?.getAttribute('data-download-name') || '';
-
-      submitBtn.disabled = true;
-      const defaultLabel = submitBtn.textContent || 'Send Free Blueprint →';
-      submitBtn.textContent = 'Unlocking...';
-      statusEl.textContent = '';
-      statusEl.className = 'capture-status';
-      downloadBox?.classList.add('hidden');
-
-      try {
-        const res = await fetch('/api/newsletter', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email,
-            name,
-            blueprint,
-            download_url: downloadUrl ? `${window.location.origin}${downloadUrl}` : undefined,
-            source_page: `/features#blueprint:${blueprint}`,
-            locale: 'en',
-            submitted_at: new Date().toISOString()
-          })
-        });
-        if (!res.ok) throw new Error('Request failed');
-        form.reset();
-        statusEl.textContent = 'Unlocked! Download your file below or check your email if your n8n delivery is active.';
-        statusEl.classList.add('is-success');
-        if (downloadLink instanceof HTMLAnchorElement && downloadUrl) {
-          downloadLink.href = downloadUrl;
-          if (downloadName) downloadLink.setAttribute('download', downloadName);
-          downloadLink.textContent = `Download ${downloadName || 'Blueprint'} →`;
-          downloadBox?.classList.remove('hidden');
-        }
-      } catch {
-        statusEl.textContent = 'Delivery failed — please check your email and try again.';
-        statusEl.classList.add('is-error');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = defaultLabel;
-      }
+  document.querySelectorAll<HTMLButtonElement>('[data-select-kit]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('kit:select', { detail: btn.dataset.selectKit }));
     });
   });
 </script>
@@ -310,20 +208,20 @@ const listSchema = {
     color: var(--black);
   }
 
-  .blueprints-layout {
+  .kits-layout {
     display: grid;
     grid-template-columns: 1.35fr 0.85fr;
     gap: 2rem;
     align-items: start;
   }
 
-  .blueprints-grid {
+  .kits-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 1.25rem;
   }
 
-  .blueprint-item {
+  .kit-card {
     background: var(--white);
     border: 2px solid var(--black);
     padding: 1.5rem;
@@ -331,85 +229,54 @@ const listSchema = {
     flex-direction: column;
   }
 
-  .blueprint-item-footer {
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px solid var(--gray-light);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+  .kit-card__preview {
+    display: block;
+    margin: -1.5rem -1.5rem 1.25rem;
+    border-bottom: 2px solid var(--black);
+    background: #f3f3f3;
+    overflow: hidden;
   }
 
-  .blueprint-includes {
-    font-size: 0.8rem;
-    font-weight: 700;
+  .kit-card__preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 800 / 520;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .kit-card__contents {
+    margin: 0 0 1rem;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
     color: var(--gray-dark);
   }
 
-  .blueprint-capture-card {
-    background: var(--black);
-    color: var(--white);
-    border: 2px solid var(--black);
-    padding: 2rem;
-    box-shadow: 10px 10px 0 var(--neon);
+  .kit-card__footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-light);
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .kit-card__footer .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .kits-capture {
     position: sticky;
     top: 6rem;
   }
 
-  .capture-copy {
-    font-size: 0.92rem;
-    color: rgba(255, 255, 255, 0.8);
-    margin: 0.75rem 0 1.5rem;
-    line-height: 1.6;
-  }
-
-  .capture-form {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .capture-field label {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.35rem;
-    color: var(--neon);
-  }
-
-  .capture-field input,
-  .capture-field select {
-    width: 100%;
-    padding: 0.75rem 0.85rem;
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    background: #141414;
-    color: var(--white);
-    font-size: 0.92rem;
-  }
-
-  .capture-field input:focus,
-  .capture-field select:focus {
-    outline: 2px solid var(--neon);
-    border-color: var(--neon);
-  }
-
-  .capture-status {
-    min-height: 1.25rem;
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin: 0;
-  }
-
-  .capture-status.is-success { color: var(--neon); }
-  .capture-status.is-error { color: #ff8a80; }
-  .capture-download.hidden { display: none; }
-
   @media (max-width: 960px) {
-    .blueprints-layout {
+    .kits-layout {
       grid-template-columns: 1fr;
     }
-    .blueprint-capture-card {
+    .kits-capture {
       position: static;
     }
   }

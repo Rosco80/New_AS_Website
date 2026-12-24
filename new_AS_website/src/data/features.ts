@@ -1,3 +1,5 @@
+import type { KitId } from '../lib/kitCalculators';
+
 export interface FeatureStep {
   step: string;
   title: string;
@@ -480,56 +482,75 @@ export function mergeResourcesWithAddOns(
   ];
 }
 
-export interface FreeBlueprintItem {
-  id: string;
+export interface LeadKit {
+  id: KitId;
+  featureSlug: string;
   category: string;
-  format: string;
   title: string;
-  description: string;
-  includes: string;
-  downloadUrl: string;
-  downloadFilename: string;
+  promise: string;
+  contents: string[];
+  previewImage: string;
+  pdfUrl: string;
+  pdfFilename: string;
+  xlsxUrl: string;
+  xlsxFilename: string;
 }
 
-export const FREE_BLUEPRINTS: FreeBlueprintItem[] = [
+export const LEAD_KITS: LeadKit[] = [
   {
-    id: 'pdpa-whatsapp-triage-blueprint',
+    id: 'whatsapp-lead-leakage',
+    featureSlug: 'whatsapp-lead-qualifier',
     category: 'Lead & WhatsApp',
-    format: 'n8n JSON + Prompt Pack',
-    title: 'PDPA-Compliant WhatsApp AI Triage Blueprint',
-    description: 'Starter n8n webhook flow with message debounce, deterministic STOP/BERHENTI opt-out gate, and CRM webhook mapping.',
-    includes: 'Importable n8n JSON workflow',
-    downloadUrl: '/blueprints/pdpa-whatsapp-triage-blueprint.json',
-    downloadFilename: 'pdpa-whatsapp-triage-blueprint.json'
+    title: 'WhatsApp Lead Leakage Calculator & Response-Time Playbook',
+    promise: 'See how much revenue slow and after-hours WhatsApp replies cost you each month.',
+    contents: ['Lead leakage calculator (Excel)', '5-minute mystery-shop scorecard', 'Qualification and PDPA opt-out reply scripts'],
+    previewImage: '/kits/previews/whatsapp-lead-leakage.webp',
+    pdfUrl: '/kits/whatsapp-lead-leakage-playbook.pdf',
+    pdfFilename: 'whatsapp-lead-leakage-playbook.pdf',
+    xlsxUrl: '/kits/whatsapp-lead-leakage-calculator.xlsx',
+    xlsxFilename: 'whatsapp-lead-leakage-calculator.xlsx'
   },
   {
-    id: 'lhdn-myinvois-validation-checklist',
+    id: 'myinvois-readiness',
+    featureSlug: 'lhdn-myinvois-connector',
     category: 'Finance & Compliance',
-    format: 'Checklist + JSON Field Map',
-    title: 'LHDN MyInvois 2026 Pre-Validation Checklist',
-    description: 'Field-by-field TIN, BRN, MSIC, SST, >RM10,000 individual routing, and consolidated batch readiness sheet.',
-    includes: 'Schema field matrix + exception triage SOP',
-    downloadUrl: '/blueprints/lhdn-myinvois-validation-checklist.md',
-    downloadFilename: 'lhdn-myinvois-validation-checklist.md'
+    title: 'LHDN MyInvois Readiness & Penalty-Risk Self-Audit Kit',
+    promise: 'Check whether you are in scope, then score your readiness Red, Amber or Green.',
+    contents: ['Readiness scorecard (Excel)', 'Client and supplier TIN collection messages', 'Cost comparison: manual portal vs ERP upgrade vs connector'],
+    previewImage: '/kits/previews/myinvois-readiness.webp',
+    pdfUrl: '/kits/myinvois-readiness-kit.pdf',
+    pdfFilename: 'myinvois-readiness-kit.pdf',
+    xlsxUrl: '/kits/myinvois-readiness-scorecard.xlsx',
+    xlsxFilename: 'myinvois-readiness-scorecard.xlsx'
   },
   {
-    id: 'pdf-accounting-matching-spec',
+    id: 'manual-ap-cost',
+    featureSlug: 'pdf-invoice-accounting-extractor',
     category: 'Back-Office & Accounts',
-    format: 'Python Spec + CSV Map',
-    title: 'PDF Invoice-to-Accounting 3-Way Match Spec',
-    description: 'Clean extraction schema and line-item arithmetic verification rules formatted for AutoCount, SQL Accounting, and Xero.',
-    includes: 'JSON schema + AutoCount/SQL CSV map',
-    downloadUrl: '/blueprints/pdf-accounting-matching-spec.md',
-    downloadFilename: 'pdf-accounting-matching-spec.md'
+    title: 'Manual Bookkeeping Cost Calculator & Month-End Audit SOP',
+    promise: 'Work out the hours, rework and money your team burns keying supplier invoices.',
+    contents: ['Hidden cost of manual AP calculator (Excel)', '1-page 3-way match and duplicate-billing SOP', 'Works with AutoCount, SQL Accounting and Xero'],
+    previewImage: '/kits/previews/manual-ap-cost.webp',
+    pdfUrl: '/kits/manual-ap-cost-sop.pdf',
+    pdfFilename: 'manual-ap-cost-sop.pdf',
+    xlsxUrl: '/kits/manual-ap-cost-calculator.xlsx',
+    xlsxFilename: 'manual-ap-cost-calculator.xlsx'
   },
   {
-    id: 'clinic-noshow-reminder-templates',
+    id: 'clinic-no-show',
+    featureSlug: 'clinic-patient-intake-ai',
     category: 'Healthcare & Clinics',
-    format: 'Approved Meta Templates',
-    title: 'Clinic No-Show Recovery & Reminder Templates',
-    description: 'Ready-to-submit 48h confirmation, 24h preparation, and post-visit follow-up WhatsApp message templates.',
-    includes: 'EN / BM / Mandarin template copy',
-    downloadUrl: '/blueprints/clinic-noshow-reminder-templates.md',
-    downloadFilename: 'clinic-noshow-reminder-templates.md'
+    title: 'Clinic No-Show Revenue Calculator & Front-Desk Recovery Kit',
+    promise: 'Find out how much revenue no-shows cost your clinic each year, and how much a 40% drop brings back.',
+    contents: ['No-show revenue leak calculator (Excel)', 'Front-desk reminder and waitlist scripts', '10-question front-desk bottleneck audit'],
+    previewImage: '/kits/previews/clinic-no-show.webp',
+    pdfUrl: '/kits/clinic-no-show-recovery-kit.pdf',
+    pdfFilename: 'clinic-no-show-recovery-kit.pdf',
+    xlsxUrl: '/kits/clinic-no-show-calculator.xlsx',
+    xlsxFilename: 'clinic-no-show-calculator.xlsx'
   }
 ];
+
+export function getKitForFeature(slug: string): LeadKit | undefined {
+  return LEAD_KITS.find((k) => k.featureSlug === slug);
+}
