@@ -151,11 +151,32 @@ const unitSuffix = (input: KitInput): string => {
       root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-input]').forEach((el) => {
         const id = el.dataset.input!;
         if (el.dataset.kind === 'yesno') values[id] = (el as HTMLInputElement).checked;
-        else if (el.dataset.kind === 'number') values[id] = Number(el.value);
+        else if (el.dataset.kind === 'number') values[id] = clamp(el as HTMLInputElement);
         else values[id] = el.value;
       });
       return values;
     };
+
+    // Typing can go past the field's min/max (e.g. "1015" in a % field), so
+    // the calculation always uses the value capped to the field's range.
+    function clamp(el: HTMLInputElement): number {
+      const n = Number(el.value);
+      if (!Number.isFinite(n)) return 0;
+      const min = el.min === '' ? -Infinity : Number(el.min);
+      const max = el.max === '' ? Infinity : Number(el.max);
+      return Math.min(Math.max(n, min), max);
+    }
+
+    // When the visitor leaves an out-of-range field, show the capped value.
+    root.addEventListener('change', (event) => {
+      const el = event.target as HTMLInputElement;
+      if (!el.matches('input[data-kind="number"]') || el.value === '') return;
+      const capped = clamp(el);
+      if (capped !== Number(el.value)) {
+        el.value = String(capped);
+        render(true);
+      }
+    });
 
     const render = (emit: boolean) => {
       const values = read();
