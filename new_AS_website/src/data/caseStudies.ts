@@ -7,15 +7,15 @@ export const caseStudies: Record<string, any> = {
   client: 'Yap Chan Kor',
   country: 'Malaysia',
   headline: '40% fewer no-shows across four clinic branches.',
-  resultLine: '40% fewer no-shows in the first two months, at an average of RM 1,070.95 per patient visit.',
+  resultLine: '40% fewer no-shows in the first two months, worth about RM 14,500 a month in patient visits kept.',
   results: {
     items: [
       { value: '40%', label: 'fewer no-shows in the first two months' },
-      { value: 'RM 1,070.95', label: 'average value of a patient visit, so every no-show avoided is revenue kept' },
+      { value: 'RM 14,500', label: 'a month in patient visits kept that would otherwise have been no-shows' },
       { value: 'Front desk', label: 'freed from answering booking questions and sending reminders by hand' },
       { value: 'Ad to patient', label: 'every booking traced back to the campaign that paid for it' },
     ],
-    note: 'Figures reported by the clinic: no-shows for the first two months after launch, and its average patient visit value.',
+    note: 'Figures from the clinic’s own records. The 40% compares no-shows before reminders (October 2026) with reminded patients after launch. The monthly value is more cautious: it compares patients who got a WhatsApp reminder with patients who did not, in the same months (November and December 2026), at the clinic’s average visit value of RM 1,070.95.',
   },
   changed: [
     'Patients get answers and book on WhatsApp at any hour, in English, Malay or Chinese, without waiting for the front desk.',

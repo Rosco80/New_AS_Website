@@ -21,11 +21,11 @@ export const caseStudyCards: CaseStudyCard[] = [
     client: 'Yap Chan Kor (MY)',
     headline: '40% fewer no-shows across four clinic branches.',
     image: '/case-studies/yap-chan-kor/patient-guide-en.png',
-    points: ['40% fewer no-shows', 'RM 1,070.95 per visit', 'Front desk freed up', 'Ads traced to patients'],
+    points: ['40% fewer no-shows', 'About RM 14,500 a month kept', 'Front desk freed up', 'Ads traced to patients'],
     ms: {
       tag: 'Sistem Klinik',
       headline: '40% kurang pesakit tidak hadir di empat cawangan klinik.',
-      points: ['40% kurang tidak hadir', 'RM 1,070.95 setiap lawatan', 'Kaunter hadapan lebih lapang', 'Iklan dijejak ke pesakit'],
+      points: ['40% kurang tidak hadir', 'Kira-kira RM 14,500 sebulan', 'Kaunter hadapan lebih lapang', 'Iklan dijejak ke pesakit'],
     },
   },
   {
