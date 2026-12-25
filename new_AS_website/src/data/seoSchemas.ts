@@ -62,7 +62,7 @@ export const SELF_AUDIT_FAQ_SCHEMA = {
       "name": "What four operational bottlenecks does the audit score?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It scores (1) Lead Response Speed across WhatsApp and web inquiries, (2) Document and Invoice Admin including PDF extraction and LHDN MyInvois workflows, (3) CRM and Data Hygiene, and (4) Exception Ownership for human-in-the-loop escalations."
+        "text": "It scores (1) Lead Response Speed across email, web and messaging enquiries (WhatsApp included), (2) Document and Invoice Admin including PDF extraction and e-invoicing workflows such as LHDN MyInvois in Malaysia, (3) CRM and Data Hygiene, and (4) Exception Ownership for human-in-the-loop escalations."
       }
     }
   ]

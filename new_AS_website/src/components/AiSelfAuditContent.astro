@@ -1,3 +1,26 @@
+---
+// The Malaysian pages (/my, /ms) name WhatsApp and LHDN MyInvois; the global and UK pages stay country-neutral.
+const pathname = new URL(Astro.request.url).pathname;
+const isMalaysia = pathname.startsWith('/my') || pathname.startsWith('/ms');
+
+const copy = isMalaysia
+    ? {
+          intro: 'Built for SME founders, clinic directors, finance controllers, and ops managers running 5–100+ staff teams that still rely on manual WhatsApp follow-ups, spreadsheet tracking, or PDF data re-keying.',
+          lead: 'Benchmarks WhatsApp and web enquiry triage latency, after-hours drop-off, and automated appointment qualification coverage.',
+          documents: 'Audits supplier PDF re-keying, delivery order matching, LHDN MyInvois readiness, and monthly close overtime exposure.',
+          exceptions: 'Evaluates human-in-the-loop escalation triggers, missing TIN/PO alerts, complaint handoffs, and audit logging discipline.',
+          quickWin: 'Automate WhatsApp FAQ triage + CRM logging to reclaim 14 hrs/wk',
+          core: 'Connect accounting / MyInvois validation with human exception alerts',
+      }
+    : {
+          intro: 'Built for SME founders, clinic directors, finance controllers, and ops managers running 5–100+ staff teams that still rely on manual email and messaging follow-ups, spreadsheet tracking, or PDF data re-keying.',
+          lead: 'Benchmarks email, web form, and messaging enquiry triage latency, after-hours drop-off, and automated appointment qualification coverage.',
+          documents: 'Audits supplier PDF re-keying, delivery order matching, e-invoicing and tax-filing readiness, and monthly close overtime exposure.',
+          exceptions: 'Evaluates human-in-the-loop escalation triggers, missing tax ID/PO alerts, complaint handoffs, and audit logging discipline.',
+          quickWin: 'Automate FAQ replies to enquiries + CRM logging to reclaim 14 hrs/wk',
+          core: 'Connect accounting / e-invoicing validation with human exception alerts',
+      };
+---
 <div class="audit-landing">
     <header class="hero-section">
         <div class="container">
@@ -16,19 +39,19 @@
                 <span class="label-micro" style="color: #c4ef17; border-color: #c4ef17;">WHAT THE AUDIT SCORES</span>
                 <h2 id="bottlenecks-heading" class="text-h2" style="color: var(--white); margin-top: 1rem;">4 Operational Bottlenecks Evaluated</h2>
                 <p class="text-body" style="color: rgba(255,255,255,0.78); max-width: 720px; margin-top: 0.75rem;">
-                    Built for SME founders, clinic directors, finance controllers, and ops managers running 5–100+ staff teams that still rely on manual WhatsApp follow-ups, spreadsheet tracking, or PDF data re-keying.
+                    {copy.intro}
                 </p>
             </div>
             <div class="grid-pillars grid-pillars--4">
                 <div class="blueprint-card">
                     <span class="pillar-num" aria-hidden="true">01</span>
                     <h3 class="text-h3">Lead Response Speed</h3>
-                    <p class="text-body-sm">Benchmarks WhatsApp and web enquiry triage latency, after-hours drop-off, and automated appointment qualification coverage.</p>
+                    <p class="text-body-sm">{copy.lead}</p>
                 </div>
                 <div class="blueprint-card active">
                     <span class="pillar-num" aria-hidden="true">02</span>
                     <h3 class="text-h3">Document &amp; Invoice Admin</h3>
-                    <p class="text-body-sm">Audits supplier PDF re-keying, delivery order matching, LHDN MyInvois readiness, and monthly close overtime exposure.</p>
+                    <p class="text-body-sm">{copy.documents}</p>
                 </div>
                 <div class="blueprint-card">
                     <span class="pillar-num" aria-hidden="true">03</span>
@@ -38,7 +61,7 @@
                 <div class="blueprint-card">
                     <span class="pillar-num" aria-hidden="true">04</span>
                     <h3 class="text-h3">Exception Ownership</h3>
-                    <p class="text-body-sm">Evaluates human-in-the-loop escalation triggers, missing TIN/PO alerts, complaint handoffs, and audit logging discipline.</p>
+                    <p class="text-body-sm">{copy.exceptions}</p>
                 </div>
             </div>
         </div>
@@ -50,11 +73,15 @@
                 <div class="text-content">
                     <span class="label-micro" style="color: #c4ef17; border-color: #c4ef17;">SAMPLE DIAGNOSTIC OUTPUT</span>
                     <h2 class="text-h2" style="margin: 1.5rem 0;">Sample Output &amp; 30-60-90 Day Roadmap.</h2>
-                    <p class="text-body" style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.84);">Every audit generates a plain-English scorecard plus ranked build priorities matched to your stack—whether you need <a href="/features/whatsapp-lead-qualifier">WhatsApp Lead Qualification</a>, <a href="/features/lhdn-myinvois-connector">LHDN MyInvois sync</a>, or <a href="/features/pdf-invoice-accounting-extractor">PDF invoice extraction</a>.</p>
+                    <p class="text-body" style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.84);">Every audit generates a plain-English scorecard plus ranked build priorities matched to your stack—{isMalaysia ? (
+                        <>whether you need <a href="/features/whatsapp-lead-qualifier">WhatsApp Lead Qualification</a>, <a href="/features/lhdn-myinvois-connector">LHDN MyInvois sync</a>, or <a href="/features/pdf-invoice-accounting-extractor">PDF invoice extraction</a>.</>
+                    ) : (
+                        <>whether you need lead qualification, accounting sync, or <a href="/features/pdf-invoice-accounting-extractor">PDF invoice extraction</a>.</>
+                    )}</p>
                     <ul class="check-list">
                         <li><span><strong>Bottleneck Score (0–100):</strong> Sub-scores across Lead Response, Document Admin, CRM Hygiene &amp; Exception Ownership</span></li>
-                        <li><span><strong>Sample Quick Win (Days 1–30):</strong> Automate WhatsApp FAQ triage + CRM logging to reclaim 14 hrs/wk</span></li>
-                        <li><span><strong>Core Pipeline (Days 31–60):</strong> Connect accounting / MyInvois validation with human exception alerts</span></li>
+                        <li><span><strong>Sample Quick Win (Days 1–30):</strong> {copy.quickWin}</span></li>
+                        <li><span><strong>Core Pipeline (Days 31–60):</strong> {copy.core}</span></li>
                         <li><span><strong>Scale Phase (Days 61–90):</strong> Full executive KPI dashboard + multi-branch reconciliation</span></li>
                     </ul>
                 </div>
