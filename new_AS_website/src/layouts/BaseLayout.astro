@@ -274,7 +274,8 @@ const fontsHref = `https://fonts.googleapis.com/css2?${fontFamilies}&display=swa
 		    if (p && p.register_once) p.register_once({ first_landing_page: location.pathname });
 		    function classify(href) {
 		      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return 'whatsapp_click';
-		      if (/consultation/i.test(href)) return 'booking_click';
+		      if (/consultation|^https:\/\/cal\.com\/autoflow-solutions\//i.test(href)) return 'booking_click';
+		      if (/\/services#request$/i.test(href)) return 'brief_cta_click';
 		      if (/^\/self-audit(\/|\?|$)|ai-self-audit\.autoflow-solutions\.com/i.test(href)) return 'self_audit_start';
 		      if (/^\/(my\/|ms\/|uk\/)?ai-self-audit(\/|\?|$)/i.test(href)) return 'self_audit_cta_click';
 		      return null;
@@ -323,16 +324,28 @@ const fontsHref = `https://fonts.googleapis.com/css2?${fontFamilies}&display=swa
 		    ]
 		  }
 		</script>
-		<!-- Cal.com embed — lazy loaded on first interaction to avoid cookie bloat -->
+		<!-- Cal.com embed, lazy loaded on first interaction to avoid cookie bloat.
+		     Every link to cal.com/autoflow-solutions/... opens as a popup once the embed has loaded;
+		     before that (or if it is blocked) the link simply opens the cal.com booking page. -->
 		<script is:inline>
 			(function() {
-				if (!document.querySelector('[data-cal-link]')) return;
+				var CAL_LINKS = 'a[href^="https://cal.com/autoflow-solutions/"]';
+				if (!document.querySelector('[data-cal-link], ' + CAL_LINKS)) return;
 				var calInitialized = false;
+				var calReady = false;
+				document.addEventListener('click', function (e) {
+					var a = e.target && e.target.closest ? e.target.closest(CAL_LINKS) : null;
+					if (!a || !calReady || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+					e.preventDefault();
+					window.Cal('modal', { calLink: a.getAttribute('href').replace('https://cal.com/', ''), config: { layout: 'month_view' } });
+				});
 				function loadCal() {
 					if (calInitialized) return;
 					calInitialized = true;
 					(function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; typeof namespace === "string" ? (cal.ns[namespace] = cal.ns[namespace] || api) : p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 					Cal("init", {origin:"https://cal.com"});
+					var embedScript = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+					if (embedScript) embedScript.addEventListener('load', function () { calReady = true; });
 					Cal("ui", {"styles":{"branding":{"brandColor":"#000000"}},"hideEventTypeDetails":false,"layout":"month_view"});
 					Cal("on", {
 						action: "bookingSuccessful",

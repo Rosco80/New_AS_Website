@@ -47,22 +47,22 @@
     },
     {
       "source": "/consultation",
-      "destination": "/self-audit/consultation",
+      "destination": "https://cal.com/autoflow-solutions/book-a-discovery-call",
       "permanent": false
     },
     {
       "source": "/my/consultation",
-      "destination": "/self-audit/consultation",
+      "destination": "https://cal.com/autoflow-solutions/book-a-discovery-call",
       "permanent": false
     },
     {
       "source": "/uk/consultation",
-      "destination": "/self-audit/consultation",
+      "destination": "https://cal.com/autoflow-solutions/book-a-discovery-call",
       "permanent": false
     },
     {
       "source": "/ms/consultation",
-      "destination": "/self-audit/consultation",
+      "destination": "https://cal.com/autoflow-solutions/book-a-discovery-call",
       "permanent": false
     },
     {

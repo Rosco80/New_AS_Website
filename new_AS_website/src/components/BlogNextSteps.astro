@@ -1,4 +1,6 @@
 ---
+import { BOOK_CALL_URL } from '../lib/cta';
+
 interface Props {
   slug: string;
   title: string;
@@ -102,12 +104,12 @@ if (/whatsapp|lead|chat|follow|inquiry/.test(text)) {
 }
 
 const roiUrl = `${roiBase}?tier=${match.tier}&hours=${match.hours}&staff=${match.staff}${currencyParam}`;
-const auditHref = isMy ? '/my/ai-self-audit' : isMs ? '/ms/ai-self-audit' : locale === 'uk' ? '/uk/ai-self-audit' : '/ai-self-audit';
+const bookHref = BOOK_CALL_URL;
 const heading = isMs ? 'Langkah Seterusnya untuk Pasukan Anda' : 'Put This Into Practice';
-const auditLabel = isMs ? 'Mula Audit Kendiri AI Percuma' : 'Start Free AI Self Audit';
-const auditDesc = isMs
-  ? 'Kenal pasti kesesakan operasi paling mahal dalam perniagaan anda dalam 5 minit.'
-  : 'Identify your highest-ROI automation bottlenecks in 5 minutes.';
+const bookLabel = isMs ? 'Tempah Panggilan Percuma 30 Minit' : 'Book a Free 30-Min Call';
+const bookDesc = isMs
+  ? 'Kami semak aliran kerja anda dan beritahu apa yang patut diautomasikan dahulu. Tanpa komitmen.'
+  : 'We look at your workflow and tell you what to automate first. No obligation.';
 const roiLabel = isMs ? 'Kira ROI Kes Guna Ini' : 'Calculate ROI for This Use Case';
 const roiDesc = isMs
   ? 'Dipramuat untuk aliran kerja ini — lihat penjimatan tahunan dan tempoh pulangan.'
@@ -124,10 +126,10 @@ const roiDesc = isMs
         <strong class="next-step-title">{match.label} →</strong>
         <span class="next-step-desc">{match.desc}</span>
       </a>
-      <a href={auditHref} class="next-step-card">
-        <span class="label-micro">02 // ASSESSMENT</span>
-        <strong class="next-step-title">{auditLabel} →</strong>
-        <span class="next-step-desc">{auditDesc}</span>
+      <a href={bookHref} class="next-step-card">
+        <span class="label-micro">02 // TALK IT THROUGH</span>
+        <strong class="next-step-title">{bookLabel} →</strong>
+        <span class="next-step-desc">{bookDesc}</span>
       </a>
       <a href={roiUrl} class="next-step-card">
         <span class="label-micro">03 // ROI FORECASTER</span>

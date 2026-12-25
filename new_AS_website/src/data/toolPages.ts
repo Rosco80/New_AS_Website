@@ -4,6 +4,8 @@
 // n8n and Zoho: no client builds to cite, so those pages describe capability only.
 // HighLevel and Voiceflow: client builds exist but are unnamed, so they are mentioned without detail.
 
+import { BOOK_CALL_URL, CTA_LABELS, briefHref } from '../lib/cta';
+
 export type Market = 'my' | 'uk';
 export type ToolSlug = 'n8n' | 'make' | 'highlevel' | 'zoho' | 'voiceflow';
 
@@ -115,7 +117,7 @@ const UK: MarketConfig = {
 const MARKETS: Record<Market, MarketConfig> = { my: MY, uk: UK };
 
 const process = [
-  { title: 'Free AI Self-Audit', body: 'A short assessment that shows which process costs you the most hours, so the first build is the one that pays back first.' },
+  { title: 'Free 30-minute call', body: 'We go through how your team works today and find the process that costs you the most hours, so the first build is the one that pays back first.' },
   { title: 'Fixed scope and price', body: 'You get a written scope, the platform we recommend and why, and a fixed setup price before any work starts.' },
   { title: 'Built on your accounts', body: 'Everything runs on accounts in your company name. Platform and AI usage fees are billed to you directly, with no markup from us.' },
   { title: 'Handover and monitoring', body: 'You get documentation and a walkthrough. The monthly retainer covers monitoring, fixes and small changes.' },
@@ -124,8 +126,8 @@ export const toolProcess = process;
 
 function ctas(m: MarketConfig) {
   return {
-    primaryCta: { label: 'Free AI Self-Audit', href: `${m.prefix}/ai-self-audit` },
-    secondaryCta: { label: 'Book a discovery call', href: `${m.prefix}/consultation` },
+    primaryCta: { label: CTA_LABELS.en.book, href: BOOK_CALL_URL },
+    secondaryCta: { label: CTA_LABELS.en.brief, href: briefHref(m.prefix) },
   };
 }
 
@@ -166,7 +168,7 @@ function n8n(m: MarketConfig): ToolPageContent {
     slug: 'n8n',
     serviceName: `n8n automation agency ${m.placeShort}`,
     title: `n8n Agency ${m.placeShort}: Self-Hosted Workflow Automation`,
-    description: `n8n workflow design, self-hosting and AI agents for ${m.adj} businesses. Fixed-scope builds from ${m.entryPrice}, on infrastructure you own. Free AI Self-Audit.`,
+    description: `n8n workflow design, self-hosting and AI agents for ${m.adj} businesses. Fixed-scope builds from ${m.entryPrice}, on infrastructure you own. Free 30-minute call.`,
     badge: 'Platform: n8n',
     h1: ['n8n AGENCY', `${isMY ? 'MALAYSIA' : 'UNITED KINGDOM'}.`],
     subhead: 'Self-hosted workflow automation and AI agents, built and run for you',

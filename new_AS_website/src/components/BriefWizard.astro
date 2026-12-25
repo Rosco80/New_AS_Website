@@ -9,6 +9,8 @@ interface Props {
   submitLabel?: string;
 }
 
+import { BOOK_CALL_URL } from '../lib/cta';
+
 const { lang = 'en', formLocale, websitePlaceholder = 'https://yourcompany.com', submitLabel } = Astro.props;
 
 const T = {
@@ -39,6 +41,8 @@ const T = {
     pick: 'Please choose one option to continue.',
     fill: 'Please fill in the highlighted fields.',
     done: "Brief received. We'll review it and get back to you shortly.",
+    bookPrompt: 'Want to skip the emails? Pick a time for a free 30-minute call now.',
+    bookCta: 'Pick a call time →',
     errGeneric: 'Something went wrong. Please try again or email us directly.',
     errFreemail: 'Please use a work email address (free email providers like Gmail or Yahoo are not accepted).'
   },
@@ -69,6 +73,8 @@ const T = {
     pick: 'Sila pilih satu jawapan untuk teruskan.',
     fill: 'Sila isi ruangan yang ditanda.',
     done: 'Brif diterima. Kami akan semak dan menghubungi anda tidak lama lagi.',
+    bookPrompt: 'Mahu terus berbincang? Pilih masa untuk panggilan percuma 30 minit sekarang.',
+    bookCta: 'Pilih masa panggilan →',
     errGeneric: 'Ralat berlaku. Sila cuba lagi atau hubungi kami terus melalui emel.',
     errFreemail: 'Sila gunakan alamat emel kerja (penyedia emel percuma seperti Gmail atau Yahoo tidak diterima).'
   }
@@ -153,6 +159,11 @@ const steps = [T.q1, T.q2, T.q3, T.q4];
 
   <p class="brief-wizard__status" role="status" aria-live="polite" data-status></p>
 
+  <div class="brief-wizard__book" data-book hidden>
+    <p>{T.bookPrompt}</p>
+    <a href={BOOK_CALL_URL} class="brief-wizard__next brief-wizard__book-link">{T.bookCta}</a>
+  </div>
+
   <div class="brief-wizard__nav">
     <button type="button" class="brief-wizard__back" data-back hidden>{T.back}</button>
     <button type="button" class="btn-submit-pill brief-wizard__next" data-next>{T.next}</button>
@@ -171,6 +182,7 @@ const steps = [T.q1, T.q2, T.q3, T.q4];
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     const count = form.querySelector<HTMLElement>('[data-count]')!;
     const bar = form.querySelector<HTMLElement>('[data-bar]')!;
+    const bookBlock = form.querySelector<HTMLElement>('[data-book]')!;
     const msg = form.dataset;
     const submitLabel = submit.textContent || '';
     let current = 0;
@@ -267,6 +279,9 @@ const steps = [T.q1, T.q2, T.q3, T.q4];
         submit.hidden = true;
         bar.style.width = '100%';
         setStatus(msg.msgDone || '', 'success');
+        bookBlock.hidden = false;
+        const ph = (window as unknown as { posthog?: { capture?: (e: string, p: object) => void } }).posthog;
+        ph?.capture?.('brief_submitted', { landing_page: window.location.pathname, locale: msg.locale || 'en' });
         status.setAttribute('tabindex', '-1');
         status.focus();
       } catch (err) {
@@ -430,6 +445,26 @@ const steps = [T.q1, T.q2, T.q3, T.q4];
     background: rgba(212, 255, 0, 0.25);
     border: 2px solid var(--black, #050505);
     font-size: 1rem;
+  }
+
+  .brief-wizard__book {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .brief-wizard__book[hidden] {
+    display: none;
+  }
+
+  .brief-wizard__book p {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .brief-wizard__book-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
   }
 
   .brief-wizard__nav {
