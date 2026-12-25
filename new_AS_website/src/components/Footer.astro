@@ -78,7 +78,7 @@ const labels = {
                     <span class="label-micro">{labels.solutionsLabel}</span>
                     <a href={isMy ? '/my/pricing' : '/pricing'}>{labels.pricing}</a>
                     <a href={isMy ? '/my/whatsapp-automation' : '/whatsapp-automation'}>{labels.whatsapp}</a>
-                    <a href="/my/lhdn-myinvois-automation">{labels.myinvois}</a>
+                    {langPrefix !== '' && <a href="/my/lhdn-myinvois-automation">{labels.myinvois}</a>}
                     <a href={localizePath('/healthcare-automation')}>{labels.healthcare}</a>
                     <a href={localizePath('/logistics-automation')}>{labels.logistics}</a>
                     <a href={localizePath('/ecommerce-automation')}>{labels.ecommerce}</a>
