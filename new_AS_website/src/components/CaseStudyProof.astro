@@ -14,7 +14,7 @@ interface Props {
 const {
   slugs,
   label = 'Proof, not promises',
-  heading = 'Systems we have built and shipped',
+  heading = 'What we did for businesses like yours',
   intro,
   gray = false,
 } = Astro.props;
@@ -38,7 +38,7 @@ const items = slugs
           <div class="blueprint-cell">
             <span class="cell-id">{cs.tag} · {cs.country}</span>
             <h3 class="text-h3" style="margin-top: 0.5rem;">{cs.client}</h3>
-            <p class="text-body" style="margin-top: 1rem;">{cs.headline}</p>
+            <p class="text-body" style="margin-top: 1rem; font-weight: 600;">{cs.resultLine ?? cs.headline}</p>
             <p style="margin-top: 1.25rem;">
               <a href={`/case-studies/${slug}`} class="case-proof-link">
                 Read the {cs.client} case study <span aria-hidden="true">→</span>

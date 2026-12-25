@@ -1,7 +1,8 @@
 ---
+import CaseStudyProof from '../components/CaseStudyProof.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const title = "Healthcare Automation — AI for Clinics & Medical Practices";
+const title = "Healthcare Automation: AI for Clinics & Medical Practices";
 const description = "Automate appointment booking, patient follow-ups, and admin workflows for clinics and healthcare providers. Compliant AI implementation. Free audit.";
 
 const serviceSchema = {
@@ -25,7 +26,7 @@ const faqSchema = {
       "name": "Are your systems compliant with healthcare data regulations?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We build healthcare automation with data compliance as a baseline requirement — data handling protocols, access controls, and audit trails included."
+        "text": "Yes. We build healthcare automation with data compliance as a baseline requirement: data handling protocols, access controls, and audit trails included."
       }
     },
     {
@@ -119,4 +120,5 @@ const schemaData = [serviceSchema, faqSchema];
             </div>
         </div>
     </section>
+    <CaseStudyProof slugs={['yap-chan-kor']} label="Proof, not promises" heading="What a clinic system did for a 4-branch clinic" gray />
 </BaseLayout>

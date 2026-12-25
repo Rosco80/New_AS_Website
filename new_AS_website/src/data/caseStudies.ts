@@ -6,7 +6,28 @@ export const caseStudies: Record<string, any> = {
   tag: 'Connected AI System',
   client: 'Yap Chan Kor',
   country: 'Malaysia',
-  headline: 'One connected system: an AI ad dashboard, a WhatsApp chatbot, and the clinic CRM.',
+  headline: '40% fewer no-shows across four clinic branches.',
+  resultLine: '40% fewer no-shows in the first two months, and every booked patient traced back to the ad that paid for it.',
+  results: {
+    items: [
+      { value: '40%', label: 'fewer no-shows in the first two months' },
+      { value: 'Front desk', label: 'freed from answering booking questions and sending reminders by hand' },
+      { value: 'Ad to patient', label: 'every booking traced back to the campaign that paid for it' },
+    ],
+    note: 'No-show figure reported by the clinic for the first two months after launch.',
+  },
+  changed: [
+    'Patients get answers and book on WhatsApp at any hour, in English, Malay or Chinese, without waiting for the front desk.',
+    'Reminders and recovery guides go out on their own, so fewer patients forget or skip their appointment.',
+    'Every booking is tagged to the ad that brought the patient in, so the owner can see which campaigns pay and which waste money.',
+    'The AI suggests ad changes, but nothing touches the live ad budget without approval.',
+    'All four branches work from one clinic system the clinic owns, instead of renting software it could not change.',
+  ],
+  quote: {
+    text: 'Our AI assistant handles bookings, answers treatment questions, and sends reminders. Reduced no-shows by 40% and freed up front desk staff completely.',
+    name: 'YT Yap',
+    role: 'Owner, Yap Chan Kor',
+  },
   summary:
     'A four-branch pain-treatment clinic ran its ads, its patient chats, and its clinic operations in three separate places, with no line from ad spend to a booked patient. Autoflow built the connected system: an AI marketing dashboard, an AI WhatsApp chatbot, and a clinic CRM that share one attribution spine.',
   role:
@@ -103,7 +124,15 @@ export const caseStudies: Record<string, any> = {
   tag: 'Operations Platform',
   client: 'Rent A Car in Kenya',
   country: 'Kenya',
-  headline: 'Two apps, one backend: a booking front end and the ops system that runs the fleet.',
+  headline: 'Tourists book and pay from abroad, and the whole fleet runs from one system.',
+  resultLine: 'Tourists book and pay online in five languages, by card or M-Pesa, and the owner gets daily ops and weekly finance numbers without asking.',
+  outcomes: [
+    'Overseas tourists book and pay in their own language, by international card or M-Pesa.',
+    'A booking is only marked paid when the money has actually landed, and the invoice drafts itself.',
+    'Prices cannot be changed at checkout, so every booking is paid at the real price.',
+    'The owner gets a daily operations digest and a weekly finance brief without pulling a report.',
+    'Every vehicle’s servicing and defects are logged and assigned, not remembered.',
+  ],
   summary:
     'A Nairobi safari 4x4 hire business needed to take bookings and payments from international tourists and run the whole operation behind them. Autoflow built the multilingual booking site and the back-office platform on one shared backend.',
   role:
@@ -192,6 +221,14 @@ export const caseStudies: Record<string, any> = {
   client: 'STEM Agro',
   country: 'Agri-tech',
   headline: 'Turning fragmented farm data into pest and disease decisions a manager can trust.',
+  resultLine: 'Spreadsheets, WhatsApp photos and PDFs turned into one view that shows a farm manager where the pests are and what to do next.',
+  outcomes: [
+    'Scouts record every trap in the greenhouse, even with no signal, and no reading gets lost.',
+    'Pests are counted automatically, and any doubtful count is checked by a person before a manager sees it.',
+    'Managers see where the problem is, down to the greenhouse line, with a clear next step and the evidence behind it.',
+    'The numbers come from fixed rules, never an AI guess, so a manager is not pointed at the wrong spray.',
+  ],
+  outcomesNote: 'The field app and data foundation are delivered and accepted by the client. The decision layer is now in its live pilot.',
   summary:
     'STEM Agro’s farm data lived in spreadsheets, WhatsApp, and PDFs. Autoflow built the platform that runs the whole decision loop: scouts capture in the greenhouse, deterministic code counts the pests, and farm managers get heatmaps, an explainable Farm Health Score, agronomy interpretation, and clear next-step recommendations. The AI assembles the report; it never invents the numbers. The foundation and field app are delivered and client-accepted, with the intelligence layer going into its live pilot.',
   role:
@@ -290,6 +327,13 @@ export const caseStudies: Record<string, any> = {
   client: 'Genera Software',
   country: 'United Kingdom',
   headline: 'From demo request to active trial, without anyone having to chase.',
+  resultLine: 'Every demo request followed up on its own, from first enquiry to active trial, so a small team never has to chase.',
+  outcomes: [
+    'No demo request is missed: every enquiry gets a personal welcome and a booking link the moment it arrives.',
+    'Follow-up runs itself and stops the moment someone signs up, so nobody is chased for something they already did.',
+    'Trial users get setup help matched to how their business runs, and a nudge only when a step is still missing.',
+    'Every "not now" is logged with its reason, so the team can see what stops people buying.',
+  ],
   summary:
     'Genera had a working product for UK dog-care businesses and no engine around it to turn a website visitor into an active, paying user. Autoflow built the full path on the tools Genera already used, Make.com, Brevo, and Cal.com: demo request, booked call, trial, and a 31-day onboarding that reacts to what each business actually does in the app.',
   role:
@@ -396,7 +440,15 @@ export const caseStudies: Record<string, any> = {
   tag: 'Back-Office Automation',
   client: 'Accounting practice',
   country: 'Italy',
-  headline: 'An accounting back office that reads the paperwork, files it, and reminds clients on time.',
+  headline: 'Two people’s worth of manual typing gone. Zero late tax reminders.',
+  resultLine: '60% fewer manual tasks, 2 fewer people needed, 35% fewer errors and zero late tax reminders.',
+  changed: [
+    'Tax forms, receipts and bank statements are read and typed in automatically, then checked so nothing is entered twice.',
+    'Staff only approve or reject. Filing into the right folder happens on its own.',
+    'Each client gets one reminder email with the total already added up and the forms attached, 10 days, under 10 days and 1 day before the deadline.',
+    'If something is missing, such as a client email address, a person is told before the deadline passes.',
+    'It all runs in the Google Sheets and Drive folders the practice already used. No new software to learn.',
+  ],
   summary:
     'An Italian accounting practice spent its days keying tax forms, receipts, and bank statements by hand and chasing clients before payment deadlines. Autoflow built the back office that does it instead: documents are read and checked automatically, logged to the practice’s sheets, filed in Drive, and every client gets their tax payment reminder, with the right amount and form attached, on time.',
   role:
@@ -447,6 +499,7 @@ export const caseStudies: Record<string, any> = {
   // Client-reported outcomes, supplied by Andrea from the practice.
   results: {
     items: [
+      { value: '60%', label: 'fewer manual tasks' },
       { value: '2 fewer', label: 'people needed for work the team used to do by hand' },
       { value: '35%', label: 'fewer errors, with no mistakes in reminder sends or tax amounts' },
       { value: '0', label: 'late reminders to clients' },
@@ -495,7 +548,14 @@ export const caseStudies: Record<string, any> = {
   tag: 'Industrial AI Diagnostics',
   client: 'Condition monitoring team',
   country: 'USA',
-  headline: 'Valve-leak diagnostics for reciprocating compressors in under two minutes instead of hours.',
+  headline: 'Valve-leak checks cut from hours to under 2 minutes per machine.',
+  resultLine: 'Compressor valve-leak checks cut from 2 to 4 hours of expert time to under 2 minutes per machine, with 93% of known leaks found.',
+  changed: [
+    'Engineers upload the field data they already collect, and the platform flags likely leaking valves in under two minutes.',
+    'Every flag comes with the waveforms behind it, so an engineer checks a finding in minutes instead of reading every channel by eye.',
+    'The aim is to catch a leaking valve early, before one repair turns into a multi-valve rebuild or an unplanned shutdown.',
+    'It gets more accurate as engineers label more of their own data.',
+  ],
   summary:
     'Condition monitoring engineers spent two to four hours per compressor reading Windrock waveforms by hand to spot leaking valves. Autoflow built a web platform that reads the field data, including Windrock\'s undocumented binary format, and flags valve leaks automatically. It detected 93% of known leak cases and returns a result in under two minutes.',
   role:
@@ -547,9 +607,8 @@ export const caseStudies: Record<string, any> = {
     items: [
       { value: '93%', label: 'of known valve-leak cases detected' },
       { value: 'Under 2 min', label: 'from upload to diagnostic result, against 2 to 4 hours by hand' },
-      { value: '12%', label: 'leak probability on a valve known to be healthy, showing clear separation' },
     ],
-    note: 'Validated against historical records where valve condition was confirmed by inspection. The set of known cases is small; the machine-learning layer is designed to improve accuracy as labelled data accumulates.',
+    note: 'Validated against historical records where valve condition was confirmed by inspection. A valve known to be healthy scored a 12% leak probability, a clear gap from the leaking ones. The set of known cases is small, and accuracy is designed to improve as engineers label more data.',
   },
 },
 };

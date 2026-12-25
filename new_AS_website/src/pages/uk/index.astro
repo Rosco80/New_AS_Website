@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyProof from '../../components/CaseStudyProof.astro';
 
 const title = "AI Automation Agency for UK SMEs";
 const description = "Done-for-you AI automation for UK small businesses. Logistics, healthcare, e-commerce, professional services and legal. Free 30-minute call.";
@@ -12,6 +13,7 @@ const description = "Done-for-you AI automation for UK small businesses. Logisti
             <h1 class="text-display">Turn More Inquiries Into Booked Clients With AI-Powered Follow-Up.</h1>
             <p class="text-h3" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Done For You, Built to Deliver ROI</p>
             <p class="text-body-lg" style="margin-bottom: 2.5rem;">Automate lead capture, qualification, CRM updates, and missed inquiry recovery for UK professional service SMEs.</p>
+            <p class="hero-proof" style="font-weight: 600; border-left: 4px solid var(--neon); padding-left: 0.75rem; margin: 1rem 0 1.5rem;">A 4-branch clinic cut no-shows by 40% in two months. An accounting practice took two people&rsquo;s worth of typing off its desk.</p>
             <div class="hero-btns" style="display: flex; gap: 1rem;">
                 <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-solid">Book a Free 30-Min Call</a>
                 <a href="/uk/services#request" class="btn btn-outline">Send a Quick Brief</a>
@@ -121,28 +123,30 @@ const description = "Done-for-you AI automation for UK small businesses. Logisti
     <section class="density-section density-section--gray">
         <div class="container">
             <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
-                <h2 class="text-h2">What this should improve.</h2>
-                <p class="text-body-lg">Outcomes UK SMEs see once the system is in place.</p>
+                <h2 class="text-h2">What it has done for clients.</h2>
+                <p class="text-body-lg">Measured results from client systems in use today.</p>
             </div>
             <div class="outcome-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); background-color: var(--white);">
                 <div class="stat-cell">
                     <span class="stat-figure">40%</span>
-                    <span class="stat-label">Fewer no-shows on booked appointments</span>
-                    <span class="stat-source">After-hours follow-up automation</span>
+                    <span class="stat-label">Fewer no-shows in the first two months</span>
+                    <a class="stat-source" href="/case-studies/yap-chan-kor" style="color: inherit;">Yap Chan Kor, 4-branch clinic, Malaysia</a>
                 </div>
                 <div class="stat-cell">
-                    <span class="stat-figure"><mark>20+</mark></span>
-                    <span class="stat-label">Hours/week given back to the team</span>
-                    <span class="stat-source">Lead capture, CRM sync, routing</span>
+                    <span class="stat-figure">60%</span>
+                    <span class="stat-label">Fewer manual tasks, with 2 fewer people needed</span>
+                    <a class="stat-source" href="/case-studies/accounting-back-office" style="color: inherit;">Accounting practice, Italy</a>
                 </div>
                 <div class="stat-cell">
-                    <span class="stat-figure">&lt;3s</span>
-                    <span class="stat-label">Response time on inbound inquiries</span>
-                    <span class="stat-source">WhatsApp, web chat, forms</span>
+                    <span class="stat-figure">&lt;2 min</span>
+                    <span class="stat-label">Per machine for a leak check that took 2 to 4 hours</span>
+                    <a class="stat-source" href="/case-studies/compressor-diagnostics" style="color: inherit;">Condition monitoring team, USA</a>
                 </div>
             </div>
         </div>
     </section>
+
+    <CaseStudyProof slugs={['yap-chan-kor', 'accounting-back-office', 'genera']} />
 
     <section class="density-section">
         <div class="container">
@@ -214,7 +218,8 @@ const description = "Done-for-you AI automation for UK small businesses. Logisti
     <section class="trust-bar" style="border-top: 2px solid var(--black); padding-bottom: 4rem;">
         <div class="container" style="text-align: center; padding: var(--space-lg) 0;">
             <p class="label-micro">READY TO AUTOMATE YOUR UK OPERATIONS?</p>
-            <h2 class="text-display" style="margin: 2rem 0;">See where automation<br>will pay off first</h2>
+            <h2 class="text-display" style="margin: 2rem 0 1rem;">See where automation<br>will pay off first</h2>
+            <p class="text-body-lg" style="margin-bottom: 2rem;">If it doesn't save at least 10 hours a week or £1.5k in overhead, we won't build it.</p>
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
                 <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-solid" style="background-color: var(--neon); color: var(--black);">Book a Free 30-Min Call</a>
                 <a href="/uk/services#request" class="btn btn-outline" style="border-color: var(--black); color: var(--black);">Send a Quick Brief</a>

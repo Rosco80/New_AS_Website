@@ -48,6 +48,7 @@ const faqSchema = {
             <h1 class="text-display">Turn More Inquiries Into Booked Clients With AI-Powered Follow-Up.</h1>
             <p class="text-h3" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">AI Automation Agency for Malaysian SMEs (From RM 300/mo)</p>
             <p class="text-body-lg">Automate WhatsApp lead capture, LHDN MyInvois invoice extraction, CRM updates, and missed inquiry recovery for Malaysian professional service SMEs.</p>
+            <p class="hero-proof" style="font-weight: 600; border-left: 4px solid var(--neon); padding-left: 0.75rem; margin: 1rem 0 1.5rem;">A 4-branch clinic cut no-shows by 40% in two months. An accounting practice took two people&rsquo;s worth of typing off its desk.</p>
             <div class="hero-btns" style="display: flex; gap: 1rem; flex-wrap: wrap;">
                 <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-solid">Book a Free 30-Min Call</a>
                 <a href="/my/services#request" class="btn btn-outline">Send a Quick Brief</a>
@@ -130,7 +131,7 @@ const faqSchema = {
         <div class="container">
             <div class="section-header">
                 <h2 class="text-h2" style="margin-bottom: 1rem;">What we build.</h2>
-                <p class="text-body-lg">We engineer specific, robust workflows that integrate deeply with the tools you already use.</p>
+                <p class="text-body-lg">We connect the tools you already pay for, so your team stops copying data between them.</p>
             </div>
         </div>
 
@@ -170,28 +171,30 @@ const faqSchema = {
     <section class="density-section density-section--gray">
         <div class="container">
             <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
-                <h2 class="text-h2">What we have shipped.</h2>
-                <p class="text-body-lg">Real systems, running for clients today.</p>
+                <h2 class="text-h2">What it has done for clients.</h2>
+                <p class="text-body-lg">Measured results from client systems in use today.</p>
             </div>
             <div class="outcome-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); background-color: var(--white);">
                 <div class="stat-cell">
-                    <span class="stat-figure">4</span>
-                    <span class="stat-label">Clinic branches on one connected system</span>
-                    <span class="stat-source">Yap Chan Kor, Malaysia</span>
+                    <span class="stat-figure">40%</span>
+                    <span class="stat-label">Fewer no-shows in the first two months</span>
+                    <a class="stat-source" href="/case-studies/yap-chan-kor" style="color: inherit;">Yap Chan Kor, 4-branch clinic, Malaysia</a>
                 </div>
                 <div class="stat-cell">
-                    <span class="stat-figure"><mark>3</mark></span>
-                    <span class="stat-label">Languages in one WhatsApp booking assistant</span>
-                    <span class="stat-source">English, Bahasa Malaysia, Mandarin</span>
+                    <span class="stat-figure">60%</span>
+                    <span class="stat-label">Fewer manual tasks, with 2 fewer people needed</span>
+                    <a class="stat-source" href="/case-studies/accounting-back-office" style="color: inherit;">Accounting practice, Italy</a>
                 </div>
                 <div class="stat-cell">
-                    <span class="stat-figure">10</span>
-                    <span class="stat-label">Make.com scenarios running a demo-to-trial funnel</span>
-                    <span class="stat-source">Genera Software, UK</span>
+                    <span class="stat-figure">&lt;2 min</span>
+                    <span class="stat-label">Per machine for a leak check that took 2 to 4 hours</span>
+                    <a class="stat-source" href="/case-studies/compressor-diagnostics" style="color: inherit;">Condition monitoring team, USA</a>
                 </div>
             </div>
         </div>
     </section>
+
+    <CaseStudyProof slugs={['yap-chan-kor', 'accounting-back-office', 'raci-kenya']} />
 
     <section class="density-section">
         <div class="container">
@@ -225,14 +228,14 @@ const faqSchema = {
 
     <section class="density-section density-section--inverse">
         <div class="container">
-            <h2 class="text-h2" style="margin-bottom: 2rem;">See where automation will pay off first</h2>
+            <h2 class="text-h2" style="margin-bottom: 1rem;">See where automation will pay off first</h2>
+            <p class="text-body-lg" style="margin-bottom: 2rem;">If it doesn't save at least 10 hours a week or $2k in overhead, we won't build it.</p>
             <div class="cta-stripe-actions">
                 <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-neon">Book a Free 30-Min Call</a>
                 <a href="/my/services#request" class="btn btn-outline-light">Send a Quick Brief</a>
             </div>
         </div>
     </section>
-    <CaseStudyProof slugs={['yap-chan-kor', 'raci-kenya', 'accounting-back-office']} label="Proof, not promises" heading="Systems we have built and shipped" />
 
     <section class="density-section density-section--gray" aria-labelledby="home-faq-heading">
         <div class="container">

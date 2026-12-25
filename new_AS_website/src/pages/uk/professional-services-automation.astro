@@ -1,7 +1,8 @@
 ---
+import CaseStudyProof from '../../components/CaseStudyProof.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const title = "Professional Services Automation UK — Xero, MTD & Accountants";
+const title = "Professional Services Automation UK: Xero, MTD & Accountants";
 const description = "Automate your UK accountancy, legal or consulting firm. Xero integration, Making Tax Digital workflows, client onboarding and reporting. Free audit.";
 
 const schemaData = {
@@ -66,7 +67,7 @@ const schemaData = {
                 <div class="blueprint-cell">
                     <span class="cell-id">01</span>
                     <h3 class="text-h3">Onboarding</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Automated client onboarding sequences — from initial inquiry to signed engagement letter and Xero setup.</p>
+                    <p class="text-body" style="margin-top: 1rem;">Automated client onboarding sequences: from initial inquiry to signed engagement letter and Xero setup.</p>
                 </div>
                 <div class="blueprint-cell">
                     <span class="cell-id">02</span>
@@ -86,4 +87,5 @@ const schemaData = {
             </div>
         </div>
     </section>
+    <CaseStudyProof slugs={['accounting-back-office']} label="Proof, not promises" heading="What back-office automation did for an accounting practice" gray />
 </BaseLayout>

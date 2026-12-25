@@ -1,4 +1,5 @@
 ---
+import CaseStudyProof from '../../../components/CaseStudyProof.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const title = "Workflow Automation Service Malaysia — CRM Sync, Onboarding & Back-Office";
@@ -143,29 +144,7 @@ const schemaData = [serviceSchema, faqSchema];
         </div>
     </section>
 
-    <section style="padding: var(--space-xl) 0; background: #f8f8f8;">
-        <div class="container">
-            <h2 class="text-h2" style="margin-bottom: 2rem;">Tech Stack</h2>
-            <div class="blueprint-grid">
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Automation Platform</h3>
-                    <p class="text-body" style="margin-top: 1rem;"><a href="/my/tools/n8n">n8n</a> or <a href="/my/tools/make">Make.com</a> for workflow orchestration — chosen based on your complexity and hosting requirements.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">CRM</h3>
-                    <p class="text-body" style="margin-top: 1rem;"><a href="/my/tools/highlevel">HighLevel</a>, <a href="/my/tools/zoho">Zoho CRM</a>, HubSpot, or custom CRM setups — full API integration and configuration.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Document Tools</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Google Docs, PandaDoc, or DocuSign for templated document generation and e-signature workflows.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Project Management</h3>
-                    <p class="text-body" style="margin-top: 1rem;">ClickUp, Asana, Notion, or Monday.com — tasks created automatically from CRM triggers and form submissions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <CaseStudyProof slugs={['accounting-back-office', 'raci-kenya']} label="Proof, not promises" heading="What back-office automation did for clients" />
 
     <section style="padding: var(--space-xl) 0; background: var(--white);">
         <div class="container">

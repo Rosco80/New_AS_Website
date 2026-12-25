@@ -25,10 +25,10 @@ const tiers = [
     featured: true,
     roiUrl: '/tools/automation-roi-calculator?tier=operations&hours=20&staff=5&currency=USD',
     features: [
-      'PDF & invoice OCR extraction + validation',
-      'End-to-end CRM, ERP & accounting sync',
+      'Invoices and PDFs read and checked automatically',
+      'CRM and accounting software kept in sync',
       'Client onboarding + document generation',
-      'Automated SLA alerts & exception queues',
+      'Alerts when something is late or needs a person',
       'Weekly health monitoring + minor adjustments'
     ]
   },
@@ -40,10 +40,10 @@ const tiers = [
     featured: false,
     roiUrl: '/tools/automation-roi-calculator?tier=execution&hours=25&staff=6&currency=USD',
     features: [
-      'Autonomous AI workers across multiple apps',
+      'AI workers that act across your apps',
       'Voice AI receptionist or outbound follow-up',
-      'Multi-branch / multi-system orchestration',
-      'Zero-retention enterprise API privacy',
+      'Works across several branches and systems',
+      'Private AI accounts in your company name',
       'Dedicated engineer support + audit trail'
     ]
   }
@@ -52,15 +52,15 @@ const tiers = [
 const faqs = [
   {
     question: 'Are API or WhatsApp messaging costs included in the monthly retainer?',
-    answer: 'All LLM, WhatsApp Business API, and cloud hosting accounts remain under your own company billing so you keep 100% ownership and pay wholesale usage rates directly.'
+    answer: 'No. AI, WhatsApp and hosting accounts are billed to your own company, so you keep full ownership and pay each provider’s usage rates directly, with no markup from us.'
   },
   {
     question: 'What does the one-time setup fee cover?',
-    answer: 'Process mapping, custom workflow engineering (n8n, Make, or custom APIs), CRM/ERP integration, dry-run testing on real data, team handover, and documentation.'
+    answer: 'Mapping your process, building the workflow, connecting your CRM and accounting tools, testing it on your real data, training your team, and written documentation.'
   },
   {
     question: 'Do you offer Malaysia RM pricing?',
-    answer: 'Yes — Malaysian SMEs can view local RM packages starting from RM 3,000 setup and RM 300/mo on our Malaysia Pricing page.'
+    answer: 'Yes. Malaysian SMEs can see local packages in ringgit on our Malaysia Pricing page.'
   }
 ];
 
@@ -92,7 +92,7 @@ const faqSchema = {
 
 <BaseLayout
   title="AI Automation Pricing & Implementation Cost"
-  description="Transparent fixed-scope AI automation pricing for SMEs. Setup from $899 (or RM 3,000 in Malaysia) with ongoing monitoring from $150/mo."
+  description="Transparent fixed-scope AI automation pricing for SMEs. Setup from $899 with ongoing monitoring from $150/mo."
   schemaData={[productSchema, faqSchema]}
 >
   <header class="density-section" style="padding-top: 10rem;">
@@ -137,6 +137,48 @@ const faqSchema = {
     </div>
   </section>
 
+  <section class="density-section" aria-labelledby="not-automating-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">The other side of the ledger</span>
+        <h2 id="not-automating-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">The cost of not automating</h2>
+      </div>
+      <div class="price-card-grid price-card-grid--2">
+        <div class="price-card">
+          <h3 class="text-h3">The salary you pay for copy-paste</h3>
+          <p class="text-body" style="margin-top: 0.75rem;">If someone earning $3,000 a month spends 30% of their time moving data from email, PDFs or chat into spreadsheets and accounting software, that is $900 a month of wages on work a workflow can do. Across a team of five, it passes $50,000 a year.</p>
+        </div>
+        <div class="price-card">
+          <h3 class="text-h3">The leads that go cold</h3>
+          <p class="text-body" style="margin-top: 0.75rem;">An enquiry that arrives at 8 p.m. and gets a reply the next morning has often already booked with whoever answered first. That lost revenue never shows up as a line on your P&amp;L, which is why it is easy to ignore.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="density-section density-section--gray" aria-labelledby="payback-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="label-micro">Payback</span>
+        <h2 id="payback-heading" class="text-h2" style="margin-top: 1rem; max-width: 22ch;">How to work out your payback</h2>
+        <p class="text-body-lg" style="margin-top: 1.5rem;">Monthly saving = hours saved per month × blended hourly cost − (monthly retainer + platform costs). Payback in months = setup cost ÷ monthly saving.</p>
+      </div>
+      <div class="price-card">
+        <h3 class="text-h3">Worked example: Workflow &amp; Invoice package</h3>
+        <ul class="tool-list-plain">
+          <li>Hours saved: 20 a week of invoice keying, about 86 hours a month</li>
+          <li>Blended staff cost: $20 an hour, so $1,720 a month of time freed</li>
+          <li>Running costs: $170 retainer + about $50 platform and AI usage = $220</li>
+          <li>Monthly saving: $1,720 − $220 = $1,500</li>
+          <li><strong>Payback: $1,699 setup ÷ $1,500 = just over 1 month</strong></li>
+        </ul>
+        <p class="text-body" style="margin-top: 1rem;">Your numbers will differ. Put in your own hours and wages:</p>
+        <a href="/tools/automation-roi-calculator?currency=USD" class="btn btn-solid" style="margin-top: 1rem;">Open the ROI calculator</a>
+        <p class="text-body" style="margin-top: 1.5rem; font-weight: 700;">Our rule: if it doesn't save at least 10 hours a week or $2k in overhead, we won't build it.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="density-section">
     <div class="container">
       <h2 class="text-h2" style="margin-bottom: 2rem;">Pricing Questions</h2>
@@ -151,3 +193,23 @@ const faqSchema = {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .price-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .price-card-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .price-card {
+    display: block;
+    border: 2px solid var(--black);
+    padding: 2rem;
+    background: var(--white);
+    color: inherit;
+  }
+  .tool-list-plain { margin: 1rem 0 0; padding-left: 1.25rem; }
+  .tool-list-plain li + li { margin-top: 0.5rem; }
+</style>

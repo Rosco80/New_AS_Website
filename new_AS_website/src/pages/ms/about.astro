@@ -5,7 +5,7 @@ const values = [
     {
         num: "01",
         title: "Hasil > Publisiti",
-        body: "Kami tidak membina \"eksperimen AI.\" Kami membina saluran produksi yang kukuh dan memberikan ROI yang boleh diukur dari hari pertama."
+        body: "Kami tidak membina \"eksperimen AI.\" Kami membina sistem yang menjalankan kerja harian anda, dengan hasil yang patut dicapai dipersetujui sebelum kami membina."
     },
     {
         num: "02",
@@ -58,75 +58,33 @@ const reviews = [
     }
 ];
 
-const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Autoflow Solutions Malaysia",
-    "url": "https://autoflow-solutions.com/ms",
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": String(reviews.length),
-        "bestRating": "5",
-        "worstRating": "1"
-    },
-    "review": reviews.map(r => ({
-        "@type": "Review",
-        "author": { "@type": "Person", "name": r.client },
-        "reviewBody": r.text,
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-    }))
-};
 ---
 
 <BaseLayout 
     title="Mengenai Autoflow Solutions: Agensi Automasi AI Ditubuhkan di Malaysia, 2024"
     description="Ditubuhkan pada Mei 2024 untuk membawa automasi gred korporat kepada PKS Malaysia. Ketahui tentang Falsafah Leveraj Manusia dan pasukan di sebalik empat Enjin utama."
-    schemaData={reviewSchema}
 >
     <div>
         <section class="origin-hero">
             <div class="hero-content">
-                <span class="label-micro" style="margin-bottom: 1.5rem;">Kisah Asal-Usul Kami</span>
-                <h1 class="text-display" style="margin-bottom: 2rem;">Lahir daripada<br>Kekangan.</h1>
+                <span class="label-micro" style="margin-bottom: 1.5rem;">Mengenai Autoflow</span>
+                <h1 class="text-display" style="margin-bottom: 2rem;">Kami kembalikan masa<br>pemilik PKS.</h1>
                 <p class="text-body-lg" style="max-width: 650px; margin-bottom: 1rem;">
-                    Pada tahun 2024, kami melihat pemilik PKS yang hebat tenggelam dalam hamparan kerja (spreadsheet) sementara \"Revolusi AI\" hanya berkhidmat untuk gergasi Silicon Valley.
+                    Autoflow Solutions membina sistem yang menjawab prospek anda, memasukkan data anda dan menghantar peringatan anda, supaya pasukan anda boleh fokus kepada pelanggan, bukan kerja admin.
                 </p>
                 <p class="text-body-lg" style="max-width: 650px;">
-                    Autoflow Solutions ditubuhkan pada Mei 2024 untuk merapatkan jurang tersebut, menukar automasi elit menjadi infrastruktur yang boleh dicapai oleh perniagaan yang sebenarnya memacu ekonomi.
+                    Ditubuhkan di Malaysia pada Mei 2024, kami bekerja dengan perniagaan milik pemilik di Malaysia, UK, Eropah dan seterusnya. Semua yang kami bina berjalan pada akaun atas nama syarikat anda, dan ia kekal milik anda walaupun kita berhenti bekerjasama.
                 </p>
 
                 <div class="manifesto-card">
                     <div style="border-bottom: 2px solid var(--black); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between;">
-                        <span class="label-micro">MEMO_DALAMAN.EXE</span>
+                        <span class="label-micro">Cara kami berfikir</span>
                         <div style="width: 10px; height: 10px; background: var(--black); border-radius: 50%;"></div>
                     </div>
                     <h3 class="text-h3" style="margin-bottom: 1rem;">Falsafah Leveraj Manusia</h3>
                     <p class="text-body" style="color: var(--black);">
                         Kami tidak percaya pada menggantikan manusia. Kami percaya pada menggantikan <strong>pergerakan berulang</strong>. Apabila anda membuang tugasan robotik daripada hari seseorang manusia, anda membuka potensi kreatif dan strategik yang sebenarnya memajukan syarikat.
                     </p>
-                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--gray-light);">
-                        <span class="label-micro">Status: Dipacu Misi</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="values-section">
-            <div class="container">
-                <div style="max-width: 600px;">
-                    <span class="label-micro" style="color: var(--neon);">Kod Sintaks</span>
-                    <h2 class="text-h2" style="margin-top: 1rem;">Nilai Teras.</h2>
-                </div>
-
-                <div class="values-grid">
-                    {values.map((v) => (
-                        <div class="value-cell">
-                            <div class="num">{v.num}</div>
-                            <h4 class="text-h3" style="color: var(--white); margin-bottom: 1rem;">{v.title}</h4>
-                            <p class="text-body" style="color: var(--gray-light);">{v.body}</p>
-                        </div>
-                    ))}
                 </div>
             </div>
         </section>
@@ -134,11 +92,7 @@ const reviewSchema = {
         <section class="reviews-section">
             <div class="container">
                 <div style="text-align: center; margin-bottom: var(--space-xl);">
-                    <h2 class="text-h2" style="font-size: 3rem; margin-bottom: 10px;">Dipercayai oleh PKS di seluruh dunia</h2>
-                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 1.25rem;">
-                        4.9/5 
-                        <span style="color: #FACC15; font-size: 1.5rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                    </div>
+                    <h2 class="text-h2" style="font-size: 3rem; margin-bottom: 10px;">Apa kata pelanggan tentang hasilnya</h2>
                 </div>
 
                 <div class="reviews-grid">
@@ -161,6 +115,26 @@ const reviewSchema = {
                 </div>
             </div>
         </section>
+
+        <section class="values-section">
+            <div class="container">
+                <div style="max-width: 600px;">
+                    <span class="label-micro" style="color: var(--neon);">Pegangan kami</span>
+                    <h2 class="text-h2" style="margin-top: 1rem;">Nilai Teras.</h2>
+                </div>
+
+                <div class="values-grid">
+                    {values.map((v) => (
+                        <div class="value-cell">
+                            <div class="num">{v.num}</div>
+                            <h4 class="text-h3" style="color: var(--white); margin-bottom: 1rem;">{v.title}</h4>
+                            <p class="text-body" style="color: var(--gray-light);">{v.body}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
     </div>
 
     <style>

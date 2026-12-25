@@ -1,7 +1,8 @@
 ---
+import CaseStudyProof from '../../components/CaseStudyProof.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const title = "Professional Services Automation Malaysia — CRM, Billing & Onboarding";
+const title = "Professional Services Automation Malaysia: CRM, Billing & Onboarding";
 const description = "Automate CRM follow-ups, client onboarding, invoice processing, and reporting for accounting firms, consultancies, and service businesses in Malaysia. Free audit.";
 
 const serviceSchema = {
@@ -29,7 +30,7 @@ const faqSchema = {
       "name": "Which CRM platforms do you integrate with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We work with HighLevel, Zoho CRM, HubSpot, and custom CRM setups — done-for-you configuration and automation."
+        "text": "We work with HighLevel, Zoho CRM, HubSpot, and custom CRM setups, with done-for-you configuration and automation."
       }
     },
     {
@@ -99,7 +100,7 @@ const schemaData = [serviceSchema, faqSchema];
                 <div class="blueprint-cell">
                     <span class="cell-id">01</span>
                     <h3 class="text-h3">Onboarding</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Automated client onboarding sequences — from initial WhatsApp inquiry to signed proposal and invoice generation.</p>
+                    <p class="text-body" style="margin-top: 1rem;">Automated client onboarding sequences: from initial WhatsApp inquiry to signed proposal and invoice generation.</p>
                 </div>
                 <div class="blueprint-cell">
                     <span class="cell-id">02</span>
@@ -119,4 +120,5 @@ const schemaData = [serviceSchema, faqSchema];
             </div>
         </div>
     </section>
+    <CaseStudyProof slugs={['accounting-back-office']} label="Proof, not promises" heading="What back-office automation did for an accounting practice" gray />
 </BaseLayout>

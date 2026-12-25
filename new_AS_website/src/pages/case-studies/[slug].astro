@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { caseStudies } from '../../data/caseStudies';
+import { BOOK_CALL_URL, CTA_LABELS, briefHref } from '../../lib/cta';
 
 export const prerender = true;
 
@@ -37,7 +38,77 @@ const pageSchema = {
           <span class="cs-client">{cs.client} <span class="cs-country">/ {cs.country}</span></span>
         </div>
         <h1 class="cs-headline">{cs.headline}</h1>
-        <p class="cs-summary">{cs.summary}</p>
+
+        {cs.results && (
+          <section class="cs-top-results" aria-labelledby="cs-results-h">
+            <h2 id="cs-results-h" class="cs-meta-label">What it did for the business</h2>
+            <div class="cs-results">
+              {cs.results.items.map((r) => (
+                <div class="cs-result">
+                  <span class="cs-result-value">{r.value}</span>
+                  <span class="cs-result-label">{r.label}</span>
+                </div>
+              ))}
+            </div>
+            <p class="cs-results-note">{cs.results.note}</p>
+          </section>
+        )}
+
+        {!cs.results && cs.outcomes && (
+          <section class="cs-top-results" aria-labelledby="cs-outcomes-h">
+            <h2 id="cs-outcomes-h" class="cs-meta-label">What changed for the business</h2>
+            <ul class="cs-list cs-outcomes">{cs.outcomes.map((o) => <li>{o}</li>)}</ul>
+            {cs.outcomesNote && <p class="cs-results-note">{cs.outcomesNote}</p>}
+          </section>
+        )}
+      </div>
+    </header>
+
+    <div class="container cs-body">
+      <section class="cs-section">
+        <h2 class="cs-h2">Before Autoflow</h2>
+        {cs.challenge.map((p) => <p class="cs-p">{p}</p>)}
+      </section>
+
+      {cs.changed && (
+        <section class="cs-section">
+          <h2 class="cs-h2">What we changed</h2>
+          <ul class="cs-list">{cs.changed.map((c) => <li>{c}</li>)}</ul>
+        </section>
+      )}
+
+      {cs.quote && (
+        <figure class="cs-quote">
+          <blockquote><p>&ldquo;{cs.quote.text}&rdquo;</p></blockquote>
+          <figcaption><strong>{cs.quote.name}</strong>, {cs.quote.role}</figcaption>
+        </figure>
+      )}
+
+      <aside class="cs-inline-cta">
+        <p class="cs-inline-cta-h">Want the same result in your business?</p>
+        <p class="cs-p">On a free 30-minute call we look at where your team loses the most hours and tell you what to automate first. You get a fixed price in writing before any work starts.</p>
+        <a href={BOOK_CALL_URL} class="btn btn-solid">{CTA_LABELS.en.book}</a>
+      </aside>
+
+      {cs.evidence && cs.evidence.length > 0 && (
+        <section class="cs-section">
+          <h2 class="cs-h2">See it running</h2>
+          <div class="cs-evidence">
+            {cs.evidence.map((e) => (
+              <figure class={`cs-figure${e.portrait ? ' portrait' : ''}${e.wide ? ' wide' : ''}`}>
+                <img src={e.src} alt={e.alt} loading="lazy" />
+                <figcaption>{e.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <details class="cs-tech">
+        <summary>For your technical team: how it was built</summary>
+
+      <section class="cs-section">
+        <h2 class="cs-h2">Scope and stack</h2>
         <div class="cs-meta">
           <div class="cs-meta-block">
             <span class="cs-meta-label">Scope</span>
@@ -48,13 +119,6 @@ const pageSchema = {
             <ul class="cs-chips">{cs.stack.map((s) => <li>{s}</li>)}</ul>
           </div>
         </div>
-      </div>
-    </header>
-
-    <div class="container cs-body">
-      <section class="cs-section">
-        <h2 class="cs-h2">The challenge</h2>
-        {cs.challenge.map((p) => <p class="cs-p">{p}</p>)}
       </section>
 
       {cs.system && (
@@ -104,43 +168,15 @@ const pageSchema = {
         <h2 class="cs-h2">What we delivered</h2>
         <ul class="cs-list">{cs.deliverables.map((d) => <li>{d}</li>)}</ul>
       </section>
-
-      {cs.results && (
-        <section class="cs-section">
-          <h2 class="cs-h2">The results</h2>
-          <div class="cs-results">
-            {cs.results.items.map((r) => (
-              <div class="cs-result">
-                <span class="cs-result-value">{r.value}</span>
-                <span class="cs-result-label">{r.label}</span>
-              </div>
-            ))}
-          </div>
-          <p class="cs-results-note">{cs.results.note}</p>
-        </section>
-      )}
-
-      {cs.evidence && cs.evidence.length > 0 && (
-        <section class="cs-section">
-          <h2 class="cs-h2">Evidence</h2>
-          <div class="cs-evidence">
-            {cs.evidence.map((e) => (
-              <figure class={`cs-figure${e.portrait ? ' portrait' : ''}${e.wide ? ' wide' : ''}`}>
-                <img src={e.src} alt={e.alt} loading="lazy" />
-                <figcaption>{e.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
+      </details>
     </div>
 
     <section class="cs-cta">
       <h2>Want a system your business actually owns?</h2>
       <p>Tell us what breaks or slows you down. If a build makes sense, we will tell you. If it does not, we will tell you that too.</p>
       <div class="cs-cta-buttons">
-        <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-solid">Book a Free 30-Min Call</a>
-        <a href="/services#request" class="btn btn-outline">Send a Quick Brief</a>
+        <a href={BOOK_CALL_URL} class="btn btn-solid">{CTA_LABELS.en.book}</a>
+        <a href={briefHref('')} class="btn btn-outline">{CTA_LABELS.en.brief}</a>
         <a href="/case-studies" class="btn btn-outline">See other work</a>
       </div>
     </section>
@@ -357,6 +393,47 @@ const pageSchema = {
     }
     .cs-result-label { font-size: 1rem; line-height: 1.45; font-weight: 600; }
     .cs-results-note { margin-top: 1.25rem; font-size: 0.95rem; line-height: 1.5; opacity: 0.7; max-width: 68ch; }
+
+    .cs-top-results { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(10, 10, 10, 0.2); }
+    .cs-outcomes { max-width: 75ch; }
+    .cs-outcomes li { font-weight: 600; }
+
+    .cs-quote {
+      margin: 0 0 3.5rem;
+      border-left: 6px solid var(--neon, #c4ef17);
+      padding: 0.5rem 0 0.5rem 1.5rem;
+    }
+    .cs-quote blockquote { margin: 0; }
+    .cs-quote blockquote p { font-size: 1.45rem; line-height: 1.45; font-weight: 600; max-width: 60ch; }
+    .cs-quote figcaption { margin-top: 1rem; font-size: 1rem; }
+
+    .cs-inline-cta {
+      border: var(--border-heavy, 3px solid #000);
+      background: #f4f4f4;
+      padding: 2rem 1.75rem;
+      margin-bottom: 3.5rem;
+    }
+    .cs-inline-cta-h {
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      font-weight: 900;
+      font-size: 1.8rem;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .cs-tech { border-top: var(--border-heavy, 3px solid #000); padding-top: 1.5rem; margin-bottom: 2rem; }
+    .cs-tech > summary {
+      cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.03em;
+      padding: 0.5rem 0;
+    }
+    .cs-tech > summary:focus-visible { outline: 3px solid var(--black, #000); outline-offset: 4px; }
+    .cs-tech[open] > summary { margin-bottom: 2rem; }
 
     .cs-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
     .cs-figure { border: var(--border-heavy, 3px solid #000); margin: 0; background: #fff; display: flex; flex-direction: column; }

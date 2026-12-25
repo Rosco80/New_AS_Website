@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseStudyProof from '../components/CaseStudyProof.astro';
 ---
 
 <BaseLayout
@@ -12,6 +13,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <h1 class="text-display">Turn More Inquiries Into Booked Clients With AI-Powered Follow-Up.</h1>
             <p class="text-h3" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">AI Automation Agency for Growing SMEs</p>
             <p class="text-body-lg">Automate lead capture, qualification, CRM updates, and missed inquiry recovery for professional service SMEs.</p>
+            <p class="hero-proof" style="font-weight: 600; border-left: 4px solid var(--neon); padding-left: 0.75rem; margin: 1rem 0 1.5rem;">A 4-branch clinic cut no-shows by 40% in two months. An accounting practice took two people&rsquo;s worth of typing off its desk.</p>
             <div style="display: flex; gap: 1rem;">
                 <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-solid">Book a Free 30-Min Call</a>
                 <a href="/services#request" class="btn btn-outline">Send a Quick Brief</a>
@@ -93,7 +95,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="container">
             <div class="section-header">
                 <h2 class="text-h2" style="margin-bottom: 1rem;">What we build.</h2>
-                <p class="text-body-lg">We engineer specific, robust workflows that integrate deeply with the tools you already use.</p>
+                <p class="text-body-lg">We connect the tools you already pay for, so your team stops copying data between them.</p>
             </div>
         </div>
 
@@ -130,28 +132,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="density-section density-section--gray">
         <div class="container">
             <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
-                <h2 class="text-h2">What this should improve.</h2>
-                <p class="text-body-lg">Outcomes SMEs see once the system is in place.</p>
+                <h2 class="text-h2">What it has done for clients.</h2>
+                <p class="text-body-lg">Measured results from client systems in use today.</p>
             </div>
             <div class="outcome-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); background-color: var(--white);">
                 <div class="stat-cell">
                     <span class="stat-figure">40%</span>
-                    <span class="stat-label">Fewer no-shows on booked appointments</span>
-                    <span class="stat-source">After-hours follow-up automation</span>
+                    <span class="stat-label">Fewer no-shows in the first two months</span>
+                    <a class="stat-source" href="/case-studies/yap-chan-kor" style="color: inherit;">Yap Chan Kor, 4-branch clinic, Malaysia</a>
                 </div>
                 <div class="stat-cell">
-                    <span class="stat-figure"><mark>20+</mark></span>
-                    <span class="stat-label">Hours/week given back to the team</span>
-                    <span class="stat-source">Lead capture, CRM sync, routing</span>
+                    <span class="stat-figure">60%</span>
+                    <span class="stat-label">Fewer manual tasks, with 2 fewer people needed</span>
+                    <a class="stat-source" href="/case-studies/accounting-back-office" style="color: inherit;">Accounting practice, Italy</a>
                 </div>
                 <div class="stat-cell">
-                    <span class="stat-figure">&lt;3s</span>
-                    <span class="stat-label">Response time on inbound inquiries</span>
-                    <span class="stat-source">WhatsApp, web chat, forms</span>
+                    <span class="stat-figure">&lt;2 min</span>
+                    <span class="stat-label">Per machine for a leak check that took 2 to 4 hours</span>
+                    <a class="stat-source" href="/case-studies/compressor-diagnostics" style="color: inherit;">Condition monitoring team, USA</a>
                 </div>
             </div>
         </div>
     </section>
+
+    <CaseStudyProof slugs={['yap-chan-kor', 'accounting-back-office', 'compressor-diagnostics']} />
 
     <section class="density-section">
         <div class="container">
@@ -185,7 +189,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <section class="density-section density-section--inverse">
         <div class="container">
-            <h2 class="text-h2" style="margin-bottom: 2rem;">See where automation will pay off first</h2>
+            <h2 class="text-h2" style="margin-bottom: 1rem;">See where automation will pay off first</h2>
+            <p class="text-body-lg" style="margin-bottom: 2rem;">If it doesn't save at least 10 hours a week or $2k in overhead, we won't build it.</p>
             <div class="cta-stripe-actions">
                 <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-neon">Book a Free 30-Min Call</a>
                 <a href="/services#request" class="btn btn-outline-light">Send a Quick Brief</a>

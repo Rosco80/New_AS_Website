@@ -5,7 +5,7 @@ const values = [
     {
         num: "01",
         title: "Results > Hype",
-        body: "We don't ship \"AI experiments.\" We ship hardened production pipelines that produce measurable ROI from day one."
+        body: "We don't ship \"AI experiments.\" We ship systems that run your daily work, with the result they should deliver agreed before we build."
     },
     {
         num: "02",
@@ -58,75 +58,33 @@ const reviews = [
     }
 ];
 
-const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Autoflow Solutions Malaysia",
-    "url": "https://autoflow-solutions.com/my",
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": String(reviews.length),
-        "bestRating": "5",
-        "worstRating": "1"
-    },
-    "review": reviews.map(r => ({
-        "@type": "Review",
-        "author": { "@type": "Person", "name": r.client },
-        "reviewBody": r.text,
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-    }))
-};
 ---
 
 <BaseLayout 
     title="About Autoflow Solutions: AI Automation Agency Founded in Malaysia, 2024"
     description="Founded in May 2024 to bring enterprise-grade automation to Malaysian SMEs. Learn about our Human Leverage Philosophy and the team behind the four Engines."
-    schemaData={reviewSchema}
 >
     <div>
         <section class="origin-hero">
             <div class="hero-content">
-                <span class="label-micro" style="margin-bottom: 1.5rem;">Our Origin Story</span>
-                <h1 class="text-display" style="margin-bottom: 2rem;">Born from<br>Friction.</h1>
+                <span class="label-micro" style="margin-bottom: 1.5rem;">About Autoflow</span>
+                <h1 class="text-display" style="margin-bottom: 2rem;">We give SME owners<br>their hours back.</h1>
                 <p class="text-body-lg" style="max-width: 650px; margin-bottom: 1rem;">
-                    In 2024, we watched brilliant SME owners drowning in spreadsheets while the "AI Revolution" only served Silicon Valley giants.
+                    Autoflow Solutions builds the systems that answer your leads, type in your data and send your reminders, so your team spends its time on clients instead of admin.
                 </p>
                 <p class="text-body-lg" style="max-width: 650px;">
-                    Autoflow Solutions was founded in May 2024 to bridge that gap, turning elite automation into accessible infrastructure for the businesses that actually power the economy.
+                    Founded in Malaysia in May 2024, we work with owner-led businesses in Malaysia, the UK, Europe and beyond. Everything we build runs on accounts in your company name, and you keep it if we ever stop working together.
                 </p>
 
                 <div class="manifesto-card">
                     <div style="border-bottom: 2px solid var(--black); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between;">
-                        <span class="label-micro">INTERNAL_MEMO.EXE</span>
+                        <span class="label-micro">How we think</span>
                         <div style="width: 10px; height: 10px; background: var(--black); border-radius: 50%;"></div>
                     </div>
                     <h3 class="text-h3" style="margin-bottom: 1rem;">The Human Leverage Philosophy</h3>
                     <p class="text-body" style="color: var(--black);">
                         We don't believe in replacing people. We believe in replacing <strong>repetitive motions</strong>. When you remove the robotic tasks from a human's day, you unlock the creative and strategic potential that actually grows a company.
                     </p>
-                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--gray-light);">
-                        <span class="label-micro">Status: Mission Driven</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="values-section">
-            <div class="container">
-                <div style="max-width: 600px;">
-                    <span class="label-micro" style="color: var(--neon);">The Syntax Code</span>
-                    <h2 class="text-h2" style="margin-top: 1rem;">Core Values.</h2>
-                </div>
-
-                <div class="values-grid">
-                    {values.map((v) => (
-                        <div class="value-cell">
-                            <div class="num">{v.num}</div>
-                            <h4 class="text-h3" style="color: var(--white); margin-bottom: 1rem;">{v.title}</h4>
-                            <p class="text-body" style="color: var(--gray-light);">{v.body}</p>
-                        </div>
-                    ))}
                 </div>
             </div>
         </section>
@@ -134,11 +92,7 @@ const reviewSchema = {
         <section class="reviews-section">
             <div class="container">
                 <div style="text-align: center; margin-bottom: var(--space-xl);">
-                    <h2 class="text-h2" style="font-size: 3rem; margin-bottom: 10px;">Trusted by SME's around the world</h2>
-                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 1.25rem;">
-                        4.9/5 
-                        <span style="color: #FACC15; font-size: 1.5rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                    </div>
+                    <h2 class="text-h2" style="font-size: 3rem; margin-bottom: 10px;">What clients say it did for them</h2>
                 </div>
 
                 <div class="reviews-grid">
@@ -161,6 +115,26 @@ const reviewSchema = {
                 </div>
             </div>
         </section>
+
+        <section class="values-section">
+            <div class="container">
+                <div style="max-width: 600px;">
+                    <span class="label-micro" style="color: var(--neon);">What we stand for</span>
+                    <h2 class="text-h2" style="margin-top: 1rem;">Core Values.</h2>
+                </div>
+
+                <div class="values-grid">
+                    {values.map((v) => (
+                        <div class="value-cell">
+                            <div class="num">{v.num}</div>
+                            <h4 class="text-h3" style="color: var(--white); margin-bottom: 1rem;">{v.title}</h4>
+                            <p class="text-body" style="color: var(--gray-light);">{v.body}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
     </div>
 
     <style>

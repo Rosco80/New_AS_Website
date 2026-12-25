@@ -1,4 +1,5 @@
 ---
+import CaseStudyProof from '../../components/CaseStudyProof.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = "AI Task Execution Service — Autonomous Workers for Research, Voice & Data Entry";
@@ -127,29 +128,7 @@ const schemaData = [serviceSchema, faqSchema];
         </div>
     </section>
 
-    <section style="padding: var(--space-xl) 0; background: #f8f8f8;">
-        <div class="container">
-            <h2 class="text-h2" style="margin-bottom: 2rem;">Tech Stack</h2>
-            <div class="blueprint-grid">
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Agent Orchestration</h3>
-                    <p class="text-body" style="margin-top: 1rem;"><a href="/my/tools/n8n">n8n</a> for complex multi-step agent pipelines. Custom agent frameworks for tasks requiring browser control and multi-system access.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Voice AI</h3>
-                    <p class="text-body" style="margin-top: 1rem;"><a href="/my/tools/voiceflow">Voiceflow</a> for conversation flow design. ElevenLabs or Deepgram for voice synthesis and transcription.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">AI Models</h3>
-                    <p class="text-body" style="margin-top: 1rem;">GPT-4 class models for reasoning tasks. Smaller, faster models for high-frequency classification and extraction tasks.</p>
-                </div>
-                <div class="blueprint-cell">
-                    <h3 class="text-h3">Data & Storage</h3>
-                    <p class="text-body" style="margin-top: 1rem;">Google Sheets, Airtable, PostgreSQL, or your existing database. All outputs structured and queryable.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <CaseStudyProof slugs={['compressor-diagnostics', 'accounting-back-office']} label="Proof, not promises" heading="What AI workers did for clients" />
 
     <section style="padding: var(--space-xl) 0; background: var(--white);">
         <div class="container">
