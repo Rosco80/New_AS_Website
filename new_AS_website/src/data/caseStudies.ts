@@ -7,14 +7,15 @@ export const caseStudies: Record<string, any> = {
   client: 'Yap Chan Kor',
   country: 'Malaysia',
   headline: '40% fewer no-shows across four clinic branches.',
-  resultLine: '40% fewer no-shows in the first two months, and every booked patient traced back to the ad that paid for it.',
+  resultLine: '40% fewer no-shows in the first two months, at an average of RM 1,070.95 per patient visit.',
   results: {
     items: [
       { value: '40%', label: 'fewer no-shows in the first two months' },
+      { value: 'RM 1,070.95', label: 'average value of a patient visit, so every no-show avoided is revenue kept' },
       { value: 'Front desk', label: 'freed from answering booking questions and sending reminders by hand' },
       { value: 'Ad to patient', label: 'every booking traced back to the campaign that paid for it' },
     ],
-    note: 'No-show figure reported by the clinic for the first two months after launch.',
+    note: 'Figures reported by the clinic: no-shows for the first two months after launch, and its average patient visit value.',
   },
   changed: [
     'Patients get answers and book on WhatsApp at any hour, in English, Malay or Chinese, without waiting for the front desk.',
@@ -124,9 +125,15 @@ export const caseStudies: Record<string, any> = {
   tag: 'Operations Platform',
   client: 'Rent A Car in Kenya',
   country: 'Kenya',
-  headline: 'Tourists book and pay from abroad, and the whole fleet runs from one system.',
-  resultLine: 'Tourists book and pay online in five languages, by card or M-Pesa, and the owner gets daily ops and weekly finance numbers without asking.',
-  outcomes: [
+  headline: '233 bookings taken online, and the whole fleet run from one system.',
+  resultLine: '233 bookings taken online in five languages, by card or M-Pesa, and the owner gets daily ops and weekly finance numbers without asking.',
+  results: {
+    items: [
+      { value: '233', label: 'bookings taken online through the new booking site' },
+    ],
+    note: 'Figure reported by the business.',
+  },
+  changed: [
     'Overseas tourists book and pay in their own language, by international card or M-Pesa.',
     'A booking is only marked paid when the money has actually landed, and the invoice drafts itself.',
     'Prices cannot be changed at checkout, so every booking is paid at the real price.',
@@ -326,9 +333,15 @@ export const caseStudies: Record<string, any> = {
   tag: 'Growth Automation',
   client: 'Genera Software',
   country: 'United Kingdom',
-  headline: 'From demo request to active trial, without anyone having to chase.',
-  resultLine: 'Every demo request followed up on its own, from first enquiry to active trial, so a small team never has to chase.',
-  outcomes: [
+  headline: '48 trial sign-ups in three months, without anyone having to chase.',
+  resultLine: '48 businesses started a trial in the first three months, with every demo request followed up on its own.',
+  results: {
+    items: [
+      { value: '48', label: 'businesses started a trial in the first three months' },
+    ],
+    note: 'Trial sign-ups reported by Genera for the first three months.',
+  },
+  changed: [
     'No demo request is missed: every enquiry gets a personal welcome and a booking link the moment it arrives.',
     'Follow-up runs itself and stops the moment someone signs up, so nobody is chased for something they already did.',
     'Trial users get setup help matched to how their business runs, and a nudge only when a step is still missing.',
@@ -438,7 +451,7 @@ export const caseStudies: Record<string, any> = {
 
 'accounting-back-office': {
   tag: 'Back-Office Automation',
-  client: 'Accounting practice',
+  client: 'Studio Giovanni Carnevale',
   country: 'Italy',
   headline: 'Two people’s worth of manual typing gone. Zero late tax reminders.',
   resultLine: '60% fewer manual tasks, 2 fewer people needed, 35% fewer errors and zero late tax reminders.',
@@ -449,6 +462,11 @@ export const caseStudies: Record<string, any> = {
     'If something is missing, such as a client email address, a person is told before the deadline passes.',
     'It all runs in the Google Sheets and Drive folders the practice already used. No new software to learn.',
   ],
+  quote: {
+    text: 'AI now handles invoice processing, data entry, and compliance checks automatically. We\'ve cut manual tasks by 60% and can focus on strategic advisory work.',
+    name: 'Giovanni Carnevale',
+    role: 'Founder, Studio Giovanni Carnevale',
+  },
   summary:
     'An Italian accounting practice spent its days keying tax forms, receipts, and bank statements by hand and chasing clients before payment deadlines. Autoflow built the back office that does it instead: documents are read and checked automatically, logged to the practice’s sheets, filed in Drive, and every client gets their tax payment reminder, with the right amount and form attached, on time.',
   role:
@@ -500,7 +518,7 @@ export const caseStudies: Record<string, any> = {
   results: {
     items: [
       { value: '60%', label: 'fewer manual tasks' },
-      { value: '2 fewer', label: 'people needed for work the team used to do by hand' },
+      { value: '2 fewer', label: 'people needed (an admin and a clerk) for work the team used to do by hand' },
       { value: '35%', label: 'fewer errors, with no mistakes in reminder sends or tax amounts' },
       { value: '0', label: 'late reminders to clients' },
     ],
