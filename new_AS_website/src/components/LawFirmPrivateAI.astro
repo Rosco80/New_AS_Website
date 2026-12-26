@@ -1,0 +1,155 @@
+---
+// Shared body of the law-firm page (/legal-automation, /my/legal-automation, /uk/legal-automation).
+// Offer (Andrea, 2026-12-26): a private AI set up in the firm's office: the computer, a local AI
+// model and a set of workflows; custom builds quoted separately. Keyword targets (Keyword Planner,
+// Dec 2026): "ai for lawyers" US 1K-10K / UK 100-1K / MY 10-100, "on premise ai" US 1K-10K,
+// "contract review ai" UK/US 100-1K, "legal ai malaysia" MY 10-100, "local llm for law firms".
+// Do not claim a law or Bar rule requires on-premise AI unless a source is confirmed.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseStudyProof from './CaseStudyProof.astro';
+import { BOOK_CALL_URL, CTA_LABELS, briefHref } from '../lib/cta';
+
+interface Props {
+  locale?: 'default' | 'my' | 'uk';
+}
+
+const { locale = 'default' } = Astro.props;
+const isMy = locale === 'my';
+const prefix = locale === 'default' ? '' : `/${locale}`;
+
+const title = isMy
+  ? 'Private AI for Law Firms in Malaysia: Runs in Your Office'
+  : 'Private AI for Law Firms: Runs in Your Office, Not the Cloud';
+const description = isMy
+  ? 'A private AI set up inside your Malaysian law firm: the computer, the AI model and ready workflows for contract review, document search and drafting. Client files stay in your office.'
+  : 'A private AI set up inside your law firm: the computer, the AI model and ready workflows for contract review, document search and drafting. Client files stay in your office.';
+
+const workflows = [
+  { h: 'Contract review', p: 'Reads a contract against your own checklist and flags missing or risky clauses for a lawyer to check.' },
+  { h: 'Ask your files', p: 'Search past matters, precedents and correspondence in plain words, with the source document shown every time.' },
+  { h: 'First drafts', p: 'Standard letters, NDAs, engagement letters and clauses drafted from your templates, ready for review.' },
+  { h: 'Summaries', p: 'Long bundles, agreements and email threads cut down to the points that matter, with page references.' },
+  { h: 'Client intake', p: 'Enquiries from your website or WhatsApp collected, checked for conflicts and entered into your case records.' },
+  { h: isMy ? 'Conveyancing admin' : 'Matter admin', p: 'Document checklists, status updates to clients and reminders for key dates, without retyping.' },
+];
+
+const faqs = [
+  {
+    q: 'Do client documents leave our office?',
+    a: 'No. The AI model runs on a computer in your office, so the documents it reads are processed there and not sent to an outside AI service such as ChatGPT.'
+  },
+  {
+    q: 'What hardware do we need?',
+    a: 'Most small and mid-sized firms start with one Apple Mac mini or a similar computer. We recommend the right machine for the number of people using it and include it in your quote.'
+  },
+  {
+    q: 'How good is a local AI compared with ChatGPT?',
+    a: 'For reading, searching, summarising and checking documents against your own checklist, models that run locally do the job well. For the hardest drafting they are a step behind the biggest cloud models, so every workflow is set up for a lawyer to review the output.'
+  },
+  {
+    q: 'Can you build something specific to our practice?',
+    a: 'Yes. The package covers the common workflows. Anything specific to your practice is scoped on a free call and quoted separately.'
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Private AI for Law Firms',
+  description: 'A private AI installed in a law firm\'s office: the computer, a local AI model and workflows for contract review, document search, drafting and client intake.',
+  provider: { '@type': 'Organization', name: 'Autoflow Solutions', url: 'https://autoflow-solutions.com' },
+  serviceType: 'Private on-premise AI for law firms',
+  ...(isMy ? { areaServed: 'MY' } : {}),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<BaseLayout title={title} description={description} schemaData={[serviceSchema, faqSchema]}>
+    <header class="hero" style="min-height: 70vh;">
+        <div class="hero-left">
+            <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 8px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">For law firms</span>
+            <h1 class="text-display" style="font-size: clamp(2.4rem, 5vw, 4rem);">Private AI for Law Firms.</h1>
+            <p class="text-body-lg" style="margin-bottom: 2.5rem;">Use AI on client files without sending them to the cloud. We set up a private AI in your office: the computer, the AI model and the workflows your lawyers use every day.</p>
+            <div class="hero-btns" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href={BOOK_CALL_URL} class="btn btn-solid">{CTA_LABELS.en.book}</a>
+                <a href={briefHref(prefix)} class="btn btn-neon">{CTA_LABELS.en.brief}</a>
+            </div>
+        </div>
+        <div class="hero-right" style="background-color: #f8f8f8;">
+            <div style="padding: 3rem; width: 100%;">
+                <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 20px 20px 0 var(--black); background: #fff;">
+                    <div class="card-header">
+                        <span class="label-micro">What you get</span>
+                        <span class="status" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%;"></span>
+                    </div>
+                    <ol style="margin: 1.5rem 0 0; padding-left: 1.2rem; line-height: 1.9;">
+                        <li>A computer set up in your office</li>
+                        <li>A private AI model installed on it</li>
+                        <li>Ready workflows for your team</li>
+                        <li>Training and support</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="density-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="label-micro">Workflows included</span>
+                <h2 class="text-h2" style="margin-top: 1rem;">AI for lawyers, on your own machine.</h2>
+                <p class="text-body-lg" style="margin-top: 1.5rem;">Most firms would use AI if client confidentiality allowed it. A private AI removes that question: the model and the documents stay on hardware you own, and a lawyer checks every output before it goes anywhere.</p>
+            </div>
+            <div class="blueprint-grid">
+                {workflows.map((w, i) => (
+                    <div class="blueprint-cell">
+                        <span class="cell-id">{String(i + 1).padStart(2, '0')}</span>
+                        <h3 class="text-h3">{w.h}</h3>
+                        <p class="text-body" style="margin-top: 1rem;">{w.p}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: var(--space-xl) 0; background: var(--white);">
+        <div class="container" style="max-width: 860px;">
+            <h2 class="text-h2" style="margin-bottom: 1.5rem;">How it works</h2>
+            <ol class="text-body-lg" style="padding-left: 1.4rem; line-height: 1.8;">
+                <li><strong>Free 30-minute call.</strong> We look at the work that eats your lawyers' time and pick the workflows worth setting up.</li>
+                <li><strong>Setup in your office.</strong> We install the computer and the AI model, connect your documents and set up the workflows.</li>
+                <li><strong>Training.</strong> Your team learns to use it on real matters, with a lawyer checking every output.</li>
+            </ol>
+            <p class="text-body" style="margin-top: 1.5rem;">Your quote depends on the hardware for your firm's size and the workflows you choose. Anything built specially for your practice is quoted separately.</p>
+        </div>
+    </section>
+
+    <CaseStudyProof slugs={['accounting-back-office']} label="Related proof" heading="What automation did for a professional firm" />
+
+    <section style="padding: var(--space-xl) 0; background: #f8f8f8;">
+        <div class="container">
+            <h2 class="text-h2" style="margin-bottom: 2rem;">Frequently Asked Questions</h2>
+            <div style="max-width: 800px;">
+                {faqs.map((f, i) => (
+                    <div style={`margin-bottom: 1.5rem; padding-bottom: 1.5rem;${i < faqs.length - 1 ? ' border-bottom: 1px solid #eee;' : ''}`}>
+                        <h3 class="text-h3">{f.q}</h3>
+                        <p class="text-body" style="margin-top: 0.75rem;">{f.a}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: var(--space-xl) 0; background: var(--white);">
+        <div class="container">
+            <p class="text-body" style="color: var(--gray-dark);">
+                Read more: <a href="/blog/automating-contract-review-for-malaysian-law-firms">Automating contract review for law firms</a> · <a href={`${prefix}/professional-services-automation`}>Accounting and professional firms</a> · <a href={`${prefix}/services`}>All services</a>
+            </p>
+        </div>
+    </section>
+</BaseLayout>

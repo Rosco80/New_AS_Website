@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PortableText from '../../../components/PortableText.jsx';
 import BlogNextSteps from '../../../components/BlogNextSteps.astro';
 import BlogQuickAnswer from '../../../components/BlogQuickAnswer.astro';
+import BlogProof from '../../../components/BlogProof.astro';
 import NewsletterCTA from '../../../components/NewsletterCTA.astro';
 import { sanityClient } from "sanity:client";
 
@@ -76,6 +77,7 @@ const blogSchema = {
         <section class="post-content">
             <div class="container narrow">
                 <BlogQuickAnswer slug={slug || ''} />
+                <BlogProof slug={slug || ''} />
                 {currentPost.body ? (
                     <PortableText value={currentPost.body} />
                 ) : (

@@ -28,7 +28,7 @@ const pageSchema = {
 };
 ---
 
-<BaseLayout title={`${cs.client} Case Study`} description={cs.summary} image={heroImage} schema={pageSchema}>
+<BaseLayout title={cs.seoTitle || `${cs.client} Case Study`} description={cs.summary} image={heroImage} schema={pageSchema}>
   <article>
     <header class="cs-header">
       <div class="container">

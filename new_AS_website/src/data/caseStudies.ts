@@ -3,6 +3,7 @@
 // measured. Shared by /case-studies/[slug] and the proof blocks on money pages.
 export const caseStudies: Record<string, any> = {
 'yap-chan-kor': {
+  seoTitle: 'Cutting Clinic No-Shows by 40%: Yap Chan Kor Case Study',
   tag: 'Connected AI System',
   client: 'Yap Chan Kor',
   country: 'Malaysia',
@@ -122,6 +123,7 @@ export const caseStudies: Record<string, any> = {
 },
 
 'raci-kenya': {
+  seoTitle: 'Car Rental Booking System: 233 Bookings Taken Online',
   tag: 'Operations Platform',
   client: 'Rent A Car in Kenya',
   country: 'Kenya',
@@ -224,6 +226,7 @@ export const caseStudies: Record<string, any> = {
 },
 
 'stem-agro': {
+  seoTitle: 'Farm Pest and Disease Dashboard: STEM Agro Case Study',
   tag: 'Farm Intelligence',
   client: 'STEM Agro',
   country: 'Agri-tech',
@@ -330,6 +333,7 @@ export const caseStudies: Record<string, any> = {
 },
 
 'genera': {
+  seoTitle: 'Automated Demo Follow-Up: 48 Trial Sign-Ups in 3 Months',
   tag: 'Growth Automation',
   client: 'Genera Software',
   country: 'United Kingdom',
@@ -450,6 +454,7 @@ export const caseStudies: Record<string, any> = {
 },
 
 'accounting-back-office': {
+  seoTitle: 'Accounting Firm Automation: 60% Fewer Manual Tasks',
   tag: 'Back-Office Automation',
   client: 'Studio Giovanni Carnevale',
   country: 'Italy',
@@ -563,6 +568,7 @@ export const caseStudies: Record<string, any> = {
   ],
 },
 'compressor-diagnostics': {
+  seoTitle: 'Compressor Valve-Leak Detection in Under 2 Minutes',
   tag: 'Industrial AI Diagnostics',
   client: 'Condition monitoring team',
   country: 'USA',
