@@ -1,6 +1,8 @@
 // Portfolio case studies, told in Autoflow's voice. Every claim traces to the
 // client build. No business or ad-performance metric is asserted unless it was
 // measured. Shared by /case-studies/[slug] and the proof blocks on money pages.
+import { reviewQuote } from './googleReviews';
+
 export const caseStudies: Record<string, any> = {
 'yap-chan-kor': {
   seoTitle: 'Cutting Clinic No-Shows by 40%: Yap Chan Kor Case Study',
@@ -25,11 +27,7 @@ export const caseStudies: Record<string, any> = {
     'The AI suggests ad changes, but nothing touches the live ad budget without approval.',
     'All four branches work from one clinic system the clinic owns, instead of renting software it could not change.',
   ],
-  quote: {
-    text: 'Our AI assistant handles bookings, answers treatment questions, and sends reminders. Reduced no-shows by 40% and freed up front desk staff completely.',
-    name: 'YT Yap',
-    role: 'Owner, Yap Chan Kor',
-  },
+  quote: reviewQuote('yap-chan-kor'),
   summary:
     'A four-branch pain-treatment clinic ran its ads, its patient chats, and its clinic operations in three separate places, with no line from ad spend to a booked patient. Autoflow built the connected system: an AI marketing dashboard, an AI WhatsApp chatbot, and a clinic CRM that share one attribution spine.',
   role:
@@ -142,6 +140,7 @@ export const caseStudies: Record<string, any> = {
     'The owner gets a daily operations digest and a weekly finance brief without pulling a report.',
     'Every vehicle’s servicing and defects are logged and assigned, not remembered.',
   ],
+  quote: reviewQuote('raci-kenya'),
   summary:
     'A Nairobi safari 4x4 hire business needed to take bookings and payments from international tourists and run the whole operation behind them. Autoflow built the multilingual booking site and the back-office platform on one shared backend.',
   role:
@@ -351,6 +350,7 @@ export const caseStudies: Record<string, any> = {
     'Trial users get setup help matched to how their business runs, and a nudge only when a step is still missing.',
     'Every "not now" is logged with its reason, so the team can see what stops people buying.',
   ],
+  quote: reviewQuote('genera'),
   summary:
     'Genera had a working product for UK dog-care businesses and no engine around it to turn a website visitor into an active, paying user. Autoflow built the full path on the tools Genera already used, Make.com, Brevo, and Cal.com: demo request, booked call, trial, and a 31-day onboarding that reacts to what each business actually does in the app.',
   role:

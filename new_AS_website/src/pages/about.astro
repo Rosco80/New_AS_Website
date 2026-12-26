@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { googleReviews } from '../data/googleReviews';
 
 const values = [
     {
@@ -19,7 +20,11 @@ const values = [
     }
 ];
 
-const reviews = [
+// Real Google reviews first, each linked to the review itself.
+const fromGoogle = googleReviews.map((r) => ({ client: r.name, title: r.role, location: r.location, text: r.short, url: r.url }));
+
+const reviews: { client: string; title: string; location: string; text: string; url?: string }[] = [
+    ...fromGoogle,
     {
         client: "Firmin Rieu",
         title: "Owner / Chef, Le Gourmandin",
@@ -31,12 +36,6 @@ const reviews = [
         title: "Operations Manager, We Patrol",
         location: "London, UK",
         text: "AI handles our monthly roster in minutes instead of hours. Automatically catches conflicts and finds shift coverage. Reduced admin time by 70%"
-    },
-    {
-        client: "YT Yap",
-        title: "Owner, Yap Chan Kor",
-        location: "Malaysia",
-        text: "Our AI assistant handles bookings, answers treatment questions, and sends reminders. Reduced no-shows by 40% and freed up front desk staff completely"
     },
     {
         client: "Giovanni Carnevale",
@@ -108,6 +107,7 @@ const reviews = [
                                     </div>
                                 </div>
                                 <div class="review-quote">"{review.text}"</div>
+                                {review.url && <a class="review-source" href={review.url} target="_blank" rel="noopener">Google review of Autoflow Solutions &#8599;</a>}
                             </div>
                         )
                     })}
@@ -259,6 +259,15 @@ const reviews = [
             font-size: 0.85rem;
             color: var(--gray-dark);
             font-weight: 600;
+        }
+
+        .review-source {
+            margin-top: auto;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         .review-quote {

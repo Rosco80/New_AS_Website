@@ -78,9 +78,20 @@ const pageSchema = {
       )}
 
       {cs.quote && (
-        <figure class="cs-quote">
-          <blockquote><p>&ldquo;{cs.quote.text}&rdquo;</p></blockquote>
-          <figcaption><strong>{cs.quote.name}</strong>, {cs.quote.role}</figcaption>
+        <figure class={`cs-quote${(cs.quote.paragraphs || [cs.quote.text]).join(' ').length > 240 ? ' cs-quote--long' : ''}`}>
+          <blockquote>
+            {(cs.quote.paragraphs || [cs.quote.text]).map((p: string, i: number, all: string[]) => (
+              <p>{i === 0 ? '\u201C' : ''}{p}{i === all.length - 1 ? '\u201D' : ''}</p>
+            ))}
+          </blockquote>
+          <figcaption>
+            <strong>{cs.quote.name}</strong>, {cs.quote.role}
+            {cs.quote.url && (
+              <span class="cs-quote-source">
+                <a href={cs.quote.url} target="_blank" rel="noopener">{cs.quote.source || 'Review'} of Autoflow Solutions</a>
+              </span>
+            )}
+          </figcaption>
         </figure>
       )}
 
@@ -406,6 +417,10 @@ const pageSchema = {
     .cs-quote blockquote { margin: 0; }
     .cs-quote blockquote p { font-size: 1.45rem; line-height: 1.45; font-weight: 600; max-width: 60ch; }
     .cs-quote figcaption { margin-top: 1rem; font-size: 1rem; }
+    .cs-quote blockquote p + p { margin-top: 0.9rem; }
+    .cs-quote--long blockquote p { font-size: 1.15rem; line-height: 1.55; font-weight: 500; max-width: 68ch; }
+    .cs-quote-source { display: block; margin-top: 0.35rem; font-size: 0.95rem; }
+    .cs-quote-source a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
     .cs-inline-cta {
       border: var(--border-heavy, 3px solid #000);

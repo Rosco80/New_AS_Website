@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { googleReviews } from '../../data/googleReviews';
 
 const values = [
     {
@@ -19,7 +20,12 @@ const values = [
     }
 ];
 
-const reviews = [
+const msRole: Record<string, string> = { 'yap-chan-kor': 'Pemilik, Yap Chan Kor', 'genera': 'Perisian tempahan jagaan harian anjing' };
+// Real Google reviews first, each linked to the review itself.
+const fromGoogle = googleReviews.map((r) => ({ client: r.name, title: msRole[r.slug] || r.role, location: r.location, text: r.short, url: r.url }));
+
+const reviews: { client: string; title: string; location: string; text: string; url?: string }[] = [
+    ...fromGoogle,
     {
         client: "Firmin Rieu",
         title: "Pemilik / Chef, Le Gourmandin",
@@ -31,12 +37,6 @@ const reviews = [
         title: "Pengurus Operasi, We Patrol",
         location: "London, UK",
         text: "AI mengendalikan jadual bulanan kami dalam beberapa minit berbanding berjam-jam. Ia mengesan percanggahan secara automatik dan mencari pengganti syif. Mengurangkan masa pentadbiran sebanyak 70%."
-    },
-    {
-        client: "YT Yap",
-        title: "Pemilik, Yap Chan Kor",
-        location: "Malaysia",
-        text: "Pembantu AI kami mengendalikan tempahan, menjawab soalan rawatan, dan menghantar peringatan. Mengurangkan ketidakhadiran sebanyak 40% dan membebaskan kakitangan kaunter hadapan sepenuhnya."
     },
     {
         client: "Giovanni Carnevale",
@@ -109,6 +109,7 @@ const reviews = [
                                     </div>
                                 </div>
                                 <div class="review-quote">"{review.text}"</div>
+                                {review.url && <a class="review-source" href={review.url} target="_blank" rel="noopener">Ulasan Google untuk Autoflow Solutions &#8599;</a>}
                             </div>
                         )
                     })}
@@ -260,6 +261,15 @@ const reviews = [
             font-size: 0.85rem;
             color: var(--gray-dark);
             font-weight: 600;
+        }
+
+        .review-source {
+            margin-top: auto;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         .review-quote {
