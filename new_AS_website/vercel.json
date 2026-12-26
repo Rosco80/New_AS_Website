@@ -26,6 +26,26 @@
       "permanent": true
     },
     {
+      "source": "/blog/automate-lead-generation",
+      "destination": "/services/lead-handling",
+      "permanent": true
+    },
+    {
+      "source": "/my/blog/automate-lead-generation",
+      "destination": "/my/services/lead-handling",
+      "permanent": true
+    },
+    {
+      "source": "/ms/blog/automate-lead-generation",
+      "destination": "/my/services/lead-handling",
+      "permanent": true
+    },
+    {
+      "source": "/uk/blog/automate-lead-generation",
+      "destination": "/services/lead-handling",
+      "permanent": true
+    },
+    {
       "source": "/blog/business-automation-cost-in-malaysia-the-complete-guide",
       "destination": "/my/pricing",
       "permanent": true

@@ -29,10 +29,18 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "My annual revenue is under RM3 million—do I still need e-Invoicing?",
+      "name": "My annual revenue is under RM3 million: do I still need e-Invoicing?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Under LHDN's 30 August 2026 update, businesses with annual turnover below RM3 million are generally exempt from 1 September 2026 onward, unless a corporate shareholder, holding company, related company, or joint venture has turnover of RM3 million or more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does e-Invoicing start for my business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on annual turnover. Above RM100 million: 1 August 2024. RM25 million to RM100 million: 1 January 2025. RM5 million to RM25 million: 1 July 2025. RM3 million to RM5 million: 1 July 2026, with a relaxation period until 31 December 2027. Below RM3 million: exempt from 1 September 2026, unless a group or related-company exception applies."
       }
     },
     {
@@ -58,21 +66,22 @@ const faqSchema = {
 <BlogArticleLayout
   slug={slug}
   title={title}
+  seoTitle="LHDN e-Invoice Malaysia 2026: Who Must Comply and When"
   description={description}
   category={category}
   pubDate="2026-12-10"
-  updatedDate="2026-12-10"
+  updatedDate="2026-12-26"
   displayDate="Dec 10, 2026"
   readTime="8 min read"
   tags={tags}
   faqSchema={faqSchema}
 >
   <p class="lead-callout">
-    <strong>Quick answer:</strong> Following LHDN's 30 August 2026 update, Malaysian businesses with annual turnover below <strong>RM3 million</strong> are exempt from mandatory e-Invoicing (unless a corporate shareholder, holding company, or related entity hits RM3M+). For SMEs above the threshold, you do not need to rip out your POS, Shopify store, or accounting software—a lightweight API middleware layer can extract, validate, and submit structured XML/JSON invoices to LHDN MyInvois automatically, cutting month-end admin from days to minutes.
+    <strong>Quick answer:</strong> Following LHDN's 30 August 2026 update, Malaysian businesses with annual turnover below <strong>RM3 million</strong> are exempt from mandatory e-Invoicing (unless a corporate shareholder, holding company, or related entity hits RM3M+). For SMEs above the threshold, you do not need to rip out your POS, Shopify store, or accounting software, a lightweight API middleware layer can extract, validate, and submit structured XML/JSON invoices to LHDN MyInvois automatically, cutting month-end admin from days to minutes.
   </p>
 
   <blockquote class="compliance-note">
-    <p><strong>Compliance note:</strong> This guide covers technical workflow architecture and reflects LHDN's timeline as of December 2026. Thresholds and relaxation rules have shifted multiple times—always confirm your specific tax obligations with your tax agent or the official <a href="https://myinvois.hasil.gov.my" target="_blank" rel="noopener noreferrer">LHDN MyInvois Portal</a>.</p>
+    <p><strong>Compliance note:</strong> This guide covers technical workflow architecture and reflects LHDN's timeline as of December 2026. Thresholds and relaxation rules have shifted multiple times. Always confirm your specific tax obligations with your tax agent or the official <a href="https://myinvois.hasil.gov.my" target="_blank" rel="noopener noreferrer">LHDN MyInvois Portal</a>.</p>
   </blockquote>
 
   <h2>1. Where LHDN e-Invoicing Rules Stand in Late 2026</h2>
@@ -123,14 +132,14 @@ const faqSchema = {
   <h3>Three Rules That Still Catch SMEs Out</h3>
   <ol>
     <li><strong>The Group &amp; Related-Company Exception:</strong> The RM3M exemption does <strong>not</strong> apply if your company has a corporate/non-individual shareholder, holding company, related company, or joint venture with annual turnover of RM3M or more.</li>
-    <li><strong>The RM10,000 Single-Transaction Rule:</strong> Even during the relaxation period, any single transaction above <strong>RM10,000</strong> requires an <strong>individual e-Invoice</strong>—it cannot be bundled into a monthly consolidated submission.</li>
+    <li><strong>The RM10,000 Single-Transaction Rule:</strong> Even during the relaxation period, any single transaction above <strong>RM10,000</strong> requires an <strong>individual e-Invoice</strong>. It cannot be bundled into a monthly consolidated submission.</li>
     <li><strong>The 7-Calendar-Day Month-End Window:</strong> Consolidated e-Invoices must still be submitted monthly within <strong>7 calendar days</strong> after month-end. Non-compliance under the Income Tax Act carries fines of <strong>RM200 to RM20,000 per offence</strong>.</li>
   </ol>
   <p>Even if your business sits below RM3M today, B2B buyers above the threshold increasingly request validated e-Invoices or standardized TIN/BRN metadata from their suppliers.</p>
 
   <h2>2. Why Manual MyInvois Portal Uploads Break Down</h2>
   <p>
-    LHDN provides a free MyInvois Portal for single-invoice entry and spreadsheet batch uploads. That works at 20 invoices a month—not at 300+ transactions across multiple branches, e-commerce orders, or mixed B2B/B2C sales.
+    LHDN provides a free MyInvois Portal for single-invoice entry and spreadsheet batch uploads. That works at 20 invoices a month, not at 300+ transactions across multiple branches, e-commerce orders, or mixed B2B/B2C sales.
   </p>
   <p>In practice, finance teams hit four recurring bottlenecks:</p>
   <ul>
@@ -198,7 +207,7 @@ const faqSchema = {
   </ol>
 
   <h3>Where AI Actually Helps (And Where It Shouldn't)</h3>
-  <p>Use <strong>deterministic code</strong> for tax math, schema formatting, and API submission—never let an LLM invent tax totals or submit directly to LHDN. Use <strong>AI only at the edges</strong>:</p>
+  <p>Use <strong>deterministic code</strong> for tax math, schema formatting, and API submission. Never let an LLM invent tax totals or submit directly to LHDN. Use <strong>AI only at the edges</strong>:</p>
   <ul>
     <li>Extracting line items and vendor TINs from messy supplier PDFs for self-billed e-Invoices.</li>
     <li>Suggesting LHDN classification codes from free-text product descriptions (with one-click human approval before the first run).</li>
@@ -224,8 +233,11 @@ const faqSchema = {
   <h3>Do I need to replace my current accounting or POS software for LHDN MyInvois?</h3>
   <p>No. Most Malaysian SMEs either activate their accounting vendor's MyInvois module or deploy a lightweight API middleware bridge that syncs orders from their existing POS, Shopify, or spreadsheets directly to MyInvois.</p>
 
-  <h3>My annual revenue is under RM3 million—do I still need e-Invoicing?</h3>
-  <p>Under LHDN's 30 August 2026 update, businesses with annual turnover below RM3 million are generally exempt from 1 September 2026 onward—<strong>unless</strong> a corporate shareholder, holding company, related company, or joint venture has turnover of RM3 million or more.</p>
+  <h3>My annual revenue is under RM3 million: do I still need e-Invoicing?</h3>
+  <p>Under LHDN's 30 August 2026 update, businesses with annual turnover below RM3 million are generally exempt from 1 September 2026 onward, <strong>unless</strong> a corporate shareholder, holding company, related company, or joint venture has turnover of RM3 million or more.</p>
+
+  <h3>When does e-Invoicing start for my business?</h3>
+  <p>It depends on annual turnover. Above RM100 million: 1 August 2024. RM25 million to RM100 million: 1 January 2025. RM5 million to RM25 million: 1 July 2025. RM3 million to RM5 million: 1 July 2026, with a relaxation period until 31 December 2027. Below RM3 million: exempt from 1 September 2026, unless a group or related-company exception applies.</p>
 
   <h3>Can transactions above RM10,000 be included in a consolidated e-Invoice?</h3>
   <p>No. Any single transaction exceeding RM10,000 must be issued as an individual e-Invoice validated through MyInvois rather than bundled into a monthly consolidated submission.</p>

@@ -6,6 +6,8 @@ import NewsletterCTA from '../components/NewsletterCTA.astro';
 interface Props {
   slug: string;
   title: string;
+  /** Shorter, search-led <title>; the H1 keeps the full title. */
+  seoTitle?: string;
   description: string;
   category: string;
   pubDate?: string;
@@ -22,6 +24,7 @@ interface Props {
 const {
   slug,
   title,
+  seoTitle,
   description,
   category,
   pubDate = '2026-12-10',
@@ -66,7 +69,7 @@ const schemas = faqSchema ? [blogPostingSchema, faqSchema] : [blogPostingSchema]
 ---
 
 <BaseLayout
-  title={title}
+  title={seoTitle || title}
   description={description}
   schemaData={schemas}
 >

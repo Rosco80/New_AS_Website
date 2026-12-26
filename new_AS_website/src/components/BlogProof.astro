@@ -1,0 +1,46 @@
+---
+import { BLOG_PROOF } from '../data/blogProof';
+import { caseStudies } from '../data/caseStudies';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const entry = BLOG_PROOF[slug];
+const cs = entry?.caseStudy ? caseStudies[entry.caseStudy] : undefined;
+---
+
+{entry && (
+  <aside class="blog-proof" aria-label="Related service and client result">
+    {cs && (
+      <p>
+        <strong>Real result:</strong>{' '}{cs.client}. {cs.resultLine}{' '}
+        <a href={`/case-studies/${entry.caseStudy}`}>Read the case study</a>
+      </p>
+    )}
+    <p>
+      <strong>Want it done for you?</strong>{' '}See <a href={entry.service.href}>{entry.service.label}</a>.
+    </p>
+  </aside>
+)}
+
+<style>
+  .blog-proof {
+    border-left: 4px solid var(--black, #050505);
+    background: #f6f6f6;
+    padding: 1rem 1.25rem;
+    margin: 0 0 2rem;
+  }
+  .blog-proof p {
+    margin: 0.35rem 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--gray-dark, #333);
+  }
+  .blog-proof a {
+    color: var(--black, #050505);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+</style>

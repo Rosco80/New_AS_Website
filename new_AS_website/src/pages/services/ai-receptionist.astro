@@ -1,0 +1,184 @@
+---
+import CaseStudyProof from '../../components/CaseStudyProof.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BOOK_CALL_URL, CTA_LABELS, briefHref } from '../../lib/cta';
+
+// Prerendered pages are served from the CDN without the geo-redirect middleware, so
+// Malaysian and UK visitors see this page instead of a /my or /uk copy that doesn't exist.
+export const prerender = true;
+
+// Keyword target (Keyword Planner, Dec 2026): "ai receptionist" US 10K-100K, UK 1K-10K;
+// "ai receptionist for small business" US 1K-10K, UK 100-1K; "ai phone answering service" US 1K-10K.
+// No voice client result yet: the proof block is booking automation for a clinic, labelled as such.
+const title = "AI Receptionist for Small Businesses: Answer Every Call 24/7";
+const description = "An AI receptionist that answers your business calls day and night, books appointments, answers common questions and passes urgent calls to you. Keep your number.";
+
+const faqs = [
+  {
+    q: "How much does an AI receptionist cost?",
+    a: "From $200 a month, plus a one-time setup from $1,999. The setup depends on how many types of call it handles and which systems it books into. Call minutes depend on how many calls you get, so we estimate them with you before you start."
+  },
+  {
+    q: "Will callers know they are talking to an AI?",
+    a: "Yes. It tells callers at the start that it is an AI assistant, and anyone who asks for a person is passed to your team or offered a call back."
+  },
+  {
+    q: "Do I need a new phone number?",
+    a: "No. You keep your number. Calls you don't pick up, or every call after hours, are forwarded to the AI receptionist."
+  },
+  {
+    q: "Can it book appointments into my calendar?",
+    a: "Yes. It checks free slots and books into your calendar or booking system, as long as that system allows outside connections. We check yours on the first call."
+  },
+  {
+    q: "What happens with urgent calls?",
+    a: "You decide the rules. It can transfer the call to you or a staff member, or take the details and send you a WhatsApp or email straight away."
+  }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI Receptionist for Small Businesses",
+  "description": "An AI receptionist that answers business calls 24/7, books appointments, answers common questions and passes urgent calls to a person.",
+  "provider": { "@type": "Organization", "name": "Autoflow Solutions", "url": "https://autoflow-solutions.com" },
+  "serviceType": "AI receptionist and phone answering",
+  "offers": {
+    "@type": "Offer",
+    "price": "200",
+    "priceCurrency": "USD",
+    "description": "From $200 a month plus setup from $1,999"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+};
+---
+
+<BaseLayout title={title} description={description} schemaData={[serviceSchema, faqSchema]}>
+    <header class="hero" style="min-height: 70vh;">
+        <div class="hero-left">
+            <span class="label-micro" style="border: 1px solid var(--black); padding: 4px 8px; border-radius: var(--radius-pill); margin-bottom: var(--space-md);">AI Receptionist</span>
+            <h1 class="text-display" style="font-size: clamp(2.4rem, 5vw, 4rem);">AI Receptionist for Small Businesses.</h1>
+            <p class="text-body-lg" style="margin-bottom: 2.5rem;">Every call answered, day and night. It books the appointment, answers the usual questions and passes urgent calls to you, so a missed call stops being a lost customer.</p>
+            <div class="hero-btns" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href={BOOK_CALL_URL} class="btn btn-solid">{CTA_LABELS.en.book}</a>
+                <a href={briefHref('')} class="btn btn-neon">{CTA_LABELS.en.brief}</a>
+            </div>
+        </div>
+        <div class="hero-right" style="background-color: #f8f8f8;">
+            <div style="padding: 3rem; width: 100%;">
+                <div class="ui-card" style="position: relative; width: 100%; transform: none; box-shadow: 20px 20px 0 var(--black);">
+                    <div class="card-header">
+                        <span class="label-micro">Call at 9:42 pm</span>
+                        <span class="status" style="display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%;"></span>
+                    </div>
+                    <div style="margin: 1.5rem 0;">
+                        <div style="padding: 0.75rem; background: #f0f0f0; border-radius: 4px; margin-bottom: 0.75rem;">
+                            <p class="label-micro">Caller</p>
+                            <p style="font-size: 0.9rem; font-weight: 700;">"Can I book for Saturday morning?"</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--neon); border-radius: 4px; border: 1px solid var(--black);">
+                            <p class="label-micro">AI receptionist</p>
+                            <p style="font-size: 0.9rem;">Booked Saturday 10:00. Confirmation sent by WhatsApp. Summary emailed to the owner.</p>
+                        </div>
+                    </div>
+                    <p class="text-body" style="font-size: 0.85rem; color: var(--gray-dark);">Example of a typical call.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="density-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="label-micro">What it does</span>
+                <h2 class="text-h2" style="margin-top: 1rem;">The calls your team can't take, handled.</h2>
+                <p class="text-body-lg" style="margin-top: 1.5rem;">Most small businesses miss calls at the worst times: during appointments, at lunch, after closing. People who reach voicemail usually ring the next business on the list. An AI receptionist picks up instead.</p>
+            </div>
+
+            <div class="blueprint-grid">
+                <div class="blueprint-cell">
+                    <span class="cell-id">01</span>
+                    <h3 class="text-h3">Answers every call</h3>
+                    <p class="text-body" style="margin-top: 1rem;">After hours, at weekends, or whenever the line is busy. No hold music, no voicemail.</p>
+                </div>
+                <div class="blueprint-cell">
+                    <span class="cell-id">02</span>
+                    <h3 class="text-h3">Books appointments</h3>
+                    <p class="text-body" style="margin-top: 1rem;">Checks your free slots, books the caller in and sends a confirmation, with a reminder before the visit.</p>
+                </div>
+                <div class="blueprint-cell">
+                    <span class="cell-id">03</span>
+                    <h3 class="text-h3">Answers the usual questions</h3>
+                    <p class="text-body" style="margin-top: 1rem;">Opening hours, prices, location, what to bring. Trained on your own answers, not guesses.</p>
+                </div>
+                <div class="blueprint-cell">
+                    <span class="cell-id">04</span>
+                    <h3 class="text-h3">Passes on what matters</h3>
+                    <p class="text-body" style="margin-top: 1rem;">Urgent calls go to you. Every other call ends with a short summary on WhatsApp or email.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: var(--space-xl) 0; background: var(--white);">
+        <div class="container" style="max-width: 860px;">
+            <h2 class="text-h2" style="margin-bottom: 1.5rem;">Who it's for</h2>
+            <p class="text-body-lg">Businesses where a missed call is a missed booking: clinics and dental practices, salons, trades and home services, restaurants, law and accounting firms, property and rental businesses.</p>
+            <h2 class="text-h2" style="margin: 3rem 0 1.5rem;">What missed calls cost you</h2>
+            <p class="text-body-lg">Work it out with your own numbers. If you miss 5 calls a week and 1 in 3 of those callers would have booked, that is about 7 bookings a month going to someone else. Multiply by what a booking is worth to you. Our <a href="/tools/automation-roi-calculator">ROI calculator</a> does the rest.</p>
+        </div>
+    </section>
+
+    <CaseStudyProof slugs={['yap-chan-kor']} label="Related proof" heading="What booking and reminders did for a clinic" />
+
+    <section style="padding: var(--space-xl) 0; background: var(--white);">
+        <div class="container">
+            <div style="max-width: 600px;">
+                <h2 class="text-h2" style="margin-bottom: 2rem;">Price</h2>
+                <div style="padding: 2rem; border: 2px solid var(--black); border-radius: var(--radius-md);">
+                    <p class="label-micro">AI RECEPTIONIST</p>
+                    <p style="font-size: 2rem; font-weight: 900; margin: 1rem 0;">From $200<span style="font-size: 1rem; font-weight: 400;"> a month</span></p>
+                    <p style="font-size: 1rem; color: var(--gray-dark); margin-bottom: 1.5rem;">+ setup from $1,999, depending on what it connects to</p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem;">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">Answers calls on your existing number</li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">Books into your calendar or booking system</li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">Trained on your services, prices and policies</li>
+                        <li style="padding: 0.5rem 0;">Call summaries on WhatsApp or email</li>
+                    </ul>
+                    <a href={BOOK_CALL_URL} class="btn btn-solid" style="display: inline-block;">{CTA_LABELS.en.book}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: var(--space-xl) 0; background: #f8f8f8;">
+        <div class="container">
+            <h2 class="text-h2" style="margin-bottom: 2rem;">Frequently Asked Questions</h2>
+            <div style="max-width: 800px;">
+                {faqs.map((f, i) => (
+                    <div style={`margin-bottom: 1.5rem; padding-bottom: 1.5rem;${i < faqs.length - 1 ? ' border-bottom: 1px solid #eee;' : ''}`}>
+                        <h3 class="text-h3">{f.q}</h3>
+                        <p class="text-body" style="margin-top: 0.75rem;">{f.a}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: var(--space-xl) 0; background: var(--white);">
+        <div class="container">
+            <p class="text-body" style="color: var(--gray-dark);">
+                Related services: <a href="/services/lead-handling">Lead follow-up automation</a> · <a href="/services/ai-task-execution">AI task execution</a> · <a href="/services">All services</a>
+            </p>
+        </div>
+    </section>
+</BaseLayout>
