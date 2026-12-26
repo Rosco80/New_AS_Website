@@ -59,6 +59,14 @@ const faqs = [
     answer: 'Mapping your process, building the workflow, connecting your CRM and accounting tools, testing it on your real data, training your team, and written documentation.'
   },
   {
+    question: 'What is the Automation Audit?',
+    answer: 'A $299 review of how your team works today. We find the automations that would save the most time or money and give you a written plan with a fixed price for each one. If you go ahead with a build, the full $299 comes off the setup fee.'
+  },
+  {
+    question: 'What happens if a package is not live on time?',
+    answer: 'If it is not live by the date we agree in writing, we keep working at no extra cost until it is, and your first month’s fee is on us. This applies to the three published packages. Custom builds get their own written timeline in the proposal.'
+  },
+  {
     question: 'Do you offer Malaysia RM pricing?',
     answer: 'Yes. Malaysian SMEs can see local packages in ringgit on our Malaysia Pricing page.'
   }
@@ -133,6 +141,19 @@ const faqSchema = {
             </div>
           </article>
         ))}
+      </div>
+      <div class="price-card-grid price-card-grid--2 promise-row">
+        <div class="price-card">
+          <span class="label-micro">On-time guarantee · packages</span>
+          <h3 class="text-h3" style="margin-top: 0.75rem;">Live on time, or your first month is on us</h3>
+          <p class="text-body" style="margin-top: 0.75rem;">If it’s not live by the date we agree in writing, we keep working at no extra cost until it is, and your first month’s fee is on us. This covers the three packages above. Custom builds get their own written timeline in the proposal.</p>
+        </div>
+        <div class="price-card">
+          <span class="label-micro">Automation Audit · $299</span>
+          <h3 class="text-h3" style="margin-top: 0.75rem;">Not sure which package fits?</h3>
+          <p class="text-body" style="margin-top: 0.75rem;">We look at how your team works today, find the automations that would save the most time or money, and give you a written plan with a fixed price for each one. If you go ahead with a build, the full $299 comes off the setup fee.</p>
+          <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-outline" style="margin-top: 1.25rem;">Book a Free 30-Min Call</a>
+        </div>
       </div>
     </div>
   </section>
@@ -212,4 +233,5 @@ const faqSchema = {
   }
   .tool-list-plain { margin: 1rem 0 0; padding-left: 1.25rem; }
   .tool-list-plain li + li { margin-top: 0.5rem; }
+  .promise-row { margin-top: 2rem; }
 </style>

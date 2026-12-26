@@ -87,7 +87,15 @@ const options = [
 const faqs = [
   {
     question: 'How much does AI automation cost in Malaysia?',
-    answer: 'At Autoflow, managed WhatsApp lead handling starts at RM 3,000 setup plus RM 300 a month, back-office and LHDN MyInvois automation at RM 5,400 setup plus RM 540 a month, and AI agents or clinic systems at RM 6,000 setup plus RM 600 a month. Fixed-scope add-ons start from RM 2,500. Larger custom systems are quoted per project after a free audit.'
+    answer: 'At Autoflow, managed WhatsApp lead handling starts at RM 3,000 setup plus RM 300 a month, back-office and LHDN MyInvois automation at RM 5,400 setup plus RM 540 a month, and AI agents or clinic systems at RM 6,000 setup plus RM 600 a month. Fixed-scope add-ons start from RM 2,500. Larger custom systems are quoted per project after a free 30-minute call.'
+  },
+  {
+    question: 'What is the Automation Audit?',
+    answer: 'A RM 1,000 review of how your team works today. We find the automations that would save the most time or money and give you a written plan with a fixed price for each one. If you go ahead with a build, the full RM 1,000 comes off the setup fee.'
+  },
+  {
+    question: 'What happens if a package is not live on time?',
+    answer: 'If it is not live by the date we agree in writing, we keep working at no extra cost until it is, and your first month’s fee is on us. This applies to the three published packages. Custom builds get their own written timeline in the proposal.'
   },
   {
     question: 'Are Meta WhatsApp API or OpenAI fees included?',
@@ -103,7 +111,7 @@ const faqs = [
   },
   {
     question: 'How are larger or custom projects priced?',
-    answer: 'Multi-branch, multi-department and custom-software builds are quoted per project. We start with a free 30-minute call, then send a written scope with a fixed setup price and monthly retainer before any work begins.'
+    answer: 'Multi-branch, multi-department and custom-software builds are quoted per project. We start with a free 30-minute call, then send a written scope with a fixed setup price and monthly retainer before any work begins. If the scope is still unclear, a RM 1,000 Automation Audit maps it first, and the full amount comes off the setup fee.'
   },
   {
     question: 'Can we start small and expand later?',
@@ -179,6 +187,19 @@ const faqSchema = {
             </div>
           </article>
         ))}
+      </div>
+      <div class="price-card-grid price-card-grid--2 promise-row">
+        <div class="price-card">
+          <span class="label-micro">On-time guarantee · packages</span>
+          <h3 class="text-h3" style="margin-top: 0.75rem;">Live on time, or your first month is on us</h3>
+          <p class="text-body" style="margin-top: 0.75rem;">If it’s not live by the date we agree in writing, we keep working at no extra cost until it is, and your first month’s fee is on us. This covers the three packages above. Custom builds get their own written timeline in the proposal.</p>
+        </div>
+        <div class="price-card">
+          <span class="label-micro">Automation Audit · RM 1,000</span>
+          <h3 class="text-h3" style="margin-top: 0.75rem;">Not sure which package fits?</h3>
+          <p class="text-body" style="margin-top: 0.75rem;">We look at how your team works today, find the automations that would save the most time or money, and give you a written plan with a fixed price for each one. If you go ahead with a build, the full RM 1,000 comes off the setup fee.</p>
+          <a href="https://cal.com/autoflow-solutions/book-a-discovery-call" class="btn btn-outline" style="margin-top: 1.25rem;">Book a Free 30-Min Call</a>
+        </div>
       </div>
     </div>
   </section>
@@ -377,6 +398,7 @@ const faqSchema = {
     color: inherit;
   }
   .price-card--link { text-decoration: none; }
+  .promise-row { margin-top: 2rem; }
   .price-card--link:hover { background: #fafafa; }
   .tool-list-plain { margin: 1rem 0 0; padding-left: 1.25rem; }
   .tool-list-plain li + li { margin-top: 0.5rem; }
