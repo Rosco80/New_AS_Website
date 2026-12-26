@@ -140,6 +140,9 @@ function related(m: MarketConfig, self: ToolSlug) {
     { slug: 'voiceflow', label: 'Voiceflow AI agents' },
   ];
   const links = tools.filter((t) => t.slug !== self).map((t) => ({ label: t.label, href: `${m.prefix}/tools/${t.slug}` }));
+  // The tool pages kept outranking the service pages for owner searches; point them at the owner page.
+  if (self === 'highlevel') links.unshift({ label: 'Lead follow-up automation', href: `${m.prefix}/services/lead-handling` });
+  if (self === 'voiceflow') links.unshift({ label: 'AI receptionist for small businesses', href: '/services/ai-receptionist' });
   links.push({ label: 'Automation ROI calculator', href: `${m.prefix}/tools/automation-roi-calculator` });
   if (m.market === 'my') {
     links.push({ label: 'Pricing in RM', href: '/my/pricing' });

@@ -3,4 +3,5 @@
 export const RETIRED_BLOG_SLUGS = new Set<string>([
   'business-automation-cost-in-malaysia-the-complete-guide', // merged into /my/pricing
   'case-study-ai-powered-diagnostic-software', // moved to /case-studies/compressor-diagnostics
+  'automate-lead-generation', // merged into /services/lead-handling (Dec 2026: not indexed, competed with it)
 ]);
