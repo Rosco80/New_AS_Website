@@ -72,6 +72,9 @@ const fallbackResources = [
 ];
 
 const resources = mergeResourcesWithAddOns(sanityResources, fallbackResources);
+// Filter chips come from what the cards actually carry, so no chip leads to an empty grid.
+const verticals = [...new Set(resources.map((r) => r.category).filter(Boolean))];
+const types = [...new Set(resources.map((r) => r.type).filter(Boolean))];
 ---
 
 <BaseLayout 
@@ -98,26 +101,21 @@ const resources = mergeResourcesWithAddOns(sanityResources, fallbackResources);
 
     <section class="filter-section">
         <div class="container" style="display: flex; gap: 2rem; align-items: center; overflow-x: auto; padding-bottom: 1rem;">
-            <div class="filter-group">
+            <div class="filter-group" data-group="vertical">
                 <span class="label-micro" style="border:none; padding:0">Verticals:</span>
                 <div class="filter-tag active" data-filter="all">All</div>
-                <div class="filter-tag" data-filter="logistics">Logistics</div>
-                <div class="filter-tag" data-filter="healthcare">Healthcare</div>
-                <div class="filter-tag" data-filter="e-commerce">E-Commerce</div>
-                <div class="filter-tag" data-filter="professional services">Professional Services</div>
+                {verticals.map((v) => <div class="filter-tag" data-filter={v.toLowerCase()}>{v}</div>)}
             </div>
             <div style="width: 1px; height: 24px; background: var(--gray-light); flex-shrink: 0;"></div>
-            <div class="filter-group">
+            <div class="filter-group" data-group="type">
                 <span class="label-micro" style="border:none; padding:0">Type:</span>
                 <div class="filter-tag active" data-filter="all">All</div>
-                <div class="filter-tag" data-filter="e-book">E-Books</div>
-                <div class="filter-tag" data-filter="blueprint">Blueprints</div>
-                <div class="filter-tag" data-filter="webinar">Webinars</div>
-                <div class="filter-tag" data-filter="calculator">ROI Calculators</div>
+                {types.map((v) => <div class="filter-tag" data-filter={v.toLowerCase()}>{v}</div>)}
             </div>
         </div>
     </section>
 
+    <p class="resource-empty" hidden style="max-width: 1200px; margin: 2rem auto; padding: 0 var(--space-md); font-size: 1.1rem; font-weight: 600;">No resources match that filter or search yet. Choose All, or try another word.</p>
     <div class="resource-grid">
         {resources.map((res) => (
             <div class="resource-card" data-category={res.category?.toLowerCase() || ''} data-type={res.type?.toLowerCase() || ''}>
@@ -371,4 +369,7 @@ const resources = mergeResourcesWithAddOns(sanityResources, fallbackResources);
             .text-display { font-size: 3rem; }
         }
     </style>
+    <script>
+        import '../../scripts/resourceFilters';
+    </script>
 </BaseLayout>

@@ -105,6 +105,9 @@ const fallbackResources = [
 ];
 
 const resources = mergeResourcesWithAddOns(sanityResources, fallbackResources, msAddOnCards);
+// Filter chips come from what the cards actually carry, so no chip leads to an empty grid.
+const verticals = [...new Set(resources.map((r) => r.category).filter(Boolean))];
+const types = [...new Set(resources.map((r) => r.type).filter(Boolean))];
 ---
 
 <BaseLayout 
@@ -131,26 +134,21 @@ const resources = mergeResourcesWithAddOns(sanityResources, fallbackResources, m
 
     <section class="filter-section">
         <div class="container" style="display: flex; gap: 2rem; align-items: center; overflow-x: auto; padding-bottom: 1rem;">
-            <div class="filter-group">
+            <div class="filter-group" data-group="vertical">
                 <span class="label-micro" style="border:none; padding:0">Industri:</span>
                 <div class="filter-tag active" data-filter="all">Semua</div>
-                <div class="filter-tag" data-filter="logistik">Logistik</div>
-                <div class="filter-tag" data-filter="penjagaan kesihatan">Penjagaan Kesihatan</div>
-                <div class="filter-tag" data-filter="e-dagang">E-Dagang</div>
-                <div class="filter-tag" data-filter="perkhidmatan profesional">Perkhidmatan Profesional</div>
+                {verticals.map((v) => <div class="filter-tag" data-filter={v.toLowerCase()}>{v}</div>)}
             </div>
             <div style="width: 1px; height: 24px; background: var(--gray-light); flex-shrink: 0;"></div>
-            <div class="filter-group">
+            <div class="filter-group" data-group="type">
                 <span class="label-micro" style="border:none; padding:0">Jenis:</span>
                 <div class="filter-tag active" data-filter="all">Semua</div>
-                <div class="filter-tag" data-filter="e-buku">E-Buku</div>
-                <div class="filter-tag" data-filter="rangka tindakan">Rangka Tindakan</div>
-                <div class="filter-tag" data-filter="webinar">Webinar</div>
-                <div class="filter-tag" data-filter="kalkulator">Kalkulator ROI</div>
+                {types.map((v) => <div class="filter-tag" data-filter={v.toLowerCase()}>{v}</div>)}
             </div>
         </div>
     </section>
 
+    <p class="resource-empty" hidden style="max-width: 1200px; margin: 2rem auto; padding: 0 var(--space-md); font-size: 1.1rem; font-weight: 600;">Tiada sumber yang sepadan dengan penapis atau carian itu. Pilih Semua, atau cuba perkataan lain.</p>
     <div class="resource-grid">
         {resources.map((res) => (
             <div class="resource-card" data-category={res.category?.toLowerCase() || ''} data-type={res.type?.toLowerCase() || ''}>
@@ -406,57 +404,6 @@ const resources = mergeResourcesWithAddOns(sanityResources, fallbackResources, m
     </style>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const searchInput = document.getElementById('resource-search') as HTMLInputElement;
-            const verticalTags = document.querySelectorAll('.filter-group:nth-of-type(1) .filter-tag');
-            const typeTags = document.querySelectorAll('.filter-group:nth-of-type(3) .filter-tag');
-            const cards = document.querySelectorAll('.resource-card') as NodeListOf<HTMLElement>;
-
-            let activeVertical = 'all';
-            let activeType = 'all';
-            let searchQuery = '';
-
-            function filterCards() {
-                cards.forEach(card => {
-                    const category = card.getAttribute('data-category') || '';
-                    const type = card.getAttribute('data-type') || '';
-                    const title = card.querySelector('.text-h3')?.textContent?.toLowerCase() || '';
-                    const desc = card.querySelector('p')?.textContent?.toLowerCase() || '';
-                    
-                    const matchVertical = activeVertical === 'all' || category === activeVertical;
-                    const matchType = activeType === 'all' || type === activeType;
-                    const matchSearch = searchQuery === '' || title.includes(searchQuery) || desc.includes(searchQuery);
-
-                    if (matchVertical && matchType && matchSearch) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            }
-
-            searchInput?.addEventListener('input', (e) => {
-                searchQuery = (e.target as HTMLInputElement).value.toLowerCase();
-                filterCards();
-            });
-
-            verticalTags.forEach(tag => {
-                tag.addEventListener('click', () => {
-                    verticalTags.forEach(t => t.classList.remove('active'));
-                    tag.classList.add('active');
-                    activeVertical = tag.getAttribute('data-filter') || 'all';
-                    filterCards();
-                });
-            });
-
-            typeTags.forEach(tag => {
-                tag.addEventListener('click', () => {
-                    typeTags.forEach(t => t.classList.remove('active'));
-                    tag.classList.add('active');
-                    activeType = tag.getAttribute('data-filter') || 'all';
-                    filterCards();
-                });
-            });
-        });
+        import '../../scripts/resourceFilters';
     </script>
 </BaseLayout>

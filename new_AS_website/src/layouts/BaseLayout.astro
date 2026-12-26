@@ -190,6 +190,12 @@ const fontsHref = `https://fonts.googleapis.com/css2?${fontFamilies}&display=swa
 <html lang={htmlLang}>
 	<head>
 		<meta charset="UTF-8" />
+		<script is:inline>
+			// Cross-page view transitions (variant.css) are aborted when the geo redirect (302 to /my or /uk)
+			// lands mid-navigation. That is harmless, but Chrome logged it as an uncaught InvalidStateError.
+			addEventListener("pagereveal", function (e) { var vt = e.viewTransition; if (vt) { vt.ready.catch(function () {}); vt.finished.catch(function () {}); vt.updateCallbackDone.catch(function () {}); } });
+			addEventListener("pageswap", function (e) { var vt = e.viewTransition; if (vt) { vt.ready.catch(function () {}); vt.finished.catch(function () {}); vt.updateCallbackDone.catch(function () {}); } });
+		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="msvalidate.01" content="519E235954A46B05783E879771C1DB37" />
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
