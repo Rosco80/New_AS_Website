@@ -20,6 +20,12 @@ const { lang = 'en', region = 'global' } = Astro.props;
         <p><strong>Apa yang kami tidak lakukan:</strong> kami tidak menjual data ini, tidak menggunakannya untuk pengiklanan, dan tidak menggunakannya untuk melatih model AI.</p>
         <p><strong>Tempoh simpanan:</strong> kami menyimpan log aliran kerja hanya selama yang diperlukan untuk menjalankan dan menyelesaikan masalah perkhidmatan. Apabila sesebuah perniagaan memutuskan sambungan akaun WhatsApp mereka daripada aplikasi kami, kami memadam data mereka dalam tempoh 30 hari.</p>
         <p><strong>Memadam data anda:</strong> emel <a href="mailto:info@autoflow-solutions.com">info@autoflow-solutions.com</a> dengan nombor WhatsApp yang berkenaan. Kami akan memadam data tersebut dalam tempoh 30 hari dan mengesahkan apabila selesai. Jika anda pelanggan kepada salah satu klien kami, anda juga boleh membuat permintaan terus kepada perniagaan tersebut.</p>
+        <h3>Apabila anda menghantar mesej kepada Autoflow Solutions di WhatsApp</h3>
+        <p>Bahagian ini meliputi perbualan dengan nombor WhatsApp kami sendiri. Di sini, Autoflow Solutions yang menentukan cara data anda digunakan.</p>
+        <p><strong>Apa yang kami rekodkan:</strong> nama WhatsApp anda, nombor telefon atau ID pengguna WhatsApp anda, dan teks perbualan, termasuk balasan daripada pembantu AI kami dan daripada kami. Jika anda menghantar foto, nota suara atau fail, kami merekodkan bahawa anda menghantarnya serta kapsyen atau nama failnya, bukan fail itu sendiri.</p>
+        <p><strong>Tujuan:</strong> untuk menjawab anda, membuat susulan terhadap pertanyaan anda, dan membolehkan seseorang menyambung perbualan tanpa meminta anda mengulanginya.</p>
+        <p><strong>Ke mana data ini pergi:</strong> Meta mengendalikan WhatsApp dan pembantu AI yang menjawab dahulu. Pelayan n8n kami menghantar perbualan itu ke Google Sheet peribadi dan kumpulan Telegram peribadi. Apabila anda meminta untuk bercakap dengan seseorang, model AI menulis ringkasan pendek perbualan itu untuk kami. Kami menggunakan model itu melalui OpenRouter, dan kami hanya membenarkan penyedia yang tidak menyimpan teks tersebut atau menggunakannya untuk latihan. Syarikat-syarikat ini mungkin memproses data di luar negara anda.</p>
+        <p><strong>Tempoh simpanan:</strong> kami memadam perbualan itu daripada rekod kami 6 bulan selepas mesej terakhir anda. Anda boleh meminta kami memadamnya lebih awal melalui alamat emel di atas.</p>
         <p>Kami mengendalikan data peribadi selaras dengan Akta Perlindungan Data Peribadi 2010 Malaysia.</p>
     </section>
 ) : (
@@ -32,6 +38,12 @@ const { lang = 'en', region = 'global' } = Astro.props;
         <p><strong>What we never do:</strong> we never sell this data, use it for advertising, or use it to train AI models.</p>
         <p><strong>How long we keep it:</strong> we keep workflow logs only as long as we need them to run and troubleshoot the service. When a business disconnects its WhatsApp account from our app, we delete its data within 30 days.</p>
         <p><strong>Deleting your data:</strong> email <a href="mailto:info@autoflow-solutions.com">info@autoflow-solutions.com</a> with the WhatsApp number concerned. We delete the data within 30 days and confirm when it's done. If you are a customer of one of our clients, you can also ask that business directly.</p>
+        <h3>When you message Autoflow Solutions on WhatsApp</h3>
+        <p>This part covers chats with our own WhatsApp number. Here, Autoflow Solutions decides how your data is used.</p>
+        <p><strong>What we record:</strong> your WhatsApp name, your phone number or WhatsApp user ID, and the text of the chat, including the replies from our AI assistant and from us. If you send a photo, voice note or file, we record that you sent it and any caption or file name, not the file itself.</p>
+        <p><strong>Why:</strong> to answer you, to follow up on your enquiry, and to let a person pick up the chat without asking you to repeat yourself.</p>
+        <p><strong>Where it goes:</strong> Meta runs WhatsApp and the AI assistant that answers first. Our n8n server passes the chat to a private Google Sheet and a private Telegram group. When you ask for a person, an AI model writes a short recap of the chat for us. We reach that model through OpenRouter, and we only allow providers that do not store the text or train on it. These companies may process data outside your country.</p>
+        <p><strong>How long we keep it:</strong> we delete the chat from our records 6 months after your last message. You can ask us to delete it sooner, using the email address above.</p>
         {region === 'uk' ? (
             <p>We handle personal data in line with the UK General Data Protection Regulation, the Data Protection Act 2018, and Malaysia's Personal Data Protection Act 2010.</p>
         ) : (
