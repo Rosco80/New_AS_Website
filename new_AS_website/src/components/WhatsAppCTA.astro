@@ -9,9 +9,12 @@ interface Props {
 
 const { pageTitle, locale } = Astro.props;
 
-// Meta-hosted WhatsApp account (username "autoflowsolutionsagency") answered by the Meta
-// Business Agent. The public phone number for GBP, schema and directories stays +60 11-1431 0063.
-const WHATSAPP_NUMBER = '15559011022';
+// TEMPORARY since 2026-12-27: Andrea's own number, answered by hand.
+// SWITCH BACK to '15559011022' (Meta-hosted account answered by the Meta Business Agent) once Meta
+// has approved the display name "Autoflow Solutions" and the number is registered again. Until then
+// that number can send only 5 messages in 24 hours, so visitors would get no answer.
+// The public phone number for GBP, schema and directories is always +60 11-1431 0063.
+const WHATSAPP_NUMBER = '601114310063';
 
 const message = locale === 'ms'
   ? `Hai Autoflow Solutions, saya dari halaman "${pageTitle}" di laman web anda. Saya ingin berbincang tentang automasi untuk perniagaan saya.`
