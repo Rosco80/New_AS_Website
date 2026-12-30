@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { legalEntityLine } from '../data/company';
 
 interface Props {
     title: string;
@@ -9,6 +10,7 @@ interface Props {
 
 // Legal pages carry no search value and dilute crawl focus: noindex by default.
 const { title, effectiveDate, noindex = true } = Astro.props;
+const isMalay = new URL(Astro.request.url).pathname.startsWith('/ms');
 ---
 
 <BaseLayout title={title} noindex={noindex}>
@@ -18,6 +20,7 @@ const { title, effectiveDate, noindex = true } = Astro.props;
                 <span class="label-micro">LEGAL_DOC_v1.0</span>
                 <h1 class="text-display-small">{title}</h1>
                 {effectiveDate && <p class="effective-date">Effective Date: {effectiveDate}</p>}
+                <p class="legal-entity">{legalEntityLine(isMalay)}</p>
             </header>
             
             <div class="legal-content">
@@ -60,6 +63,10 @@ const { title, effectiveDate, noindex = true } = Astro.props;
         font-family: monospace;
         font-weight: 700;
         color: var(--gray-dark);
+    }
+
+    .legal-entity {
+        margin-top: 0.5rem;
     }
 
     .legal-content {
