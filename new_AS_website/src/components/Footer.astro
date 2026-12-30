@@ -1,4 +1,6 @@
 ---
+import { legalEntityLine } from '../data/company';
+
 const pathname = new URL(Astro.request.url).pathname;
 const currentPath = pathname;
 
@@ -104,7 +106,7 @@ const labels = {
         </div>
         
         <div class="footer-bottom">
-            <span>© {new Date().getFullYear()} Autoflow Solutions. {labels.allRights}</span>
+            <span>© {new Date().getFullYear()} Autoflow Solutions. {labels.allRights}<br />{legalEntityLine(isMalay)}</span>
             <span style="font-family: monospace; font-size: 0.75rem;">SYS_STATUS: OPTIMAL</span>
         </div>
     </div>

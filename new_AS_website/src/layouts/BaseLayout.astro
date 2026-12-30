@@ -1,4 +1,5 @@
 ---
+import { LEGAL_NAME } from '../data/company';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Schema from '../components/Schema.astro';
@@ -132,6 +133,7 @@ const organizationSchema = {
 	"@type": ["Organization", "ProfessionalService"],
 	"@id": "https://autoflow-solutions.com/#organization",
 	"name": "Autoflow Solutions",
+	"legalName": LEGAL_NAME,
 	"url": "https://autoflow-solutions.com",
 	"logo": "https://autoflow-solutions.com/AS%20logos/logo-square-dark-initials-removebg-preview.webp",
 	"image": "https://autoflow-solutions.com/AS%20logos/logo-square-dark-initials-removebg-preview.webp",
